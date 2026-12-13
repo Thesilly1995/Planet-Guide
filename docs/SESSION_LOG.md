@@ -3,6 +3,15 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-13 — Branch `main` aangemaakt (sessie 1, deel 6)
+
+- Met toestemming van Silvana: `main` aangemaakt op de stand van `claude/wizardly-wozniak-cw78fu`
+  (commit 9192b37). De remote-content-URL (`raw.githubusercontent.com/.../main/remote-content.json`)
+  werkt nu (HTTP 200).
+- Standaardbranch op GitHub kon vanuit de sessie niet worden aangepast (geen rechten op
+  repo-instellingen); Silvana heeft hem zelf op `main` gezet (gecontroleerd via de API).
+- Werkwijze vanaf nu: wijzigingen op de claude-branch, via een (draft) pull request naar `main`.
+
 ## 2026-12-13 — Gewassen, bloemen & bomen (sessie 1, deel 5)
 
 **Verzoek van Silvana:** alle crops, bloemen en bomen van gameta.gg/petit-planet/crops/ toevoegen;
