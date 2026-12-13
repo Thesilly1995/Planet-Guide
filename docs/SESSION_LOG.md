@@ -3,6 +3,26 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-13 — Vertalingen, prijs, plek, A–Z en seizoenfilter (sessie 1, deel 3)
+
+**Besluiten van Silvana:**
+- Itemnamen mogen we zelf vertalen naar alle app-talen (NL/ES/PT/FR/DE) — dat is voldoende.
+- **Geen plaatjes** van items (blijft het collectie-icoon).
+- Wel: verkoopprijs (alle drie collecties) en plek bij insecten.
+- Filter "A t/m Z" (alfabetisch sorteren) en een seizoenfilter.
+
+**Gedaan:**
+- 317 namen vertaald (eigen vertalingen; echte diersoorten waar mogelijk met de gangbare naam,
+  verzonnen game-namen letterlijk). Tabellen: `scripts/gameta/translations/*.txt`.
+- Verkoopprijs (munten, `price`) op kaart (🪙) en in detailvenster.
+- Insecten opgedeeld per plek (In de lucht / Op bomen / Op bloemperken / Op struiken / Op de grond /
+  Op rotsen / Op gewassen / Op kliffen); plek staat ook in het detailvenster (`subTabsAreLocations`).
+  Vissen idem met watertype.
+- `↕ A–Z`-knop sorteert op naam in de gekozen taal; seizoenfilter (Alle seizoenen / 🌸 / 🌻 / 🍂 / ❄️).
+- Zoeken werkt op de vertaalde én de Engelse naam.
+- `scripts/gameta/import.py` haalt de lijsten opnieuw op en genereert de datafiles (meldt nieuwe
+  items zonder vertaling). Controle: levert exact dezelfde bestanden op.
+
 ## 2026-12-13 — Vissen, insecten & zeekust ingevuld (sessie 1, deel 2)
 
 **Vraag:** namen, seizoen ("alle seizoenen" als alle 4 aan staan) en dagdeel overnemen van
@@ -23,8 +43,6 @@ insecten en zeekust.
   sleutel `<collectie>:stars`, synchroniseert mee met Cloud Save). Een ster aanzetten markeert
   het item automatisch als verzameld.
 - Geen plaatjes van gameta overgenomen (auteursrecht/hotlinken); kaarten tonen het collectie-icoon.
-- Niet overgenomen (wel beschikbaar op de site): verkoopprijs, zeldzaamheid (grijs/paars/goud),
-  locatie bij insecten (lucht, bomen, bloemen…).
 
 ## 2026-12-13 — Projectopzet (sessie 1)
 

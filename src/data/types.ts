@@ -27,6 +27,8 @@ export interface CollectionItem {
   /** Seizoenen waarin het item voorkomt (alle 4 = "alle seizoenen"). */
   seasons?: Season[];
   time?: TimeOfDay;
+  /** Verkoopprijs in munten. */
+  price?: number;
 }
 
 export interface CollectionDef {
@@ -38,6 +40,8 @@ export interface CollectionDef {
   /** Kleurverloop van de schermkop. */
   gradient: [string, string];
   subTabs?: { key: string; label: Localized }[];
+  /** De sub-tabs zijn plekken (bv. rivier, bomen): dan toont het detailvenster de sub-tab als "Plek". */
+  subTabsAreLocations?: boolean;
   /**
    * Opeenvolgende statussen waar een item doorheen gaat bij tikken.
    * Status 0 = "nog niet"; status i = `statuses[i - 1]`. Het laatste is "klaar".

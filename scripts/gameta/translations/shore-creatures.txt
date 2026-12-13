@@ -1,0 +1,82 @@
+Pea Pebble Crab|Erwtkiezelkrab|Cangrejo guijarro guisante|Caranguejo-seixo-ervilha|Crabe galet petit-pois|Erbsen-Kieselkrabbe
+True Lobster|Echte kreeft|Bogavante|Lavagante|Homard|Hummer
+Ornate Rock Lobster|Sierlijke langoest|Langosta ornamentada|Lagosta-ornamentada|Langouste ornée|Schmucklanguste
+Hermit Crab|Heremietkreeft|Cangrejo ermitaño|Caranguejo-eremita|Bernard-l'ermite|Einsiedlerkrebs
+Sea Urchin|Zee-egel|Erizo de mar|Ouriço-do-mar|Oursin|Seeigel
+Red Egg Crab|Rode eikrab|Cangrejo huevo rojo|Caranguejo-ovo-vermelho|Crabe œuf rouge|Rote Eierkrabbe
+Heart Cockle|Hartkokkel|Berberecho corazón|Berbigão-coração|Coque cœur|Herzmuschel
+Flat Rock Crab|Platte rotskrab|Cangrejo de roca plano|Caranguejo-de-rocha-achatado|Crabe plat des rochers|Flache Felsenkrabbe
+Tuxedo Sea Urchin|Smoking-zee-egel|Erizo de mar esmoquin|Ouriço-do-mar-smoking|Oursin smoking|Smoking-Seeigel
+Mantis Shrimp|Bidsprinkhaankreeft|Galera|Lagosta-boxeadora|Squille|Fangschreckenkrebs
+Green Sea Urchin|Groene zee-egel|Erizo de mar verde|Ouriço-do-mar-verde|Oursin vert|Grüner Seeigel
+Painted Lobster|Geschilderde langoest|Langosta pintada|Lagosta-pintada|Langouste peinte|Bemalte Languste
+Pearl Oyster|Pareloester|Ostra perlera|Ostra-perlífera|Huître perlière|Perlauster
+Fire Urchin|Vuurzee-egel|Erizo de fuego|Ouriço-de-fogo|Oursin de feu|Feuerseeigel
+Multicolored Spiny Oyster|Veelkleurige stekeloester|Ostra espinosa multicolor|Ostra-espinhosa-multicolor|Huître épineuse multicolore|Bunte Stachelauster
+Moon Crab|Maankrab|Cangrejo luna|Caranguejo-lua|Crabe lune|Mondkrabbe
+Striped Hermit Crab|Gestreepte heremietkreeft|Cangrejo ermitaño rayado|Caranguejo-eremita-listrado|Bernard-l'ermite rayé|Gestreifter Einsiedlerkrebs
+Six-Rayed Star|Zesarmige zeester|Estrella de seis brazos|Estrela-de-seis-braços|Étoile à six bras|Sechsarmiger Seestern
+Rainbow Mantis Shrimp|Regenboog-bidsprinkhaankreeft|Galera arcoíris|Lagosta-boxeadora-arco-íris|Squille arc-en-ciel|Regenbogen-Fangschreckenkrebs
+Black Crab|Zwarte krab|Cangrejo negro|Caranguejo-negro|Crabe noir|Schwarze Krabbe
+Cushion Star|Kussenster|Estrella cojín|Estrela-almofada|Étoile coussin|Kissenseestern
+Thorny Oyster|Doornoester|Ostra espinosa|Ostra-espinhosa|Huître épineuse|Dornauster
+Sally Lightfoot Crab|Rode klipkrab|Cangrejo zayapa|Caranguejo-sally-lightfoot|Crabe Sally-pied-léger|Rote Klippenkrabbe
+Purple Scallop|Paarse sint-jakobsschelp|Vieira púrpura|Vieira-roxa|Pétoncle pourpre|Purpur-Kammmuschel
+Ribbed Cockle|Geribde kokkel|Berberecho estriado|Berbigão-estriado|Coque côtelée|Gerippte Herzmuschel
+Zebra Mantis Shrimp|Zebra-bidsprinkhaankreeft|Galera cebra|Lagosta-boxeadora-zebra|Squille zèbre|Zebra-Fangschreckenkrebs
+Flat‑Clawed Hermit Crab|Platscharige heremietkreeft|Cangrejo ermitaño de pinzas planas|Caranguejo-eremita-de-garras-planas|Bernard-l'ermite à pinces plates|Flachscheren-Einsiedlerkrebs
+Morning Sun Star|Ochtendzon-zeester|Estrella sol de la mañana|Estrela-sol-da-manhã|Étoile soleil du matin|Morgensonnen-Seestern
+Scalloped Spiny Lobster|Geschulpte langoest|Langosta festoneada|Lagosta-recortada|Langouste festonnée|Gewellte Languste
+Pronghorn Spiny Lobster|Gaffelhoorn-langoest|Langosta de cuernos bifurcados|Lagosta-pronghorn|Langouste à cornes fourchues|Gabelhorn-Languste
+Fiddler Crab|Wenkkrab|Cangrejo violinista|Caranguejo-violinista|Crabe violoniste|Winkerkrabbe
+Flower Crab|Bloemenkrab|Cangrejo flor|Caranguejo-flor|Crabe fleur|Blumenkrabbe
+Peacock Mantis Shrimp|Pauw-bidsprinkhaankreeft|Galera pavo real|Lagosta-boxeadora-pavão|Squille paon|Pfauen-Fangschreckenkrebs
+Disk Abalone|Schijf-zeeoor|Abulón disco|Abalone-disco|Ormeau disque|Scheiben-Seeohr
+Sea Cactus|Zeecactus|Cactus de mar|Cacto-do-mar|Cactus de mer|Meereskaktus
+Bubble-Tip Anemone|Bubbelanemoon|Anémona de punta de burbuja|Anémona-de-ponta-de-bolha|Anémone à bulles|Blasenanemone
+Electric Blue Hermit Crab|Elektrisch blauwe heremietkreeft|Cangrejo ermitaño azul eléctrico|Caranguejo-eremita-azul-elétrico|Bernard-l'ermite bleu électrique|Elektrisch-blauer Einsiedlerkrebs
+Royal Cloak Scallop|Koningsmantel-sint-jakobsschelp|Vieira manto real|Vieira-manto-real|Pétoncle manteau royal|Königsmantel-Kammmuschel
+Melo Melo|Melo melo|Melo melo|Melo melo|Melo melo|Melo melo
+Blue Crab|Blauwe zwemkrab|Cangrejo azul|Caranguejo-azul|Crabe bleu|Blaukrabbe
+Sea Pineapple|Zee-ananas|Piña de mar|Ananás-do-mar|Ananas de mer|Meeresananas
+Blue Lobster|Blauwe kreeft|Bogavante azul|Lavagante-azul|Homard bleu|Blauer Hummer
+Razor Clam|Zwaardschede|Navaja|Lingueirão|Couteau|Schwertmuschel
+Sand Striker|Zandslager|Atacante de arena|Atacante-da-areia|Frappeur des sables|Sandschläger
+Golden Mantis Shrimp|Gouden bidsprinkhaankreeft|Galera dorada|Lagosta-boxeadora-dourada|Squille dorée|Goldener Fangschreckenkrebs
+Skeleton Panda Sea Squirt|Skelet-panda-zakpijp|Ascidia panda esqueleto|Ascídia-panda-esqueleto|Ascidie panda squelette|Skelett-Panda-Seescheide
+Three-Spot Swimming Crab|Drievlek-zwemkrab|Cangrejo nadador de tres manchas|Caranguejo-nadador-de-três-pintas|Crabe nageur à trois taches|Dreifleck-Schwimmkrabbe
+Brown Crab|Noordzeekrab|Buey de mar|Sapateira|Tourteau|Taschenkrebs
+Red Spiny Lobster|Rode langoest|Langosta roja|Lagosta-vermelha|Langouste rouge|Rote Languste
+Green Rock Lobster|Groene rotslangoest|Langosta verde de roca|Lagosta-verde-de-rocha|Langouste verte des rochers|Grüne Felsenlanguste
+Argus Spiny Lobster|Argus-langoest|Langosta argus|Lagosta-argus|Langouste argus|Argus-Languste
+Milky Fiddler Crab|Melkwitte wenkkrab|Cangrejo violinista lechoso|Caranguejo-violinista-leitoso|Crabe violoniste laiteux|Milchige Winkerkrabbe
+Spear Lobster|Speerlangoest|Langosta lanza|Lagosta-lança|Langouste lance|Speerlanguste
+Keeltail Mantis Shrimp|Kielstaart-bidsprinkhaankreeft|Galera de cola de quilla|Lagosta-boxeadora-de-cauda-de-quilha|Squille à queue carénée|Kielschwanz-Fangschreckenkrebs
+Calling Fiddler Crab|Roepende wenkkrab|Cangrejo violinista llamador|Caranguejo-violinista-chamador|Crabe violoniste appelant|Rufende Winkerkrabbe
+Stained Collector Urchin|Gevlekte verzamel-zee-egel|Erizo coleccionista manchado|Ouriço-colecionador-manchado|Oursin collecteur taché|Fleckiger Sammler-Seeigel
+Green Abalone|Groen zeeoor|Abulón verde|Abalone-verde|Ormeau vert|Grünes Seeohr
+Red Swimming Crab|Rode zwemkrab|Cangrejo nadador rojo|Caranguejo-nadador-vermelho|Crabe nageur rouge|Rote Schwimmkrabbe
+Calico Box Crab|Calico-schaamkrab|Cangrejo caja calicó|Caranguejo-caixa-calicó|Crabe boîte calico|Calico-Schamkrabbe
+Regal Thorny Oyster|Koninklijke doornoester|Ostra espinosa real|Ostra-espinhosa-real|Huître épineuse royale|Königliche Dornauster
+Round Bald Crab|Ronde kale krab|Cangrejo calvo redondo|Caranguejo-careca-redondo|Crabe chauve rond|Runde Glatzkrabbe
+Tuberculate Pebble Crab|Knobbelige kiezelkrab|Cangrejo guijarro tuberculado|Caranguejo-seixo-tuberculado|Crabe galet tuberculé|Höckerige Kieselkrabbe
+Tiger Prawn|Tijgergarnaal|Langostino tigre|Camarão-tigre|Crevette tigrée|Tigergarnele
+Crystal Crab|Kristalkrab|Cangrejo de cristal|Caranguejo-cristal|Crabe de cristal|Kristallkrabbe
+Langoustine|Langoustine|Cigala|Lagostim|Langoustine|Kaisergranat
+Whiteleg Shrimp|Witpootgarnaal|Camarón patiblanco|Camarão-de-patas-brancas|Crevette à pattes blanches|Weißbeingarnele
+Skunk Cleaner Shrimp|Witbandpoetsgarnaal|Camarón limpiador|Camarão-limpador|Crevette nettoyeuse|Weißband-Putzergarnele
+Red Spotted Porcelain Crab|Roodgevlekte porseleinkrab|Cangrejo porcelana de manchas rojas|Caranguejo-porcelana-de-pintas-vermelhas|Crabe porcelaine à points rouges|Rotgepunktete Porzellankrabbe
+Striped Bumblebee Shrimp|Gestreepte hommelgarnaal|Camarón abejorro rayado|Camarão-abelhão-listrado|Crevette bourdon rayée|Gestreifte Hummelgarnele
+Candy-Striped Shrimp|Zuurstokgarnaal|Camarón rayas de caramelo|Camarão-listras-de-doce|Crevette sucre d'orge|Zuckerstangen-Garnele
+Banded Coral Shrimp|Gebandeerde koraalgarnaal|Camarón coralino bandeado|Camarão-coral-listrado|Crevette coraline baguée|Gebänderte Scherengarnele
+Magnificent Anemone Shrimp|Prachtige anemoongarnaal|Camarón de anémona magnífico|Camarão-de-anémona-magnífico|Crevette d'anémone magnifique|Prächtige Anemonengarnele
+Hingebeak Shrimp|Scharnierbekgarnaal|Camarón de pico articulado|Camarão-de-bico-articulado|Crevette à bec articulé|Scharnierschnabel-Garnele
+Purple Reef Lobster|Paarse rifkreeft|Langosta de arrecife púrpura|Lagosta-de-recife-roxa|Langouste de récif pourpre|Lila Riffhummer
+Strawberry Crab|Aardbeienkrab|Cangrejo fresa|Caranguejo-morango|Crabe fraise|Erdbeerkrabbe
+Neptune Lobster|Neptunuskreeft|Langosta de Neptuno|Lagosta-de-netuno|Langouste de Neptune|Neptun-Hummer
+Spiny Blind Lobster|Stekelige blinde kreeft|Langosta ciega espinosa|Lagosta-cega-espinhosa|Langouste aveugle épineuse|Stachliger Blindhummer
+Deep-Sea Coral Crab|Diepzee-koraalkrab|Cangrejo de coral de profundidad|Caranguejo-de-coral-de-profundidade|Crabe corallien des abysses|Tiefsee-Korallenkrabbe
+Pink Spiny Lobster|Roze langoest|Langosta rosa|Lagosta-rosa|Langouste rose|Rosa Languste
+Angel Red Shrimp|Rode engelgarnaal|Camarón rojo ángel|Camarão-vermelho-anjo|Crevette rouge ange|Rote Engelsgarnele
+Deep-Sea Clawed Lobster|Diepzee-scharenkreeft|Bogavante de profundidad|Lavagante-de-profundidade|Homard des abysses|Tiefsee-Scherenhummer
+Giant Isopod|Reuzenpissebed|Isópodo gigante|Isópode-gigante|Isopode géant|Riesenassel

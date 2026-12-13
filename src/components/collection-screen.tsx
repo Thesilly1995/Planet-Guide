@@ -40,6 +40,8 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
   const [sub, setSub] = useState<string>(ALL_SUBS);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<StatusFilter>('all');
+  const [season, setSeason] = useState<Season | 'all'>('all');
+  const [sortAZ, setSortAZ] = useState(false);
   const [detail, setDetail] = useState<CollectionItem | null>(null);
 
   const doneStatus = collection.statuses.length;
@@ -50,16 +52,22 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
     [collection.items, sub]
   );
 
+  const hasSeasons = useMemo(() => collection.items.some((i) => i.seasons), [collection.items]);
+
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return subItems.filter((item) => {
-      if (q && !tr(item.name, language).toLowerCase().includes(q)) return false;
+    const result = subItems.filter((item) => {
+      // Zoeken in de gekozen taal én in het Engels (de naam die veel spelers kennen).
+      if (q && !tr(item.name, language).toLowerCase().includes(q) && !item.name.en.toLowerCase().includes(q)) return false;
+      if (season !== 'all' && item.seasons && !item.seasons.includes(season)) return false;
       const s = getStatus(collection.id, item.id);
       if (filter === 'open' && s >= doneStatus) return false;
       if (filter === 'done' && s < doneStatus) return false;
       return true;
     });
-  }, [subItems, query, language, filter, getStatus, collection.id, doneStatus]);
+    if (sortAZ) result.sort((a, b) => tr(a.name, language).localeCompare(tr(b.name, language), language));
+    return result;
+  }, [subItems, query, language, season, sortAZ, filter, getStatus, collection.id, doneStatus]);
 
   const done = countDone(
     data,
@@ -109,15 +117,36 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
           style={styles.search}
           clearButtonMode="while-editing"
         />
-        <Segmented<StatusFilter>
-          options={[
-            { key: 'all', label: t.collections.filterAll },
-            { key: 'open', label: t.collections.filterOpen },
-            { key: 'done', label: t.collections.filterDone },
-          ]}
-          value={filter}
-          onChange={setFilter}
-        />
+        <View style={styles.filterRow}>
+          <View style={styles.filterGrow}>
+            <Segmented<StatusFilter>
+              options={[
+                { key: 'all', label: t.collections.filterAll },
+                { key: 'open', label: t.collections.filterOpen },
+                { key: 'done', label: t.collections.filterDone },
+              ]}
+              value={filter}
+              onChange={setFilter}
+            />
+          </View>
+          <Pressable
+            onPress={() => setSortAZ(!sortAZ)}
+            style={[styles.sortPill, sortAZ && styles.sortPillActive]}
+            accessibilityRole="switch"
+            accessibilityState={{ checked: sortAZ }}>
+            <Text style={[styles.sortText, sortAZ && styles.sortTextActive]}>{`↕ ${t.collections.sortAZ}`}</Text>
+          </Pressable>
+        </View>
+        {hasSeasons && (
+          <Segmented<Season | 'all'>
+            options={[
+              { key: 'all', label: t.seasons.all },
+              ...SEASON_ORDER.map((x) => ({ key: x, label: `${SEASON_EMOJI[x]} ${t.seasons[x]}` })),
+            ]}
+            value={season}
+            onChange={setSeason}
+          />
+        )}
       </View>
 
       <FlatList
@@ -166,6 +195,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
                   {[seasonText(item, true), item.time ? TIME_EMOJI[item.time] : null].filter(Boolean).join(' · ')}
                 </Text>
               )}
+              {item.price !== undefined && <Text style={styles.meta}>{`🪙 ${item.price}`}</Text>}
               {collection.stars && (
                 <StarRow mask={starMask(item.id)} onToggle={(star) => toggleStar(item.id, star)} styles={styles} />
               )}
@@ -194,6 +224,14 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
                     <Text style={styles.detailValue}>{tr(d.value, language)}</Text>
                   </View>
                 ))}
+                {collection.subTabsAreLocations && detail.sub ? (
+                  <View style={styles.detailRow}>
+                    <Text style={styles.detailLabel}>{t.collections.location}</Text>
+                    <Text style={styles.detailValue}>
+                      {tr(collection.subTabs?.find((x) => x.key === detail.sub)?.label, language)}
+                    </Text>
+                  </View>
+                ) : null}
                 {detail.seasons ? (
                   <View style={styles.detailRow}>
                     <Text style={styles.detailLabel}>{t.collections.seasons}</Text>
@@ -204,6 +242,12 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
                   <View style={styles.detailRow}>
                     <Text style={styles.detailLabel}>{t.collections.time}</Text>
                     <Text style={styles.detailValue}>{`${TIME_EMOJI[detail.time]} ${t.times[detail.time]}`}</Text>
+                  </View>
+                ) : null}
+                {detail.price !== undefined ? (
+                  <View style={styles.detailRow}>
+                    <Text style={styles.detailLabel}>{t.collections.price}</Text>
+                    <Text style={styles.detailValue}>{`🪙 ${t.collections.coins(detail.price)}`}</Text>
                   </View>
                 ) : null}
                 {detail.note ? <Text style={styles.note}>{tr(detail.note, language)}</Text> : null}
@@ -301,6 +345,12 @@ function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     screen: { flex: 1, backgroundColor: c.bg },
     controls: { paddingHorizontal: 16, paddingTop: 12, gap: 8 },
+    filterRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    filterGrow: { flex: 1 },
+    sortPill: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, backgroundColor: c.card, borderWidth: 1, borderColor: c.line },
+    sortPillActive: { backgroundColor: c.accent, borderColor: c.accent },
+    sortText: { fontSize: 12, fontWeight: '700', color: c.inkSoft },
+    sortTextActive: { color: '#FFFFFF' },
     search: {
       backgroundColor: c.card,
       borderRadius: 14,
@@ -333,7 +383,7 @@ function makeStyles(c: ThemeColors) {
     emojiWrap: { backgroundColor: c.iconBg, alignItems: 'center', justifyContent: 'center' },
     emoji: { fontSize: 28 },
     emojiLarge: { fontSize: 60 },
-    name: { fontSize: 12, color: c.ink, textAlign: 'center', fontWeight: '600' },
+    name: { fontSize: 11, color: c.ink, textAlign: 'center', fontWeight: '600' },
     meta: { fontSize: 10, color: c.inkSoft, textAlign: 'center' },
     starRow: { flexDirection: 'row', gap: 1 },
     star: { paddingHorizontal: 1 },
