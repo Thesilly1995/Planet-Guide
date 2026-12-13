@@ -18,6 +18,7 @@ type StatusFilter = 'all' | 'open' | 'done';
 const SEASON_ORDER: Season[] = ['spring', 'summer', 'autumn', 'winter'];
 const SEASON_EMOJI: Record<Season, string> = { spring: '🌸', summer: '☀️', autumn: '🍂', winter: '❄️' };
 const TIME_EMOJI: Record<TimeOfDay, string> = { any: '🕒', day: '🌤️', night: '🌙' };
+const TIME_ORDER: TimeOfDay[] = ['any', 'day', 'night'];
 const STAR_COUNT = 5;
 
 /**
@@ -56,6 +57,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<StatusFilter>('all');
   const [season, setSeason] = useState<Season | 'all'>('all');
+  const [time, setTime] = useState<TimeOfDay | 'all'>('all');
   const [sortAZ, setSortAZ] = useState(false);
   const [detail, setDetail] = useState<CollectionItem | null>(null);
   /** Handmatig open/dicht geklapte groepen; anders geldt `group.collapsed`. */
@@ -72,6 +74,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
   );
 
   const hasSeasons = useMemo(() => collection.items.some((i) => i.seasons), [collection.items]);
+  const hasTimes = useMemo(() => collection.items.some((i) => i.time), [collection.items]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -87,6 +90,8 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
       )
         return false;
       if (season !== 'all' && item.seasons && !item.seasons.includes(season)) return false;
+      // Overdag / 's nachts: ook items die de hele dag te vinden zijn. Hele dag: alleen die.
+      if (time !== 'all' && item.time && item.time !== time && !(time !== 'any' && item.time === 'any')) return false;
       const s = getStatus(collection.id, item.id);
       if (filter === 'open' && s >= doneStatus) return false;
       if (filter === 'done' && s < doneStatus) return false;
@@ -94,7 +99,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
     });
     if (sortAZ) result.sort((a, b) => tr(a.name, language).localeCompare(tr(b.name, language), language));
     return result;
-  }, [subItems, query, language, season, sortAZ, filter, getStatus, collection.id, doneStatus, groupMap]);
+  }, [subItems, query, language, season, time, sortAZ, filter, getStatus, collection.id, doneStatus, groupMap]);
 
   const searching = query.trim().length > 0;
 
@@ -303,6 +308,16 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
             ]}
             value={season}
             onChange={setSeason}
+          />
+        )}
+        {hasTimes && (
+          <Segmented<TimeOfDay | 'all'>
+            options={[
+              { key: 'all', label: t.times.all },
+              ...TIME_ORDER.map((x) => ({ key: x, label: `${TIME_EMOJI[x]} ${t.times[x]}` })),
+            ]}
+            value={time}
+            onChange={setTime}
           />
         )}
       </View>

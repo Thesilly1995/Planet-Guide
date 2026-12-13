@@ -3,6 +3,14 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-13 — Dagdeelfilter (sessie 1, deel 8)
+
+- Op verzoek van Silvana: filter op dagdeel onder het seizoenfilter (alleen bij collecties met
+  dagdeel: vissen, insecten, zeekust): Alle dagdelen / 🕒 Hele dag / 🌤️ Overdag / 🌙 's Nachts.
+- Keuze: "Overdag" en "'s Nachts" tonen ook de items die de hele dag te vinden zijn (= wat je
+  op dat moment kunt vangen); "Hele dag" toont alleen die items.
+- Nieuwe tekst `times.all` in alle 6 talen.
+
 ## 2026-12-13 — Sterren vullen op (sessie 1, deel 7)
 
 - Op verzoek van Silvana: sterren werken nu als waardering. Tik op ster 4 = sterren 1–4
