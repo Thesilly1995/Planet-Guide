@@ -4,9 +4,9 @@
  * mededeling — zodat daar geen nieuwe appversie/store-review voor nodig is.
  * Schema: zie docs/remote-content.md.
  *
- * Let op: raw.githubusercontent.com werkt alleen als de repo publiek is.
- * Bij een private repo: host het bestand ergens anders (bv. Vercel of een
- * publieke Gist) en zet die URL hier. `null` = alleen ingebakken standaard.
+ * Werkt via raw.githubusercontent.com zolang de repo publiek is (wordt de
+ * repo privé: host het bestand elders en zet die URL hier). `null` = alleen
+ * ingebakken standaard.
  */
 export const REMOTE_CONTENT_URL: string | null =
-  'https://raw.githubusercontent.com/thesilly1995/planet-guide/main/remote-content.json';
+  'https://raw.githubusercontent.com/Thesilly1995/Planet-Guide/main/remote-content.json';

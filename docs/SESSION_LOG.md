@@ -41,8 +41,8 @@ detailvenster en lokaal bewaren. Merge-logica los getest. Native build nog niet 
 - RevenueCat-project + producten + keys (`docs/revenuecat-setup.md`).
 - AdMob-app + banner-ID's (`docs/admob-setup.md`).
 - `eas init` (koppelt EAS-project-ID) en eventueel expo-updates toevoegen.
-- Repo is privé → `remote-content.json` via raw.githubusercontent.com werkt dan niet;
-  repo publiek maken of elders hosten (`docs/remote-content.md`).
+- De repo heeft nog geen `main`-branch (alleen `claude/wizardly-wozniak-cw78fu`). De app haalt
+  `remote-content.json` van `main` (repo is publiek) — dat werkt zodra deze branch naar `main` is gemerged.
 - Echt app-icoon/splash ontwerpen.
 - Privacybeleid noemt een feedbackfunctie (zoals Heartopedia) — die zit nog niet in de app.
 - Content aanleveren per collectie (screenshots) → items invullen in `src/data/collections/`.
