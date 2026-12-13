@@ -3,6 +3,34 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-13 — Gewassen, bloemen & bomen (sessie 1, deel 5)
+
+**Verzoek van Silvana:** alle crops, bloemen en bomen van gameta.gg/petit-planet/crops/ toevoegen;
+bomen ontbraken nog; bij bloemen elke soort uitklapbaar met de kleuren eronder.
+
+**Gedaan:**
+- Collectie `gewassen` heet nu "Gewassen, bloemen & bomen" (id ongewijzigd) — 134 items:
+  - Gewassen (17), gegroepeerd Graan / Groenten / Fruit; kaart = normale prijs, detail =
+    oogsten (1 of 3 daarna verwelkt), landbouwniveau, prijs Dreamcrown, zaadbron (+ zaadprijs).
+  - Wilde ingrediënten (4): wild gras + 3 paddenstoelen, met groeiplek.
+  - Bloemen (93 kleurvarianten van 14 soorten): elke soort is een **uitklapbare groep**
+    (standaard dicht, kop toont voortgang bv. "Lelie 1/6"); item-naam = alleen de kleur
+    (Wit, Zwart fluweel …), kleurstipjes op de kaart, kleuren in het detailvenster.
+  - **Nieuwe sub-tab Bomen & struiken** (20): Fruitbomen / Overige bomen / Struiken, met
+    opbrengst (Appel, Hout …) en groeiplek (Hexia / Taffeh / Eilandjes).
+- Nieuw generiek mechanisme `groups` + `item.group` (+ `item.colors`) in `CollectionDef`;
+  zoeken matcht ook de groepsnaam en klapt groepen met treffers open. Kaarten per groep in
+  rijen van 3.
+- Emoji per item als icoon (🍅 🥕 🍎 🍄 🌻 …) — geen plaatjes.
+- Item-id's = gameta-slug (gewassen/bomen) of slug van de volledige Engelse variantnaam
+  (`white-lily`, `black-velvet-lily`).
+- Script `scripts/gameta/import_plants.py` + vertaaltabellen `plants.txt`, `flowers.txt`.
+- "1 munten" → "1 munt" (enkelvoud in alle 6 talen).
+
+**Aannames (nog te checken in de game):** eigen vertalingen van fantasienamen (Dreamcrown
+onvertaald, Glenn's Goods onvertaald); "Moss Rose" vertaald als Portulaca; boomprijs = "Sells for"
+van gameta (de boom/zaailing zelf).
+
 ## 2026-12-13 — Icoon zomer (sessie 1, deel 4)
 
 - Op verzoek van Silvana: zomer = ☀️ (was 🌻). Omdat ☀️ eerst "overdag" betekende, is

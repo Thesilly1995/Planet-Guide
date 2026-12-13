@@ -1,0 +1,56 @@
+Lily|Lelie|Lirio|Lírio|Lys|Lilie
+King Protea|Koningsprotea|Protea rey|Protea-rei|Protée royale|Königsprotea
+Bellflower|Klokje|Campanilla|Campânula|Campanule|Glockenblume
+Amaryllis|Amaryllis|Amarilis|Amarílis|Amaryllis|Amaryllis
+Sunflower|Zonnebloem|Girasol|Girassol|Tournesol|Sonnenblume
+Daisy|Madeliefje|Margarita|Margarida|Marguerite|Gänseblümchen
+Mooncycle Rose|Maancyclusroos|Rosa de ciclo lunar|Rosa do ciclo lunar|Rose du cycle lunaire|Mondzyklus-Rose
+Dwarf Dahlia|Dwergdahlia|Dalia enana|Dália-anã|Dahlia nain|Zwergdahlie
+Purple Stock|Violier|Alhelí|Goivo|Giroflée|Levkoje
+Canna|Canna|Canna|Cana-da-índia|Canna|Canna
+Moss Rose|Portulaca|Portulaca|Onze-horas|Pourpier|Portulakröschen
+Agapanthus|Agapanthus|Agapanto|Agapanto|Agapanthe|Schmucklilie
+Winter Adonis|Winteradonis|Adonis de invierno|Adônis-de-inverno|Adonis d'hiver|Winter-Adonis
+Petunia|Petunia|Petunia|Petúnia|Pétunia|Petunie
+White|Wit|Blanco|Branco|Blanc|Weiß
+Yellow|Geel|Amarillo|Amarelo|Jaune|Gelb
+Teal|Groenblauw|Verde azulado|Verde-azulado|Bleu canard|Petrol
+Golden Yellow|Goudgeel|Amarillo dorado|Amarelo-dourado|Jaune doré|Goldgelb
+Mauve|Mauve|Malva|Malva|Mauve|Mauve
+Black Velvet|Zwart fluweel|Terciopelo negro|Veludo negro|Velours noir|Schwarzer Samt
+Purple|Paars|Morado|Roxo|Pourpre|Lila
+Red|Rood|Rojo|Vermelho|Rouge|Rot
+Blush|Blosroze|Rosado|Rosado|Rose poudré|Zartrosa
+Russet|Roodbruin|Rojizo|Castanho-avermelhado|Roux|Rostbraun
+Sunset|Zonsondergang|Atardecer|Pôr do sol|Coucher de soleil|Sonnenuntergang
+Coral|Koraal|Coral|Coral|Corail|Koralle
+Sky Blue|Hemelsblauw|Azul cielo|Azul-celeste|Bleu ciel|Himmelblau
+Rose Pink|Felroze|Rosa intenso|Rosa intenso|Rose vif|Rosarot
+Starlace|Sterrenkant|Encaje estelar|Renda estelar|Dentelle d'étoiles|Sternenspitze
+Orange|Oranje|Naranja|Laranja|Orange|Orange
+Canary|Kanariegeel|Canario|Canário|Canari|Kanariengelb
+Lime|Limoen|Lima|Lima|Citron vert|Limette
+Green|Groen|Verde|Verde|Vert|Grün
+Tangerine|Mandarijn|Mandarina|Tangerina|Mandarine|Mandarine
+Cream|Crème|Crema|Creme|Crème|Creme
+Pastel Pink|Pastelroze|Rosa pastel|Rosa-pastel|Rose pastel|Pastellrosa
+Violet|Violet|Violeta|Violeta|Violet|Violett
+Pink|Roze|Rosa|Rosa|Rose|Rosa
+Blue|Blauw|Azul|Azul|Bleu|Blau
+Black|Zwart|Negro|Preto|Noir|Schwarz
+Amethyst|Amethist|Amatista|Ametista|Améthyste|Amethyst
+Fuchsia|Fuchsia|Fucsia|Fúcsia|Fuchsia|Fuchsia
+Primrose|Sleutelbloem|Prímula|Prímula|Primevère|Primel
+Twilight|Schemering|Crepúsculo|Crepúsculo|Crépuscule|Dämmerung
+Dusty|Stoffig|Polvoriento|Empoeirado|Poudreux|Staubig
+Nightstar|Nachtster|Estrella nocturna|Estrela noturna|Étoile de nuit|Nachtstern
+Saffron|Saffraan|Azafrán|Açafrão|Safran|Safran
+Jade Gold|Jadegoud|Oro jade|Ouro-jade|Or de jade|Jadegold
+Champagne|Champagne|Champán|Champanhe|Champagne|Champagner
+Alpenglow|Alpengloed|Arrebol alpino|Arrebol alpino|Rougeoiement alpin|Alpenglühen
+Amberglow|Amberglans|Brillo ámbar|Brilho âmbar|Lueur ambrée|Bernsteinglanz
+Blue Ice|Blauw ijs|Hielo azul|Gelo azul|Glace bleue|Blaues Eis
+Baby Blue|Babyblauw|Azul bebé|Azul-bebê|Bleu layette|Babyblau
+Frostwhite|Rijpwit|Blanco escarcha|Branco-geada|Blanc givré|Frostweiß
+Lavender|Lavendel|Lavanda|Lavanda|Lavande|Lavendel
+Dawn|Dageraad|Alba|Aurora|Aube|Morgenröte

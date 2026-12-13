@@ -1,0 +1,55 @@
+Wheat|Tarwe|Trigo|Trigo|Blé|Weizen
+Rice|Rijst|Arroz|Arroz|Riz|Reis
+Corn|Maïs|Maíz|Milho|Maïs|Mais
+Tomato|Tomaat|Tomate|Tomate|Tomate|Tomate
+Potato|Aardappel|Patata|Batata|Pomme de terre|Kartoffel
+Cabbage|Kool|Col|Repolho|Chou|Kohl
+Pepper|Paprika|Pimiento|Pimentão|Poivron|Paprika
+Cucumber|Komkommer|Pepino|Pepino|Concombre|Gurke
+Carrot|Wortel|Zanahoria|Cenoura|Carotte|Karotte
+Eggplant|Aubergine|Berenjena|Berinjela|Aubergine|Aubergine
+Garlic|Knoflook|Ajo|Alho|Ail|Knoblauch
+Passion Fruit|Passievrucht|Maracuyá|Maracujá|Fruit de la passion|Passionsfrucht
+Melon|Meloen|Melón|Melão|Melon|Melone
+Pineapple|Ananas|Piña|Abacaxi|Ananas|Ananas
+Strawberry|Aardbei|Fresa|Morango|Fraise|Erdbeere
+Dragon Fruit|Drakenvrucht|Pitahaya|Pitaia|Fruit du dragon|Drachenfrucht
+Blueberry|Blauwe bes|Arándano|Mirtilo|Myrtille|Heidelbeere
+Apple Tree|Appelboom|Manzano|Macieira|Pommier|Apfelbaum
+Bamboo|Bamboe|Bambú|Bambu|Bambou|Bambus
+Plum Tree|Pruimenboom|Ciruelo|Ameixeira|Prunier|Pflaumenbaum
+Mango Tree|Mangoboom|Árbol de mango|Mangueira|Manguier|Mangobaum
+Avocado Tree|Avocadoboom|Árbol de aguacate|Abacateiro|Avocatier|Avocadobaum
+Cactus|Cactus|Cactus|Cacto|Cactus|Kaktus
+Ginkgo|Ginkgo|Ginkgo|Ginkgo|Ginkgo|Ginkgo
+Fir|Spar|Abeto|Abeto|Sapin|Tanne
+Hexian Flower Tree|Hexiaanse bloesemboom|Árbol florido de Hexia|Árvore florida de Hexia|Arbre en fleurs de Hexia|Hexianischer Blütenbaum
+Taffean Flower Tree|Taffeaanse bloesemboom|Árbol florido de Taffeh|Árvore florida de Taffeh|Arbre en fleurs de Taffeh|Taffeanischer Blütenbaum
+Baobab Tree|Baobab|Baobab|Baobá|Baobab|Affenbrotbaum
+Dragon Blood Tree|Drakenbloedboom|Árbol de sangre de dragón|Árvore-sangue-de-dragão|Dragonnier|Drachenblutbaum
+Welcoming Pine|Welkomstden|Pino de bienvenida|Pinheiro de boas-vindas|Pin d'accueil|Willkommenskiefer
+Shrub|Struik|Arbusto|Arbusto|Arbuste|Strauch
+Gardenia Bush|Gardeniastruik|Arbusto de gardenia|Arbusto de gardênia|Buisson de gardénia|Gardenienbusch
+Azalea Bush|Azaleastruik|Arbusto de azalea|Arbusto de azaleia|Buisson d'azalée|Azaleenbusch
+Agave Plant|Agave|Agave|Agave|Agave|Agave
+Desert Rose Shrub|Woestijnroosstruik|Arbusto de rosa del desierto|Arbusto de rosa-do-deserto|Arbuste rose du désert|Wüstenrosenstrauch
+Bird of Paradise Bush|Paradijsvogelbloemstruik|Arbusto ave del paraíso|Arbusto ave-do-paraíso|Buisson oiseau de paradis|Paradiesvogelblumen-Busch
+Heavenly Bamboo Shrub|Hemelse-bamboestruik|Arbusto de bambú celestial|Arbusto de bambu-celeste|Arbuste bambou sacré|Himmelsbambus-Strauch
+Wildgrass|Wild gras|Hierba silvestre|Capim selvagem|Herbe sauvage|Wildgras
+Shiitake Mushroom|Shiitake|Shiitake|Shiitake|Shiitaké|Shiitake-Pilz
+Enoki Mushroom|Enoki|Enoki|Enoki|Énoki|Enoki-Pilz
+Oyster Mushroom|Oesterzwam|Seta de ostra|Cogumelo-ostra|Pleurote|Austernpilz
+Apple|Appel|Manzana|Maçã|Pomme|Apfel
+Bamboo Shoot|Bamboescheut|Brote de bambú|Broto de bambu|Pousse de bambou|Bambussprosse
+Plum|Pruim|Ciruela|Ameixa|Prune|Pflaume
+Mango|Mango|Mango|Manga|Mangue|Mango
+Avocado|Avocado|Aguacate|Abacate|Avocat|Avocado
+Cactus Fruit|Cactusvrucht|Fruta de cactus|Fruto de cacto|Fruit de cactus|Kaktusfrucht
+Wood|Hout|Madera|Madeira|Bois|Holz
+Hexia|Hexia|Hexia|Hexia|Hexia|Hexia
+Taffeh|Taffeh|Taffeh|Taffeh|Taffeh|Taffeh
+Islets|Eilandjes|Islotes|Ilhotas|Îlots|Inselchen
+Gathering|Verzamelen|Recolección|Coleta|Cueillette|Sammeln
+Glenn's Goods|Glenn's Goods|Glenn's Goods|Glenn's Goods|Glenn's Goods|Glenn's Goods
+Islet Exploration|Eilandverkenning|Exploración de islotes|Exploração de ilhotas|Exploration des îlots|Inselerkundung
+Neighbor Event Reward|Beloning buren-event|Recompensa de evento vecinal|Recompensa de evento de vizinhos|Récompense d'événement de voisinage|Nachbarschafts-Event-Belohnung

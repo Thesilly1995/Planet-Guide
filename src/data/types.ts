@@ -29,6 +29,20 @@ export interface CollectionItem {
   time?: TimeOfDay;
   /** Verkoopprijs in munten. */
   price?: number;
+  /** Sleutel van de groep (zie `CollectionDef.groups`), bv. de bloemsoort bij een kleurvariant. */
+  group?: string;
+  /** Kleurstipjes (hex) op de kaart, bv. de kleuren van een bloemvariant. */
+  colors?: string[];
+}
+
+/** Een (uitklapbare) groep items binnen een collectie, bv. één bloemsoort met al zijn kleuren. */
+export interface CollectionGroup {
+  key: string;
+  label: Localized;
+  /** Sub-tab waar de groep onder valt (alleen voor de volgorde). */
+  sub?: string;
+  /** Standaard dichtgeklapt (de gebruiker klapt hem open). */
+  collapsed?: boolean;
 }
 
 export interface CollectionDef {
@@ -49,5 +63,7 @@ export interface CollectionDef {
   statuses: StatusKey[];
   /** Gebruikers kunnen per item sterren 1 t/m 5 los aanvinken (bv. gevangen sterkwaliteit). */
   stars?: boolean;
+  /** Groepen met een kop (tik om in/uit te klappen). Items verwijzen ernaar via `group`. */
+  groups?: CollectionGroup[];
   items: CollectionItem[];
 }

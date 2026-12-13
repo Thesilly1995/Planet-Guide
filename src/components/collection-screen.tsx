@@ -7,7 +7,7 @@ import { ProgressBar } from '@/components/progress-bar';
 import { ScreenHeader } from '@/components/screen-header';
 import { Segmented } from '@/components/segmented';
 import { type ThemeColors, useColors } from '@/constants/colors';
-import type { CollectionDef, CollectionItem, Season, TimeOfDay } from '@/data/types';
+import type { CollectionDef, CollectionGroup, CollectionItem, Season, TimeOfDay } from '@/data/types';
 import { useBottomSpace } from '@/hooks/use-bottom-space';
 import { useLanguage } from '@/hooks/use-language';
 import { countDone, useProgress } from '@/hooks/use-progress';
@@ -26,6 +26,17 @@ export function starsKey(collectionId: string) {
 }
 const ALL_SUBS = '__all__';
 
+type GroupRow =
+  | {
+      kind: 'header';
+      key: string;
+      group: CollectionGroup;
+      done: number;
+      total: number;
+      open: boolean;
+    }
+  | { kind: 'cards'; key: string; items: CollectionItem[] };
+
 /**
  * Generiek collectiescherm: zoeken, filteren op sub-categorie en status, en
  * per item de status bijhouden. Tik = volgende status, lang drukken = details.
@@ -43,6 +54,10 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
   const [season, setSeason] = useState<Season | 'all'>('all');
   const [sortAZ, setSortAZ] = useState(false);
   const [detail, setDetail] = useState<CollectionItem | null>(null);
+  /** Handmatig open/dicht geklapte groepen; anders geldt `group.collapsed`. */
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+
+  const groupMap = useMemo(() => new Map((collection.groups ?? []).map((g) => [g.key, g])), [collection.groups]);
 
   const doneStatus = collection.statuses.length;
   const statusCount = collection.statuses.length + 1;
@@ -58,7 +73,15 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
     const q = query.trim().toLowerCase();
     const result = subItems.filter((item) => {
       // Zoeken in de gekozen taal én in het Engels (de naam die veel spelers kennen).
-      if (q && !tr(item.name, language).toLowerCase().includes(q) && !item.name.en.toLowerCase().includes(q)) return false;
+      // Bij groepen (bv. bloemsoort) telt ook de groepsnaam mee: "lelie" vindt alle lelies.
+      const group = item.group ? groupMap.get(item.group) : undefined;
+      if (
+        q &&
+        !tr(item.name, language).toLowerCase().includes(q) &&
+        !item.name.en.toLowerCase().includes(q) &&
+        !(group && (tr(group.label, language).toLowerCase().includes(q) || group.label.en.toLowerCase().includes(q)))
+      )
+        return false;
       if (season !== 'all' && item.seasons && !item.seasons.includes(season)) return false;
       const s = getStatus(collection.id, item.id);
       if (filter === 'open' && s >= doneStatus) return false;
@@ -67,7 +90,64 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
     });
     if (sortAZ) result.sort((a, b) => tr(a.name, language).localeCompare(tr(b.name, language), language));
     return result;
-  }, [subItems, query, language, season, sortAZ, filter, getStatus, collection.id, doneStatus]);
+  }, [subItems, query, language, season, sortAZ, filter, getStatus, collection.id, doneStatus, groupMap]);
+
+  const searching = query.trim().length > 0;
+
+  /** Met groepen: kop per groep (volgorde sub-tab, dan groep) en daaronder rijen van 3 kaarten. */
+  const rows = useMemo<GroupRow[] | null>(() => {
+    const defs = collection.groups;
+    if (!defs) return null;
+    const subIndex = (k?: string) => {
+      const i = collection.subTabs?.findIndex((x) => x.key === k) ?? -1;
+      return i < 0 ? Number.MAX_SAFE_INTEGER : i;
+    };
+    const groupIndex = new Map(defs.map((g, i) => [g.key, i]));
+    const buckets = new Map<string, CollectionItem[]>();
+    for (const item of visible) {
+      const k = item.group ?? '';
+      const list = buckets.get(k);
+      if (list) list.push(item);
+      else buckets.set(k, [item]);
+    }
+    const keys = [...buckets.keys()].sort((a, b) => {
+      const ga = groupMap.get(a);
+      const gb = groupMap.get(b);
+      return subIndex(ga?.sub) - subIndex(gb?.sub) || (groupIndex.get(a) ?? -1) - (groupIndex.get(b) ?? -1);
+    });
+    const out: GroupRow[] = [];
+    for (const k of keys) {
+      const list = buckets.get(k)!;
+      const group = groupMap.get(k);
+      let open = true;
+      if (group) {
+        const all = subItems.filter((i) => i.group === k).map((i) => i.id);
+        open = searching || (openGroups[k] ?? !group.collapsed);
+        out.push({
+          kind: 'header',
+          key: `h:${k}`,
+          group,
+          done: countDone(data, collection.id, all, doneStatus),
+          total: all.length,
+          open,
+        });
+      }
+      if (!open) continue;
+      for (let i = 0; i < list.length; i += 3)
+        out.push({
+          kind: 'cards',
+          key: `r:${k}:${i}`,
+          items: list.slice(i, i + 3),
+        });
+    }
+    return out;
+  }, [collection.groups, collection.subTabs, collection.id, visible, groupMap, subItems, searching, openGroups, data, doneStatus]);
+
+  const toggleGroup = (g: CollectionGroup) =>
+    setOpenGroups((prev) => ({
+      ...prev,
+      [g.key]: !(prev[g.key] ?? !g.collapsed),
+    }));
 
   const done = countDone(
     data,
@@ -93,8 +173,75 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
 
   const statusLabel = (s: number) => (s === 0 ? t.collections.notStarted : t.statuses[collection.statuses[s - 1]]);
 
+  const renderCard = (item: CollectionItem) => {
+    const s = getStatus(collection.id, item.id);
+    const isDone = s >= doneStatus;
+    return (
+      <Pressable
+        key={item.id}
+        style={[styles.card, s > 0 && styles.cardStarted, isDone && styles.cardDone]}
+        onPress={() => setStatus(collection.id, item.id, (s + 1) % statusCount)}
+        onLongPress={() => setDetail(item)}
+        accessibilityRole="button"
+        accessibilityLabel={`${tr(item.name, language)}: ${statusLabel(s)}`}>
+        <ItemVisual item={item} fallback={collection.icon} styles={styles} />
+        <Text style={styles.name} numberOfLines={2}>
+          {tr(item.name, language)}
+        </Text>
+        {(item.seasons || item.time) && (
+          <Text style={styles.meta} numberOfLines={1}>
+            {[seasonText(item, true), item.time ? TIME_EMOJI[item.time] : null].filter(Boolean).join(' · ')}
+          </Text>
+        )}
+        {item.colors && (
+          <View style={styles.dots}>
+            {item.colors.map((c, i) => (
+              <View key={i} style={[styles.dot, { backgroundColor: c }]} />
+            ))}
+          </View>
+        )}
+        {item.price !== undefined && <Text style={styles.meta}>{`🪙 ${item.price}`}</Text>}
+        {collection.stars && <StarRow mask={starMask(item.id)} onToggle={(star) => toggleStar(item.id, star)} styles={styles} />}
+        {s > 0 && (
+          <View style={[styles.badge, isDone ? styles.badgeDone : styles.badgeStarted]}>
+            <Text style={styles.badgeText}>{isDone ? '✓' : statusLabel(s)}</Text>
+          </View>
+        )}
+      </Pressable>
+    );
+  };
+
+  const listHeader =
+    collection.items.length > 0 ? (
+      <View style={styles.listHeader}>
+        <ProgressBar value={done} total={subItems.length} color={collection.gradient[1]} />
+        <Text style={styles.hint}>{t.collections.hint}</Text>
+      </View>
+    ) : null;
+  const listEmpty =
+    collection.items.length === 0 ? (
+      <View style={styles.empty}>
+        <Text style={styles.emptyIcon}>{collection.icon}</Text>
+        <Text style={styles.emptyTitle}>{t.collections.emptyTitle}</Text>
+        <Text style={styles.emptyText}>{t.collections.emptyText}</Text>
+      </View>
+    ) : (
+      <Text style={styles.noResults}>{t.collections.noResults}</Text>
+    );
+  const listFooter = (
+    <View style={styles.footer}>
+      <DisclaimerBox text={t.disclaimer} />
+    </View>
+  );
+
   const subOptions = collection.subTabs
-    ? [{ key: ALL_SUBS, label: t.collections.filterAll }, ...collection.subTabs.map((s) => ({ key: s.key, label: tr(s.label, language) }))]
+    ? [
+        { key: ALL_SUBS, label: t.collections.filterAll },
+        ...collection.subTabs.map((s) => ({
+          key: s.key,
+          label: tr(s.label, language),
+        })),
+      ]
     : null;
 
   return (
@@ -141,7 +288,10 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
           <Segmented<Season | 'all'>
             options={[
               { key: 'all', label: t.seasons.all },
-              ...SEASON_ORDER.map((x) => ({ key: x, label: `${SEASON_EMOJI[x]} ${t.seasons[x]}` })),
+              ...SEASON_ORDER.map((x) => ({
+                key: x,
+                label: `${SEASON_EMOJI[x]} ${t.seasons[x]}`,
+              })),
             ]}
             value={season}
             onChange={setSeason}
@@ -149,65 +299,49 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
         )}
       </View>
 
-      <FlatList
-        data={visible}
-        keyExtractor={(item) => item.id}
-        numColumns={3}
-        columnWrapperStyle={styles.row}
-        contentContainerStyle={[styles.list, { paddingBottom: bottomSpace }]}
-        keyboardShouldPersistTaps="handled"
-        ListHeaderComponent={
-          collection.items.length > 0 ? (
-            <View style={styles.listHeader}>
-              <ProgressBar value={done} total={subItems.length} color={collection.gradient[1]} />
-              <Text style={styles.hint}>{t.collections.hint}</Text>
-            </View>
-          ) : null
-        }
-        ListEmptyComponent={
-          collection.items.length === 0 ? (
-            <View style={styles.empty}>
-              <Text style={styles.emptyIcon}>{collection.icon}</Text>
-              <Text style={styles.emptyTitle}>{t.collections.emptyTitle}</Text>
-              <Text style={styles.emptyText}>{t.collections.emptyText}</Text>
-            </View>
-          ) : (
-            <Text style={styles.noResults}>{t.collections.noResults}</Text>
-          )
-        }
-        ListFooterComponent={<View style={styles.footer}><DisclaimerBox text={t.disclaimer} /></View>}
-        renderItem={({ item }) => {
-          const s = getStatus(collection.id, item.id);
-          const isDone = s >= doneStatus;
-          return (
-            <Pressable
-              style={[styles.card, s > 0 && styles.cardStarted, isDone && styles.cardDone]}
-              onPress={() => setStatus(collection.id, item.id, (s + 1) % statusCount)}
-              onLongPress={() => setDetail(item)}
-              accessibilityRole="button"
-              accessibilityLabel={`${tr(item.name, language)}: ${statusLabel(s)}`}>
-              <ItemVisual item={item} fallback={collection.icon} styles={styles} />
-              <Text style={styles.name} numberOfLines={2}>
-                {tr(item.name, language)}
-              </Text>
-              {(item.seasons || item.time) && (
-                <Text style={styles.meta} numberOfLines={1}>
-                  {[seasonText(item, true), item.time ? TIME_EMOJI[item.time] : null].filter(Boolean).join(' · ')}
+      {rows ? (
+        <FlatList
+          data={rows}
+          keyExtractor={(r) => r.key}
+          contentContainerStyle={[styles.list, { paddingBottom: bottomSpace }]}
+          keyboardShouldPersistTaps="handled"
+          ListHeaderComponent={listHeader}
+          ListEmptyComponent={listEmpty}
+          ListFooterComponent={listFooter}
+          renderItem={({ item: r }) =>
+            r.kind === 'header' ? (
+              <Pressable
+                style={styles.groupHeader}
+                onPress={() => toggleGroup(r.group)}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: r.open }}>
+                <Text style={styles.groupChevron}>{r.open ? '▾' : '▸'}</Text>
+                <Text style={styles.groupTitle} numberOfLines={1}>
+                  {tr(r.group.label, language)}
                 </Text>
-              )}
-              {item.price !== undefined && <Text style={styles.meta}>{`🪙 ${item.price}`}</Text>}
-              {collection.stars && (
-                <StarRow mask={starMask(item.id)} onToggle={(star) => toggleStar(item.id, star)} styles={styles} />
-              )}
-              {s > 0 && (
-                <View style={[styles.badge, isDone ? styles.badgeDone : styles.badgeStarted]}>
-                  <Text style={styles.badgeText}>{isDone ? '✓' : statusLabel(s)}</Text>
-                </View>
-              )}
-            </Pressable>
-          );
-        }}
-      />
+                <Text style={[styles.groupCount, r.done === r.total && styles.groupCountDone]}>
+                  {r.done === r.total ? `✓ ${r.done}/${r.total}` : `${r.done}/${r.total}`}
+                </Text>
+              </Pressable>
+            ) : (
+              <View style={styles.groupRow}>{r.items.map(renderCard)}</View>
+            )
+          }
+        />
+      ) : (
+        <FlatList
+          data={visible}
+          keyExtractor={(item) => item.id}
+          numColumns={3}
+          columnWrapperStyle={styles.row}
+          contentContainerStyle={[styles.list, { paddingBottom: bottomSpace }]}
+          keyboardShouldPersistTaps="handled"
+          ListHeaderComponent={listHeader}
+          ListEmptyComponent={listEmpty}
+          ListFooterComponent={listFooter}
+          renderItem={({ item }) => renderCard(item)}
+        />
+      )}
 
       <Modal visible={detail !== null} transparent animationType="fade" onRequestClose={() => setDetail(null)}>
         <Pressable style={styles.backdrop} onPress={() => setDetail(null)}>
@@ -217,6 +351,9 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
                 <View style={styles.sheetVisual}>
                   <ItemVisual item={detail} fallback={collection.icon} styles={styles} large />
                 </View>
+                {detail.group && groupMap.get(detail.group) ? (
+                  <Text style={styles.sheetGroup}>{tr(groupMap.get(detail.group)!.label, language)}</Text>
+                ) : null}
                 <Text style={styles.sheetTitle}>{tr(detail.name, language)}</Text>
                 {detail.details?.map((d, i) => (
                   <View key={i} style={styles.detailRow}>
@@ -227,9 +364,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
                 {collection.subTabsAreLocations && detail.sub ? (
                   <View style={styles.detailRow}>
                     <Text style={styles.detailLabel}>{t.collections.location}</Text>
-                    <Text style={styles.detailValue}>
-                      {tr(collection.subTabs?.find((x) => x.key === detail.sub)?.label, language)}
-                    </Text>
+                    <Text style={styles.detailValue}>{tr(collection.subTabs?.find((x) => x.key === detail.sub)?.label, language)}</Text>
                   </View>
                 ) : null}
                 {detail.seasons ? (
@@ -347,7 +482,14 @@ function makeStyles(c: ThemeColors) {
     controls: { paddingHorizontal: 16, paddingTop: 12, gap: 8 },
     filterRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     filterGrow: { flex: 1 },
-    sortPill: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, backgroundColor: c.card, borderWidth: 1, borderColor: c.line },
+    sortPill: {
+      paddingHorizontal: 12,
+      paddingVertical: 6,
+      borderRadius: 999,
+      backgroundColor: c.card,
+      borderWidth: 1,
+      borderColor: c.line,
+    },
     sortPillActive: { backgroundColor: c.accent, borderColor: c.accent },
     sortText: { fontSize: 12, fontWeight: '700', color: c.inkSoft },
     sortTextActive: { color: '#FFFFFF' },
@@ -365,6 +507,7 @@ function makeStyles(c: ThemeColors) {
     listHeader: { gap: 6, marginBottom: 4 },
     hint: { fontSize: 11, color: c.inkSoft, textAlign: 'center' },
     row: { gap: 10 },
+    groupRow: { flexDirection: 'row', gap: 10 },
     card: {
       flex: 1,
       maxWidth: '32%',
@@ -380,41 +523,142 @@ function makeStyles(c: ThemeColors) {
     cardDone: { backgroundColor: c.doneBg, borderColor: c.doneBorder },
     visual: { width: 56, height: 56, borderRadius: 14 },
     visualLarge: { width: 120, height: 120, borderRadius: 24 },
-    emojiWrap: { backgroundColor: c.iconBg, alignItems: 'center', justifyContent: 'center' },
+    emojiWrap: {
+      backgroundColor: c.iconBg,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
     emoji: { fontSize: 28 },
     emojiLarge: { fontSize: 60 },
-    name: { fontSize: 11, color: c.ink, textAlign: 'center', fontWeight: '600' },
+    name: {
+      fontSize: 11,
+      color: c.ink,
+      textAlign: 'center',
+      fontWeight: '600',
+    },
     meta: { fontSize: 10, color: c.inkSoft, textAlign: 'center' },
+    dots: { flexDirection: 'row', gap: 3 },
+    dot: {
+      width: 9,
+      height: 9,
+      borderRadius: 5,
+      borderWidth: 1,
+      borderColor: c.line,
+    },
+    groupHeader: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      backgroundColor: c.card,
+      borderRadius: 14,
+      borderWidth: 1,
+      borderColor: c.line,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+    },
+    groupChevron: { fontSize: 14, color: c.accentDark, width: 14 },
+    groupTitle: { flex: 1, fontSize: 14, fontWeight: '800', color: c.ink },
+    groupCount: { fontSize: 12, fontWeight: '700', color: c.inkSoft },
+    groupCountDone: { color: c.mint },
     starRow: { flexDirection: 'row', gap: 1 },
     star: { paddingHorizontal: 1 },
     starText: { fontSize: 15 },
     starRowLarge: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    starLarge: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: c.line, backgroundColor: c.surfaceSoft },
+    starLarge: {
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      borderRadius: 999,
+      borderWidth: 1,
+      borderColor: c.line,
+      backgroundColor: c.surfaceSoft,
+    },
     starTextLarge: { fontSize: 14, fontWeight: '800' },
     starOn: { color: '#F5B82E' },
     starOff: { color: c.inkSoft, opacity: 0.3 },
-    badge: { position: 'absolute', top: 6, right: 6, borderRadius: 999, paddingHorizontal: 6, paddingVertical: 2 },
+    badge: {
+      position: 'absolute',
+      top: 6,
+      right: 6,
+      borderRadius: 999,
+      paddingHorizontal: 6,
+      paddingVertical: 2,
+    },
     badgeDone: { backgroundColor: c.mint },
     badgeStarted: { backgroundColor: c.sun },
     badgeText: { fontSize: 10, fontWeight: '800', color: '#FFFFFF' },
     empty: { alignItems: 'center', padding: 32, gap: 8 },
     emptyIcon: { fontSize: 48 },
     emptyTitle: { fontSize: 17, fontWeight: '800', color: c.ink },
-    emptyText: { fontSize: 13, color: c.inkSoft, textAlign: 'center', lineHeight: 19 },
+    emptyText: {
+      fontSize: 13,
+      color: c.inkSoft,
+      textAlign: 'center',
+      lineHeight: 19,
+    },
     noResults: { textAlign: 'center', color: c.inkSoft, padding: 24 },
     footer: { marginTop: 16 },
-    backdrop: { flex: 1, backgroundColor: 'rgba(10,8,30,0.55)', justifyContent: 'center', padding: 24 },
-    sheet: { backgroundColor: c.card, borderRadius: 24, maxHeight: '85%', width: '100%', maxWidth: 440, alignSelf: 'center' },
+    backdrop: {
+      flex: 1,
+      backgroundColor: 'rgba(10,8,30,0.55)',
+      justifyContent: 'center',
+      padding: 24,
+    },
+    sheet: {
+      backgroundColor: c.card,
+      borderRadius: 24,
+      maxHeight: '85%',
+      width: '100%',
+      maxWidth: 440,
+      alignSelf: 'center',
+    },
     sheetContent: { padding: 20, gap: 10 },
     sheetVisual: { alignItems: 'center' },
-    sheetTitle: { fontSize: 20, fontWeight: '800', color: c.ink, textAlign: 'center' },
-    detailRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, borderBottomWidth: 1, borderBottomColor: c.line, paddingVertical: 6 },
+    sheetGroup: {
+      fontSize: 12,
+      fontWeight: '800',
+      color: c.inkSoft,
+      textAlign: 'center',
+      textTransform: 'uppercase',
+    },
+    sheetTitle: {
+      fontSize: 20,
+      fontWeight: '800',
+      color: c.ink,
+      textAlign: 'center',
+    },
+    detailRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      gap: 12,
+      borderBottomWidth: 1,
+      borderBottomColor: c.line,
+      paddingVertical: 6,
+    },
     detailLabel: { fontSize: 13, color: c.inkSoft },
-    detailValue: { fontSize: 13, color: c.ink, fontWeight: '600', flexShrink: 1, textAlign: 'right' },
+    detailValue: {
+      fontSize: 13,
+      color: c.ink,
+      fontWeight: '600',
+      flexShrink: 1,
+      textAlign: 'right',
+    },
     note: { fontSize: 13, color: c.inkSoft, lineHeight: 19 },
-    sectionLabel: { fontSize: 12, fontWeight: '800', color: c.inkSoft, marginTop: 6, textTransform: 'uppercase' },
+    sectionLabel: {
+      fontSize: 12,
+      fontWeight: '800',
+      color: c.inkSoft,
+      marginTop: 6,
+      textTransform: 'uppercase',
+    },
     statusRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    statusButton: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: c.line, backgroundColor: c.surfaceSoft },
+    statusButton: {
+      paddingHorizontal: 14,
+      paddingVertical: 8,
+      borderRadius: 999,
+      borderWidth: 1,
+      borderColor: c.line,
+      backgroundColor: c.surfaceSoft,
+    },
     statusButtonActive: { backgroundColor: c.accent, borderColor: c.accent },
     statusButtonText: { fontSize: 13, fontWeight: '700', color: c.inkSoft },
     statusButtonTextActive: { color: '#FFFFFF' },

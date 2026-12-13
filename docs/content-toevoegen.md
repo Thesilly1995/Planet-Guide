@@ -7,7 +7,7 @@ Elke collectie staat in `src/data/collections/<naam>.ts`:
 | Vissen | `fish.ts` | `vissen` (sub-tabs `rivier`, `laagland`, `hoogland`, `zee`) | Verzameld + 1–5 sterren |
 | Insecten | `insects.ts` | `insecten` (sub-tabs per plek: `lucht`, `bomen`, `bloemen`, `struiken`, `grond`, `rotsen`, `gewassen`, `kliffen`) | Verzameld + 1–5 sterren |
 | Zeekust | `seashore.ts` | `zeekust` | Verzameld + 1–5 sterren |
-| Gewassen, wilde ingrediënten & bloemen | `crops.ts` | `gewassen` (sub-tabs `gewassen`, `wild`, `bloemen`) | Verzameld |
+| Gewassen, bloemen & bomen | `crops.ts` (gegenereerd) | `gewassen` (sub-tabs `gewassen`, `wild`, `bloemen`, `bomen`; met groepen) | Verzameld |
 | Hout & steen | `wood-stone.ts` | `hout-steen` (sub-tabs `hout`, `steen`) | Verzameld |
 | Meubels | `furniture.ts` | `meubels` | In bezit |
 | Vignettes | `vignettes.ts` | `vignettes` | Geplaatst → Voltooid |
@@ -28,8 +28,16 @@ Een item ziet er zo uit:
   seasons: ['spring', 'summer', 'autumn', 'winter'], // alle 4 = "Alle seizoenen"
   time: 'any',                     // 'any' (hele dag) | 'day' (overdag) | 'night' ('s nachts)
   price: 35,                       // verkoopprijs in munten
+  group: 'lily',                   // optioneel: groep (zie hieronder)
+  colors: ['#EBEDF1'],             // optioneel: kleurstipjes op de kaart
 }
 ```
+
+Groepen: geef de collectie `groups: [{ key, label, sub?, collapsed? }]` en zet op elk
+item `group`. Het scherm toont dan per groep een kop met voortgang (bv. "Lelie 1/6") die je
+in- en uitklapt; `collapsed: true` = standaard dicht. Zoeken vindt ook op groepsnaam en
+klapt groepen met treffers automatisch open. Gebruikt bij gewassen (bloemsoort met
+kleurvarianten; graan/groenten/fruit; fruitbomen/overige bomen/struiken).
 
 Sterren: zet `stars: true` op de collectie; gebruikers kunnen dan per item 1★ t/m 5★
 los aanvinken (opgeslagen als bitmasker onder `<collectie-id>:stars`). Een ster
@@ -52,3 +60,14 @@ python3 scripts/gameta/import.py
 Nieuwe items zonder vertaling worden gemeld; voeg ze toe aan
 `scripts/gameta/translations/<categorie>.txt` (`Engels|nl|es|pt|fr|de`) en draai
 het script opnieuw. Geen plaatjes (bewuste keuze).
+
+## Gewassen, bloemen en bomen verversen
+
+```bash
+python3 scripts/gameta/import_plants.py
+```
+
+Genereert `src/data/collections/crops.ts` (niet met de hand bewerken) uit
+gameta.gg crops/flowers/trees (+ detailpagina's van gewassen voor de zaadbron).
+Vertalingen: `scripts/gameta/translations/plants.txt` en `flowers.txt` (daarin ook de
+kleurnamen van de bloemvarianten).
