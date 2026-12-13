@@ -6,6 +6,10 @@ import type { Localized } from '@/lib/localize';
 /** Statuslabels komen uit `strings.statuses` — zo zijn ze automatisch vertaald. */
 export type StatusKey = keyof Strings['statuses'];
 
+export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
+/** Dagdeel waarop het item te vinden is: hele dag, alleen overdag of alleen 's nachts. */
+export type TimeOfDay = 'any' | 'day' | 'night';
+
 export interface CollectionItem {
   /** Stabiele, unieke id binnen de collectie (bv. "goudvis"). Nooit wijzigen na release: voortgang hangt eraan. */
   id: string;
@@ -20,6 +24,9 @@ export interface CollectionItem {
   details?: { label: Localized; value: Localized | string }[];
   /** Korte notitie onderaan het detailvenster. */
   note?: Localized;
+  /** Seizoenen waarin het item voorkomt (alle 4 = "alle seizoenen"). */
+  seasons?: Season[];
+  time?: TimeOfDay;
 }
 
 export interface CollectionDef {
@@ -36,5 +43,7 @@ export interface CollectionDef {
    * Status 0 = "nog niet"; status i = `statuses[i - 1]`. Het laatste is "klaar".
    */
   statuses: StatusKey[];
+  /** Gebruikers kunnen per item sterren 1 t/m 5 los aanvinken (bv. gevangen sterkwaliteit). */
+  stars?: boolean;
   items: CollectionItem[];
 }

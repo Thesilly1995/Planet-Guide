@@ -7,13 +7,23 @@ import { ProgressBar } from '@/components/progress-bar';
 import { ScreenHeader } from '@/components/screen-header';
 import { Segmented } from '@/components/segmented';
 import { type ThemeColors, useColors } from '@/constants/colors';
-import type { CollectionDef, CollectionItem } from '@/data/types';
+import type { CollectionDef, CollectionItem, Season, TimeOfDay } from '@/data/types';
 import { useBottomSpace } from '@/hooks/use-bottom-space';
 import { useLanguage } from '@/hooks/use-language';
 import { countDone, useProgress } from '@/hooks/use-progress';
 import { tr } from '@/lib/localize';
 
 type StatusFilter = 'all' | 'open' | 'done';
+
+const SEASON_ORDER: Season[] = ['spring', 'summer', 'autumn', 'winter'];
+const SEASON_EMOJI: Record<Season, string> = { spring: '🌸', summer: '🌻', autumn: '🍂', winter: '❄️' };
+const TIME_EMOJI: Record<TimeOfDay, string> = { any: '🕒', day: '☀️', night: '🌙' };
+const STAR_COUNT = 5;
+
+/** Sterren staan als bitmasker (bit 0 = 1 ster … bit 4 = 5 sterren) onder een eigen sleutel in de voortgang. */
+export function starsKey(collectionId: string) {
+  return `${collectionId}:stars`;
+}
 const ALL_SUBS = '__all__';
 
 /**
@@ -57,6 +67,21 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
     subItems.map((i) => i.id),
     doneStatus
   );
+
+  const starMask = (itemId: string) => getStatus(starsKey(collection.id), itemId);
+  const toggleStar = (itemId: string, star: number) => {
+    const next = starMask(itemId) ^ (1 << (star - 1));
+    setStatus(starsKey(collection.id), itemId, next);
+    // Een ster aanvinken betekent dat je het item hebt: dan meteen als verzameld markeren.
+    if (next !== 0 && getStatus(collection.id, itemId) === 0) setStatus(collection.id, itemId, doneStatus);
+  };
+
+  const seasonText = (item: CollectionItem, short: boolean) => {
+    if (!item.seasons) return null;
+    if (item.seasons.length === 4) return t.seasons.all;
+    const ordered = SEASON_ORDER.filter((x) => item.seasons!.includes(x));
+    return short ? ordered.map((x) => SEASON_EMOJI[x]).join('') : ordered.map((x) => `${SEASON_EMOJI[x]} ${t.seasons[x]}`).join(', ');
+  };
 
   const statusLabel = (s: number) => (s === 0 ? t.collections.notStarted : t.statuses[collection.statuses[s - 1]]);
 
@@ -132,10 +157,18 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
               onLongPress={() => setDetail(item)}
               accessibilityRole="button"
               accessibilityLabel={`${tr(item.name, language)}: ${statusLabel(s)}`}>
-              <ItemVisual item={item} styles={styles} />
+              <ItemVisual item={item} fallback={collection.icon} styles={styles} />
               <Text style={styles.name} numberOfLines={2}>
                 {tr(item.name, language)}
               </Text>
+              {(item.seasons || item.time) && (
+                <Text style={styles.meta} numberOfLines={1}>
+                  {[seasonText(item, true), item.time ? TIME_EMOJI[item.time] : null].filter(Boolean).join(' · ')}
+                </Text>
+              )}
+              {collection.stars && (
+                <StarRow mask={starMask(item.id)} onToggle={(star) => toggleStar(item.id, star)} styles={styles} />
+              )}
               {s > 0 && (
                 <View style={[styles.badge, isDone ? styles.badgeDone : styles.badgeStarted]}>
                   <Text style={styles.badgeText}>{isDone ? '✓' : statusLabel(s)}</Text>
@@ -152,7 +185,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
             <Pressable style={styles.sheet} onPress={() => {}}>
               <ScrollView contentContainerStyle={styles.sheetContent}>
                 <View style={styles.sheetVisual}>
-                  <ItemVisual item={detail} styles={styles} large />
+                  <ItemVisual item={detail} fallback={collection.icon} styles={styles} large />
                 </View>
                 <Text style={styles.sheetTitle}>{tr(detail.name, language)}</Text>
                 {detail.details?.map((d, i) => (
@@ -161,7 +194,25 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
                     <Text style={styles.detailValue}>{tr(d.value, language)}</Text>
                   </View>
                 ))}
+                {detail.seasons ? (
+                  <View style={styles.detailRow}>
+                    <Text style={styles.detailLabel}>{t.collections.seasons}</Text>
+                    <Text style={styles.detailValue}>{seasonText(detail, false)}</Text>
+                  </View>
+                ) : null}
+                {detail.time ? (
+                  <View style={styles.detailRow}>
+                    <Text style={styles.detailLabel}>{t.collections.time}</Text>
+                    <Text style={styles.detailValue}>{`${TIME_EMOJI[detail.time]} ${t.times[detail.time]}`}</Text>
+                  </View>
+                ) : null}
                 {detail.note ? <Text style={styles.note}>{tr(detail.note, language)}</Text> : null}
+                {collection.stars && (
+                  <>
+                    <Text style={styles.sectionLabel}>{t.collections.stars}</Text>
+                    <StarRow mask={starMask(detail.id)} onToggle={(star) => toggleStar(detail.id, star)} styles={styles} large />
+                  </>
+                )}
                 <Text style={styles.sectionLabel}>{t.collections.status}</Text>
                 <View style={styles.statusRow}>
                   {Array.from({ length: statusCount }, (_, s) => {
@@ -188,7 +239,52 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
   );
 }
 
-function ItemVisual({ item, styles, large }: { item: CollectionItem; styles: ReturnType<typeof makeStyles>; large?: boolean }) {
+function StarRow({
+  mask,
+  onToggle,
+  styles,
+  large,
+}: {
+  mask: number;
+  onToggle: (star: number) => void;
+  styles: ReturnType<typeof makeStyles>;
+  large?: boolean;
+}) {
+  return (
+    <View style={large ? styles.starRowLarge : styles.starRow}>
+      {Array.from({ length: STAR_COUNT }, (_, i) => {
+        const star = i + 1;
+        const on = (mask & (1 << i)) !== 0;
+        return (
+          <Pressable
+            key={star}
+            onPress={() => onToggle(star)}
+            hitSlop={large ? 4 : 2}
+            accessibilityRole="checkbox"
+            accessibilityState={{ checked: on }}
+            accessibilityLabel={`${star}★`}
+            style={large ? styles.starLarge : styles.star}>
+            <Text style={[large ? styles.starTextLarge : styles.starText, on ? styles.starOn : styles.starOff]}>
+              {large ? `${star}★` : '★'}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+function ItemVisual({
+  item,
+  fallback,
+  styles,
+  large,
+}: {
+  item: CollectionItem;
+  fallback: string;
+  styles: ReturnType<typeof makeStyles>;
+  large?: boolean;
+}) {
   const size = large ? styles.visualLarge : styles.visual;
   if (item.image) {
     const source = typeof item.image === 'string' ? { uri: item.image } : item.image;
@@ -196,7 +292,7 @@ function ItemVisual({ item, styles, large }: { item: CollectionItem; styles: Ret
   }
   return (
     <View style={[size, styles.emojiWrap]}>
-      <Text style={large ? styles.emojiLarge : styles.emoji}>{item.emoji ?? '❔'}</Text>
+      <Text style={large ? styles.emojiLarge : styles.emoji}>{item.emoji ?? fallback}</Text>
     </View>
   );
 }
@@ -238,6 +334,15 @@ function makeStyles(c: ThemeColors) {
     emoji: { fontSize: 28 },
     emojiLarge: { fontSize: 60 },
     name: { fontSize: 12, color: c.ink, textAlign: 'center', fontWeight: '600' },
+    meta: { fontSize: 10, color: c.inkSoft, textAlign: 'center' },
+    starRow: { flexDirection: 'row', gap: 1 },
+    star: { paddingHorizontal: 1 },
+    starText: { fontSize: 15 },
+    starRowLarge: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+    starLarge: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: c.line, backgroundColor: c.surfaceSoft },
+    starTextLarge: { fontSize: 14, fontWeight: '800' },
+    starOn: { color: '#F5B82E' },
+    starOff: { color: c.inkSoft, opacity: 0.3 },
     badge: { position: 'absolute', top: 6, right: 6, borderRadius: 999, paddingHorizontal: 6, paddingVertical: 2 },
     badgeDone: { backgroundColor: c.mint },
     badgeStarted: { backgroundColor: c.sun },

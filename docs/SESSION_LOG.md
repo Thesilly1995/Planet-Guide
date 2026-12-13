@@ -3,6 +3,29 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-13 — Vissen, insecten & zeekust ingevuld (sessie 1, deel 2)
+
+**Vraag:** namen, seizoen ("alle seizoenen" als alle 4 aan staan) en dagdeel overnemen van
+gameta.gg (fish), en gebruikers per item 1 t/m 5 sterren laten aanvinken — voor vissen,
+insecten en zeekust.
+
+**Gedaan:**
+- Bron: gameta.gg/petit-planet/fish/, /bugs/ en /shore-creatures/ (de site noemt insecten
+  "bugs" en zeekust "shore creatures"). Seizoenen per item uit de HTML gehaald (aangevinkte
+  `class="on"`-spans), dus echt per item, niet overal alle 4.
+- 139 vissen, 96 insecten, 82 zeekustdieren in `src/data/collections/{fish,insects,seashore}.ts`.
+  Item-id = slug van gameta (bv. `calico-koi`). Namen alleen Engels (geen officiële NL-namen bekend).
+- Vissen kregen sub-tabs per watertype (Rivier / Laaglandmeer / Hooglandmeer / Zee) — de site
+  deelt ze zo in; extra t.o.v. de vraag, makkelijk weg te halen.
+- Nieuw in het datamodel: `seasons`, `time` op items; `stars: true` op collecties.
+- Kaart toont seizoen (🌸🌻🍂❄️ of "Alle seizoenen") + dagdeel (🕒 hele dag / ☀️ overdag / 🌙 's nachts)
+  en een rij van 5 sterren. Sterren zijn los aan/uit te vinken (bitmasker in de voortgang,
+  sleutel `<collectie>:stars`, synchroniseert mee met Cloud Save). Een ster aanzetten markeert
+  het item automatisch als verzameld.
+- Geen plaatjes van gameta overgenomen (auteursrecht/hotlinken); kaarten tonen het collectie-icoon.
+- Niet overgenomen (wel beschikbaar op de site): verkoopprijs, zeldzaamheid (grijs/paars/goud),
+  locatie bij insecten (lucht, bomen, bloemen…).
+
 ## 2026-12-13 — Projectopzet (sessie 1)
 
 **Vraag van Silvana:** nieuwe fan-gids-app voor Petit Planet bouwen naar het voorbeeld van

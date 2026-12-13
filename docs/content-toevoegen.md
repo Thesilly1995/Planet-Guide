@@ -4,9 +4,9 @@ Elke collectie staat in `src/data/collections/<naam>.ts`:
 
 | Collectie | Bestand | id (URL + voortgang) | Statussen |
 |---|---|---|---|
-| Vissen | `fish.ts` | `vissen` | Verzameld |
-| Insecten | `insects.ts` | `insecten` | Verzameld |
-| Zeekust | `seashore.ts` | `zeekust` | Verzameld |
+| Vissen | `fish.ts` | `vissen` (sub-tabs `rivier`, `laagland`, `hoogland`, `zee`) | Verzameld + 1–5 sterren |
+| Insecten | `insects.ts` | `insecten` | Verzameld + 1–5 sterren |
+| Zeekust | `seashore.ts` | `zeekust` | Verzameld + 1–5 sterren |
 | Gewassen, wilde ingrediënten & bloemen | `crops.ts` | `gewassen` (sub-tabs `gewassen`, `wild`, `bloemen`) | Verzameld |
 | Hout & steen | `wood-stone.ts` | `hout-steen` (sub-tabs `hout`, `steen`) | Verzameld |
 | Meubels | `furniture.ts` | `meubels` | In bezit |
@@ -26,8 +26,15 @@ Een item ziet er zo uit:
     { label: { nl: 'Locatie', en: 'Location' }, value: { nl: 'Rivier', en: 'River' } },
   ],
   note: { nl: 'Alleen bij regen', en: 'Only when it rains' },
+  seasons: ['spring', 'summer', 'autumn', 'winter'], // alle 4 = "Alle seizoenen"
+  time: 'any',                     // 'any' (hele dag) | 'day' (overdag) | 'night' ('s nachts)
 }
 ```
+
+Sterren: zet `stars: true` op de collectie; gebruikers kunnen dan per item 1★ t/m 5★
+los aanvinken (opgeslagen als bitmasker onder `<collectie-id>:stars`). Een ster
+aanvinken markeert het item ook als verzameld.
+
 
 Statussen aanpassen (bv. recepten "Geleerd → Gekookt"): pas `statuses` van de
 collectie aan en voeg zo nodig een label toe onder `statuses` in
