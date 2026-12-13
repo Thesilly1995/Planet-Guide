@@ -20,7 +20,6 @@ Een item ziet er zo uit:
   id: 'regenboogforel',            // uniek, kleine letters, NOOIT meer wijzigen
   name: { nl: 'Regenboogforel', en: 'Rainbow trout' },
   sub: 'gewassen',                 // alleen bij collecties met sub-tabs
-  image: require('@/assets/images/items/vissen/regenboogforel.png'), // of een URL, of weglaten
   emoji: '🐟',                     // fallback zonder plaatje
   details: [
     { label: { nl: 'Locatie', en: 'Location' }, value: { nl: 'Rivier', en: 'River' } },
@@ -41,8 +40,6 @@ Statussen aanpassen (bv. recepten "Geleerd → Gekookt"): pas `statuses` van de
 collectie aan en voeg zo nodig een label toe onder `statuses` in
 `src/i18n/strings.ts` (in alle 6 talen).
 
-Plaatjes: zet ze in `assets/images/items/<collectie>/` (liefst PNG, ±256×256,
-transparante achtergrond).
 
 ## Vissen, insecten en zeekust verversen
 
