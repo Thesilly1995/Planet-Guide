@@ -9,7 +9,7 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
   (commit 9192b37). De remote-content-URL (`raw.githubusercontent.com/.../main/remote-content.json`)
   werkt nu (HTTP 200).
 - Standaardbranch op GitHub kon vanuit de sessie niet worden aangepast (geen rechten op
-  repo-instellingen): Silvana zet dit zelf via Settings → General → Default branch → `main`.
+  repo-instellingen); Silvana heeft hem zelf op `main` gezet (gecontroleerd via de API).
 - Werkwijze vanaf nu: wijzigingen op de claude-branch, via een (draft) pull request naar `main`.
 
 ## 2026-12-13 — Gewassen, bloemen & bomen (sessie 1, deel 5)
