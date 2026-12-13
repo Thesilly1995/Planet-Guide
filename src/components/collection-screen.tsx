@@ -16,8 +16,8 @@ import { tr } from '@/lib/localize';
 type StatusFilter = 'all' | 'open' | 'done';
 
 const SEASON_ORDER: Season[] = ['spring', 'summer', 'autumn', 'winter'];
-const SEASON_EMOJI: Record<Season, string> = { spring: '🌸', summer: '🌻', autumn: '🍂', winter: '❄️' };
-const TIME_EMOJI: Record<TimeOfDay, string> = { any: '🕒', day: '☀️', night: '🌙' };
+const SEASON_EMOJI: Record<Season, string> = { spring: '🌸', summer: '☀️', autumn: '🍂', winter: '❄️' };
+const TIME_EMOJI: Record<TimeOfDay, string> = { any: '🕒', day: '🌤️', night: '🌙' };
 const STAR_COUNT = 5;
 
 /** Sterren staan als bitmasker (bit 0 = 1 ster … bit 4 = 5 sterren) onder een eigen sleutel in de voortgang. */

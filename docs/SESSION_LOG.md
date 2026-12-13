@@ -3,6 +3,11 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-13 — Icoon zomer (sessie 1, deel 4)
+
+- Op verzoek van Silvana: zomer = ☀️ (was 🌻). Omdat ☀️ eerst "overdag" betekende, is
+  overdag nu 🌤️. Iconen: seizoenen 🌸 ☀️ 🍂 ❄️ · dagdeel 🕒 hele dag / 🌤️ overdag / 🌙 's nachts.
+
 ## 2026-12-13 — Vertalingen, prijs, plek, A–Z en seizoenfilter (sessie 1, deel 3)
 
 **Besluiten van Silvana:**
