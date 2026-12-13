@@ -1,0 +1,37 @@
+# Petit Planet Gids — instructies voor AI-assistenten
+
+Onofficiële fan-gids-app voor de mobiele game **Petit Planet**, opgezet naar het
+voorbeeld van Heartopedia (repo `Thesilly1995/heartopia-guide`). Eigenaar: Silvana (GamerDex).
+
+## Expo is veranderd — vertrouw niet op je trainingsdata
+
+Dit project draait op **Expo SDK 57** (React Native 0.86, React 19.2, Expo Router 57).
+Lees de versie-specifieke docs op https://docs.expo.dev/versions/v57.0.0/ voordat je
+Expo/React Native-API's gebruikt. Native tabs komen op SDK 57 nog uit
+`expo-router/unstable-native-tabs` (pas vanaf SDK 58 `expo-router/native-tabs`).
+
+## Werkwijze
+
+- **Sessielog**: lees `docs/SESSION_LOG.md` voor context over eerdere sessies, en zet na
+  elke sessie met noemenswaardige wijzigingen/besluiten een nieuwe sectie bovenaan.
+  De gebruiker wil dat alles wat besproken en besloten wordt daar meteen wordt vastgelegd.
+- Communiceer met de gebruiker in het Nederlands.
+- Packages toevoegen: `npx expo install <pkg>`. Uitzonderingen (te nieuwe peer-deps):
+  `react-native-purchases@^10`, `react-native-google-mobile-ads@16` — zelfde als Heartopedia.
+- Controleren voor je klaar bent: `npx tsc --noEmit` en `npx expo export -p web`.
+- Content (items per collectie) wordt stap voor stap aangeleverd via screenshots van de
+  gebruiker; zie `docs/content-toevoegen.md`. Verzin geen itemnamen.
+- Na codewijzigingen die de gebruiker zelf uitrolt: altijd eerst `git pull`, dan pas
+  `eas update` / `eas build`.
+
+## Structuur
+
+- `src/app/` — routes. `(tabs)/`: Home, Collecties, Vignettes, Recepten, Profiel (Android: max 5 tabs).
+  `collectie/[id]` (generiek collectiescherm), `account` (Cloud Save), `premium`, `privacy`.
+- `src/data/collections/` — één bestand per collectie; registry in `index.ts`.
+- `src/hooks/use-progress.tsx` — alle voortgang (één AsyncStorage-sleutel) + automatische sync.
+- `src/lib/progress-data.ts` — datamodel + merge (per item wint nieuwste wijziging).
+- `src/i18n/strings.ts` — UI-teksten in nl/en/es/pt/fr/de.
+- `remote-content.json` — events/codes/mededeling zonder app-update (`docs/remote-content.md`).
+- `src/data/privacy-content.json` → `python3 scripts/build-privacy-html.py` → `public/privacy-policy.html`.
+- Setup-docs: `docs/supabase-setup.md`, `docs/revenuecat-setup.md`, `docs/admob-setup.md`.

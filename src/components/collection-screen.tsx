@@ -1,0 +1,269 @@
+import { Image } from 'expo-image';
+import { useMemo, useState } from 'react';
+import { FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+
+import { DisclaimerBox } from '@/components/disclaimer-box';
+import { ProgressBar } from '@/components/progress-bar';
+import { ScreenHeader } from '@/components/screen-header';
+import { Segmented } from '@/components/segmented';
+import { type ThemeColors, useColors } from '@/constants/colors';
+import type { CollectionDef, CollectionItem } from '@/data/types';
+import { useBottomSpace } from '@/hooks/use-bottom-space';
+import { useLanguage } from '@/hooks/use-language';
+import { countDone, useProgress } from '@/hooks/use-progress';
+import { tr } from '@/lib/localize';
+
+type StatusFilter = 'all' | 'open' | 'done';
+const ALL_SUBS = '__all__';
+
+/**
+ * Generiek collectiescherm: zoeken, filteren op sub-categorie en status, en
+ * per item de status bijhouden. Tik = volgende status, lang drukken = details.
+ */
+export function CollectionScreen({ collection, showBack }: { collection: CollectionDef; showBack?: boolean }) {
+  const colors = useColors();
+  const styles = useMemo(() => makeStyles(colors), [colors]);
+  const { language, t } = useLanguage();
+  const { data, getStatus, setStatus } = useProgress();
+  const bottomSpace = useBottomSpace();
+
+  const [sub, setSub] = useState<string>(ALL_SUBS);
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<StatusFilter>('all');
+  const [detail, setDetail] = useState<CollectionItem | null>(null);
+
+  const doneStatus = collection.statuses.length;
+  const statusCount = collection.statuses.length + 1;
+
+  const subItems = useMemo(
+    () => (sub === ALL_SUBS ? collection.items : collection.items.filter((i) => i.sub === sub)),
+    [collection.items, sub]
+  );
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return subItems.filter((item) => {
+      if (q && !tr(item.name, language).toLowerCase().includes(q)) return false;
+      const s = getStatus(collection.id, item.id);
+      if (filter === 'open' && s >= doneStatus) return false;
+      if (filter === 'done' && s < doneStatus) return false;
+      return true;
+    });
+  }, [subItems, query, language, filter, getStatus, collection.id, doneStatus]);
+
+  const done = countDone(
+    data,
+    collection.id,
+    subItems.map((i) => i.id),
+    doneStatus
+  );
+
+  const statusLabel = (s: number) => (s === 0 ? t.collections.notStarted : t.statuses[collection.statuses[s - 1]]);
+
+  const subOptions = collection.subTabs
+    ? [{ key: ALL_SUBS, label: t.collections.filterAll }, ...collection.subTabs.map((s) => ({ key: s.key, label: tr(s.label, language) }))]
+    : null;
+
+  return (
+    <View style={styles.screen}>
+      <ScreenHeader
+        gradient={collection.gradient}
+        icon={collection.icon}
+        title={tr(collection.title, language)}
+        subtitle={t.collections.progress(done, subItems.length)}
+        showBack={showBack}>
+        {subOptions && <Segmented options={subOptions} value={sub} onChange={setSub} onDark />}
+      </ScreenHeader>
+
+      <View style={styles.controls}>
+        <TextInput
+          value={query}
+          onChangeText={setQuery}
+          placeholder={t.collections.search}
+          placeholderTextColor={colors.inkSoft}
+          style={styles.search}
+          clearButtonMode="while-editing"
+        />
+        <Segmented<StatusFilter>
+          options={[
+            { key: 'all', label: t.collections.filterAll },
+            { key: 'open', label: t.collections.filterOpen },
+            { key: 'done', label: t.collections.filterDone },
+          ]}
+          value={filter}
+          onChange={setFilter}
+        />
+      </View>
+
+      <FlatList
+        data={visible}
+        keyExtractor={(item) => item.id}
+        numColumns={3}
+        columnWrapperStyle={styles.row}
+        contentContainerStyle={[styles.list, { paddingBottom: bottomSpace }]}
+        keyboardShouldPersistTaps="handled"
+        ListHeaderComponent={
+          collection.items.length > 0 ? (
+            <View style={styles.listHeader}>
+              <ProgressBar value={done} total={subItems.length} color={collection.gradient[1]} />
+              <Text style={styles.hint}>{t.collections.hint}</Text>
+            </View>
+          ) : null
+        }
+        ListEmptyComponent={
+          collection.items.length === 0 ? (
+            <View style={styles.empty}>
+              <Text style={styles.emptyIcon}>{collection.icon}</Text>
+              <Text style={styles.emptyTitle}>{t.collections.emptyTitle}</Text>
+              <Text style={styles.emptyText}>{t.collections.emptyText}</Text>
+            </View>
+          ) : (
+            <Text style={styles.noResults}>{t.collections.noResults}</Text>
+          )
+        }
+        ListFooterComponent={<View style={styles.footer}><DisclaimerBox text={t.disclaimer} /></View>}
+        renderItem={({ item }) => {
+          const s = getStatus(collection.id, item.id);
+          const isDone = s >= doneStatus;
+          return (
+            <Pressable
+              style={[styles.card, s > 0 && styles.cardStarted, isDone && styles.cardDone]}
+              onPress={() => setStatus(collection.id, item.id, (s + 1) % statusCount)}
+              onLongPress={() => setDetail(item)}
+              accessibilityRole="button"
+              accessibilityLabel={`${tr(item.name, language)}: ${statusLabel(s)}`}>
+              <ItemVisual item={item} styles={styles} />
+              <Text style={styles.name} numberOfLines={2}>
+                {tr(item.name, language)}
+              </Text>
+              {s > 0 && (
+                <View style={[styles.badge, isDone ? styles.badgeDone : styles.badgeStarted]}>
+                  <Text style={styles.badgeText}>{isDone ? '✓' : statusLabel(s)}</Text>
+                </View>
+              )}
+            </Pressable>
+          );
+        }}
+      />
+
+      <Modal visible={detail !== null} transparent animationType="fade" onRequestClose={() => setDetail(null)}>
+        <Pressable style={styles.backdrop} onPress={() => setDetail(null)}>
+          {detail && (
+            <Pressable style={styles.sheet} onPress={() => {}}>
+              <ScrollView contentContainerStyle={styles.sheetContent}>
+                <View style={styles.sheetVisual}>
+                  <ItemVisual item={detail} styles={styles} large />
+                </View>
+                <Text style={styles.sheetTitle}>{tr(detail.name, language)}</Text>
+                {detail.details?.map((d, i) => (
+                  <View key={i} style={styles.detailRow}>
+                    <Text style={styles.detailLabel}>{tr(d.label, language)}</Text>
+                    <Text style={styles.detailValue}>{tr(d.value, language)}</Text>
+                  </View>
+                ))}
+                {detail.note ? <Text style={styles.note}>{tr(detail.note, language)}</Text> : null}
+                <Text style={styles.sectionLabel}>{t.collections.status}</Text>
+                <View style={styles.statusRow}>
+                  {Array.from({ length: statusCount }, (_, s) => {
+                    const active = getStatus(collection.id, detail.id) === s;
+                    return (
+                      <Pressable
+                        key={s}
+                        onPress={() => setStatus(collection.id, detail.id, s)}
+                        style={[styles.statusButton, active && styles.statusButtonActive]}>
+                        <Text style={[styles.statusButtonText, active && styles.statusButtonTextActive]}>{statusLabel(s)}</Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+                <Pressable style={styles.closeButton} onPress={() => setDetail(null)}>
+                  <Text style={styles.closeText}>{t.common.close}</Text>
+                </Pressable>
+              </ScrollView>
+            </Pressable>
+          )}
+        </Pressable>
+      </Modal>
+    </View>
+  );
+}
+
+function ItemVisual({ item, styles, large }: { item: CollectionItem; styles: ReturnType<typeof makeStyles>; large?: boolean }) {
+  const size = large ? styles.visualLarge : styles.visual;
+  if (item.image) {
+    const source = typeof item.image === 'string' ? { uri: item.image } : item.image;
+    return <Image source={source} style={size} contentFit="contain" transition={150} />;
+  }
+  return (
+    <View style={[size, styles.emojiWrap]}>
+      <Text style={large ? styles.emojiLarge : styles.emoji}>{item.emoji ?? '❔'}</Text>
+    </View>
+  );
+}
+
+function makeStyles(c: ThemeColors) {
+  return StyleSheet.create({
+    screen: { flex: 1, backgroundColor: c.bg },
+    controls: { paddingHorizontal: 16, paddingTop: 12, gap: 8 },
+    search: {
+      backgroundColor: c.card,
+      borderRadius: 14,
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+      fontSize: 14,
+      color: c.ink,
+      borderWidth: 1,
+      borderColor: c.line,
+    },
+    list: { padding: 16, gap: 10 },
+    listHeader: { gap: 6, marginBottom: 4 },
+    hint: { fontSize: 11, color: c.inkSoft, textAlign: 'center' },
+    row: { gap: 10 },
+    card: {
+      flex: 1,
+      maxWidth: '32%',
+      alignItems: 'center',
+      backgroundColor: c.card,
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: c.line,
+      padding: 10,
+      gap: 6,
+    },
+    cardStarted: { borderColor: c.sun },
+    cardDone: { backgroundColor: c.doneBg, borderColor: c.doneBorder },
+    visual: { width: 56, height: 56, borderRadius: 14 },
+    visualLarge: { width: 120, height: 120, borderRadius: 24 },
+    emojiWrap: { backgroundColor: c.iconBg, alignItems: 'center', justifyContent: 'center' },
+    emoji: { fontSize: 28 },
+    emojiLarge: { fontSize: 60 },
+    name: { fontSize: 12, color: c.ink, textAlign: 'center', fontWeight: '600' },
+    badge: { position: 'absolute', top: 6, right: 6, borderRadius: 999, paddingHorizontal: 6, paddingVertical: 2 },
+    badgeDone: { backgroundColor: c.mint },
+    badgeStarted: { backgroundColor: c.sun },
+    badgeText: { fontSize: 10, fontWeight: '800', color: '#FFFFFF' },
+    empty: { alignItems: 'center', padding: 32, gap: 8 },
+    emptyIcon: { fontSize: 48 },
+    emptyTitle: { fontSize: 17, fontWeight: '800', color: c.ink },
+    emptyText: { fontSize: 13, color: c.inkSoft, textAlign: 'center', lineHeight: 19 },
+    noResults: { textAlign: 'center', color: c.inkSoft, padding: 24 },
+    footer: { marginTop: 16 },
+    backdrop: { flex: 1, backgroundColor: 'rgba(10,8,30,0.55)', justifyContent: 'center', padding: 24 },
+    sheet: { backgroundColor: c.card, borderRadius: 24, maxHeight: '85%', width: '100%', maxWidth: 440, alignSelf: 'center' },
+    sheetContent: { padding: 20, gap: 10 },
+    sheetVisual: { alignItems: 'center' },
+    sheetTitle: { fontSize: 20, fontWeight: '800', color: c.ink, textAlign: 'center' },
+    detailRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, borderBottomWidth: 1, borderBottomColor: c.line, paddingVertical: 6 },
+    detailLabel: { fontSize: 13, color: c.inkSoft },
+    detailValue: { fontSize: 13, color: c.ink, fontWeight: '600', flexShrink: 1, textAlign: 'right' },
+    note: { fontSize: 13, color: c.inkSoft, lineHeight: 19 },
+    sectionLabel: { fontSize: 12, fontWeight: '800', color: c.inkSoft, marginTop: 6, textTransform: 'uppercase' },
+    statusRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+    statusButton: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: c.line, backgroundColor: c.surfaceSoft },
+    statusButtonActive: { backgroundColor: c.accent, borderColor: c.accent },
+    statusButtonText: { fontSize: 13, fontWeight: '700', color: c.inkSoft },
+    statusButtonTextActive: { color: '#FFFFFF' },
+    closeButton: { alignSelf: 'center', marginTop: 8, padding: 10 },
+    closeText: { color: c.accentDark, fontWeight: '700' },
+  });
+}
