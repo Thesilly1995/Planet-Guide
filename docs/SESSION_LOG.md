@@ -3,6 +3,14 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-13 — Sterren vullen op (sessie 1, deel 7)
+
+- Op verzoek van Silvana: sterren werken nu als waardering. Tik op ster 4 = sterren 1–4
+  gevuld (i.p.v. elke ster los aanvinken); nog eens op dezelfde ster = alles leeg.
+  Geldt voor de kaart én het detailvenster (vissen, insecten, zeekust).
+- Opslag blijft een bitmasker (n sterren = (1<<n)-1); oude losse-sterren-data wordt
+  gelezen als de hoogste aangevinkte ster. Geen migratie nodig.
+
 ## 2026-12-13 — Branch `main` aangemaakt (sessie 1, deel 6)
 
 - Met toestemming van Silvana: `main` aangemaakt op de stand van `claude/wizardly-wozniak-cw78fu`
