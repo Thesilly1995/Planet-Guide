@@ -18,9 +18,14 @@ type StatusFilter = 'all' | 'open' | 'done';
 const SEASON_ORDER: Season[] = ['spring', 'summer', 'autumn', 'winter'];
 const SEASON_EMOJI: Record<Season, string> = { spring: '🌸', summer: '☀️', autumn: '🍂', winter: '❄️' };
 const TIME_EMOJI: Record<TimeOfDay, string> = { any: '🕒', day: '🌤️', night: '🌙' };
+const TIME_ORDER: TimeOfDay[] = ['any', 'day', 'night'];
 const STAR_COUNT = 5;
 
-/** Sterren staan als bitmasker (bit 0 = 1 ster … bit 4 = 5 sterren) onder een eigen sleutel in de voortgang. */
+/**
+ * Sterren = een waardering van 0 t/m 5 onder een eigen sleutel in de voortgang. Opgeslagen als
+ * gevuld bitmasker (3 sterren = 0b00111), zodat oudere losse-sterren-data (bv. 1★+3★ = 0b101)
+ * gewoon als hoogste ster (3) wordt gelezen.
+ */
 export function starsKey(collectionId: string) {
   return `${collectionId}:stars`;
 }
@@ -52,6 +57,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<StatusFilter>('all');
   const [season, setSeason] = useState<Season | 'all'>('all');
+  const [time, setTime] = useState<TimeOfDay | 'all'>('all');
   const [sortAZ, setSortAZ] = useState(false);
   const [detail, setDetail] = useState<CollectionItem | null>(null);
   /** Handmatig open/dicht geklapte groepen; anders geldt `group.collapsed`. */
@@ -68,6 +74,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
   );
 
   const hasSeasons = useMemo(() => collection.items.some((i) => i.seasons), [collection.items]);
+  const hasTimes = useMemo(() => collection.items.some((i) => i.time), [collection.items]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -83,6 +90,8 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
       )
         return false;
       if (season !== 'all' && item.seasons && !item.seasons.includes(season)) return false;
+      // Overdag / 's nachts: ook items die de hele dag te vinden zijn. Hele dag: alleen die.
+      if (time !== 'all' && item.time && item.time !== time && !(time !== 'any' && item.time === 'any')) return false;
       const s = getStatus(collection.id, item.id);
       if (filter === 'open' && s >= doneStatus) return false;
       if (filter === 'done' && s < doneStatus) return false;
@@ -90,7 +99,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
     });
     if (sortAZ) result.sort((a, b) => tr(a.name, language).localeCompare(tr(b.name, language), language));
     return result;
-  }, [subItems, query, language, season, sortAZ, filter, getStatus, collection.id, doneStatus, groupMap]);
+  }, [subItems, query, language, season, time, sortAZ, filter, getStatus, collection.id, doneStatus, groupMap]);
 
   const searching = query.trim().length > 0;
 
@@ -156,9 +165,13 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
     doneStatus
   );
 
-  const starMask = (itemId: string) => getStatus(starsKey(collection.id), itemId);
+  const starRating = (itemId: string) => {
+    const mask = getStatus(starsKey(collection.id), itemId);
+    return mask > 0 ? Math.min(STAR_COUNT, Math.floor(Math.log2(mask)) + 1) : 0;
+  };
+  /** Tik op ster n = n sterren gevuld; nog eens op dezelfde ster = weer leeg. */
   const toggleStar = (itemId: string, star: number) => {
-    const next = starMask(itemId) ^ (1 << (star - 1));
+    const next = starRating(itemId) === star ? 0 : (1 << star) - 1;
     setStatus(starsKey(collection.id), itemId, next);
     // Een ster aanvinken betekent dat je het item hebt: dan meteen als verzameld markeren.
     if (next !== 0 && getStatus(collection.id, itemId) === 0) setStatus(collection.id, itemId, doneStatus);
@@ -201,7 +214,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
           </View>
         )}
         {item.price !== undefined && <Text style={styles.meta}>{`🪙 ${item.price}`}</Text>}
-        {collection.stars && <StarRow mask={starMask(item.id)} onToggle={(star) => toggleStar(item.id, star)} styles={styles} />}
+        {collection.stars && <StarRow rating={starRating(item.id)} onToggle={(star) => toggleStar(item.id, star)} styles={styles} />}
         {s > 0 && (
           <View style={[styles.badge, isDone ? styles.badgeDone : styles.badgeStarted]}>
             <Text style={styles.badgeText}>{isDone ? '✓' : statusLabel(s)}</Text>
@@ -297,6 +310,16 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
             onChange={setSeason}
           />
         )}
+        {hasTimes && (
+          <Segmented<TimeOfDay | 'all'>
+            options={[
+              { key: 'all', label: t.times.all },
+              ...TIME_ORDER.map((x) => ({ key: x, label: `${TIME_EMOJI[x]} ${t.times[x]}` })),
+            ]}
+            value={time}
+            onChange={setTime}
+          />
+        )}
       </View>
 
       {rows ? (
@@ -389,7 +412,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
                 {collection.stars && (
                   <>
                     <Text style={styles.sectionLabel}>{t.collections.stars}</Text>
-                    <StarRow mask={starMask(detail.id)} onToggle={(star) => toggleStar(detail.id, star)} styles={styles} large />
+                    <StarRow rating={starRating(detail.id)} onToggle={(star) => toggleStar(detail.id, star)} styles={styles} large />
                   </>
                 )}
                 <Text style={styles.sectionLabel}>{t.collections.status}</Text>
@@ -419,12 +442,12 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
 }
 
 function StarRow({
-  mask,
+  rating,
   onToggle,
   styles,
   large,
 }: {
-  mask: number;
+  rating: number;
   onToggle: (star: number) => void;
   styles: ReturnType<typeof makeStyles>;
   large?: boolean;
@@ -433,14 +456,14 @@ function StarRow({
     <View style={large ? styles.starRowLarge : styles.starRow}>
       {Array.from({ length: STAR_COUNT }, (_, i) => {
         const star = i + 1;
-        const on = (mask & (1 << i)) !== 0;
+        const on = star <= rating;
         return (
           <Pressable
             key={star}
             onPress={() => onToggle(star)}
             hitSlop={large ? 4 : 2}
-            accessibilityRole="checkbox"
-            accessibilityState={{ checked: on }}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: star === rating }}
             accessibilityLabel={`${star}★`}
             style={large ? styles.starLarge : styles.star}>
             <Text style={[large ? styles.starTextLarge : styles.starText, on ? styles.starOn : styles.starOff]}>

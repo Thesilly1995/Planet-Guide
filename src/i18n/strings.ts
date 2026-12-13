@@ -69,7 +69,7 @@ const nl = {
     stars: 'Sterren',
   },
   seasons: { spring: 'Lente', summer: 'Zomer', autumn: 'Herfst', winter: 'Winter', all: 'Alle seizoenen' },
-  times: { any: 'Hele dag', day: 'Overdag', night: "'s Nachts" },
+  times: { any: 'Hele dag', day: 'Overdag', night: "'s Nachts", all: 'Alle dagdelen' },
   statuses: {
     collected: 'Verzameld',
     placed: 'Geplaatst',
@@ -194,7 +194,7 @@ const en: Strings = {
     stars: 'Stars',
   },
   seasons: { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter', all: 'All seasons' },
-  times: { any: 'All day', day: 'Daytime', night: 'Nighttime' },
+  times: { any: 'All day', day: 'Daytime', night: 'Nighttime', all: 'Any time' },
   statuses: { collected: 'Collected', placed: 'Placed', completed: 'Completed', cooked: 'Cooked', owned: 'Owned' },
   profile: {
     title: 'Profile',
@@ -309,7 +309,7 @@ const es: Strings = {
     stars: 'Estrellas',
   },
   seasons: { spring: 'Primavera', summer: 'Verano', autumn: 'Otoño', winter: 'Invierno', all: 'Todas las estaciones' },
-  times: { any: 'Todo el día', day: 'De día', night: 'De noche' },
+  times: { any: 'Todo el día', day: 'De día', night: 'De noche', all: 'Cualquier hora' },
   statuses: { collected: 'Recolectado', placed: 'Colocado', completed: 'Completado', cooked: 'Cocinado', owned: 'Lo tengo' },
   profile: {
     title: 'Perfil',
@@ -424,7 +424,7 @@ const pt: Strings = {
     stars: 'Estrelas',
   },
   seasons: { spring: 'Primavera', summer: 'Verão', autumn: 'Outono', winter: 'Inverno', all: 'Todas as estações' },
-  times: { any: 'O dia todo', day: 'De dia', night: 'À noite' },
+  times: { any: 'O dia todo', day: 'De dia', night: 'À noite', all: 'Qualquer hora' },
   statuses: { collected: 'Coletado', placed: 'Colocado', completed: 'Concluído', cooked: 'Cozinhado', owned: 'Tenho' },
   profile: {
     title: 'Perfil',
@@ -539,7 +539,7 @@ const fr: Strings = {
     stars: 'Étoiles',
   },
   seasons: { spring: 'Printemps', summer: 'Été', autumn: 'Automne', winter: 'Hiver', all: 'Toutes saisons' },
-  times: { any: 'Toute la journée', day: 'De jour', night: 'De nuit' },
+  times: { any: 'Toute la journée', day: 'De jour', night: 'De nuit', all: 'Toute heure' },
   statuses: { collected: 'Collecté', placed: 'Placé', completed: 'Terminé', cooked: 'Cuisiné', owned: 'Possédé' },
   profile: {
     title: 'Profil',
@@ -654,7 +654,7 @@ const de: Strings = {
     stars: 'Sterne',
   },
   seasons: { spring: 'Frühling', summer: 'Sommer', autumn: 'Herbst', winter: 'Winter', all: 'Alle Jahreszeiten' },
-  times: { any: 'Ganztägig', day: 'Tagsüber', night: 'Nachts' },
+  times: { any: 'Ganztägig', day: 'Tagsüber', night: 'Nachts', all: 'Jederzeit' },
   statuses: { collected: 'Gesammelt', placed: 'Platziert', completed: 'Abgeschlossen', cooked: 'Gekocht', owned: 'Im Besitz' },
   profile: {
     title: 'Profil',

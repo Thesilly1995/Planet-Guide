@@ -3,6 +3,22 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-13 — Dagdeelfilter (sessie 1, deel 8)
+
+- Op verzoek van Silvana: filter op dagdeel onder het seizoenfilter (alleen bij collecties met
+  dagdeel: vissen, insecten, zeekust): Alle dagdelen / 🕒 Hele dag / 🌤️ Overdag / 🌙 's Nachts.
+- Keuze: "Overdag" en "'s Nachts" tonen ook de items die de hele dag te vinden zijn (= wat je
+  op dat moment kunt vangen); "Hele dag" toont alleen die items.
+- Nieuwe tekst `times.all` in alle 6 talen.
+
+## 2026-12-13 — Sterren vullen op (sessie 1, deel 7)
+
+- Op verzoek van Silvana: sterren werken nu als waardering. Tik op ster 4 = sterren 1–4
+  gevuld (i.p.v. elke ster los aanvinken); nog eens op dezelfde ster = alles leeg.
+  Geldt voor de kaart én het detailvenster (vissen, insecten, zeekust).
+- Opslag blijft een bitmasker (n sterren = (1<<n)-1); oude losse-sterren-data wordt
+  gelezen als de hoogste aangevinkte ster. Geen migratie nodig.
+
 ## 2026-12-13 — Branch `main` aangemaakt (sessie 1, deel 6)
 
 - Met toestemming van Silvana: `main` aangemaakt op de stand van `claude/wizardly-wozniak-cw78fu`
@@ -11,6 +27,7 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 - Standaardbranch op GitHub kon vanuit de sessie niet worden aangepast (geen rechten op
   repo-instellingen); Silvana heeft hem zelf op `main` gezet (gecontroleerd via de API).
 - Werkwijze vanaf nu: wijzigingen op de claude-branch, via een (draft) pull request naar `main`.
+- PR #1 samengevoegd. Silvana heeft de repo lokaal gecloned en geopend in VS Code (werkt).
 
 ## 2026-12-13 — Gewassen, bloemen & bomen (sessie 1, deel 5)
 

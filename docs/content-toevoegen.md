@@ -39,9 +39,10 @@ in- en uitklapt; `collapsed: true` = standaard dicht. Zoeken vindt ook op groeps
 klapt groepen met treffers automatisch open. Gebruikt bij gewassen (bloemsoort met
 kleurvarianten; graan/groenten/fruit; fruitbomen/overige bomen/struiken).
 
-Sterren: zet `stars: true` op de collectie; gebruikers kunnen dan per item 1★ t/m 5★
-los aanvinken (opgeslagen als bitmasker onder `<collectie-id>:stars`). Een ster
-aanvinken markeert het item ook als verzameld.
+Sterren: zet `stars: true` op de collectie; gebruikers geven dan per item een
+waardering van 1★ t/m 5★: tik op ster 4 = sterren 1–4 gevuld, nog eens op dezelfde ster
+= leeg (opgeslagen als gevuld bitmasker onder `<collectie-id>:stars`). Sterren geven
+markeert het item ook als verzameld.
 
 
 Statussen aanpassen (bv. recepten "Geleerd → Gekookt"): pas `statuses` van de
