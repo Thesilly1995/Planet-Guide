@@ -11,6 +11,7 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 - Standaardbranch op GitHub kon vanuit de sessie niet worden aangepast (geen rechten op
   repo-instellingen); Silvana heeft hem zelf op `main` gezet (gecontroleerd via de API).
 - Werkwijze vanaf nu: wijzigingen op de claude-branch, via een (draft) pull request naar `main`.
+- PR #1 samengevoegd. Silvana heeft de repo lokaal gecloned en geopend in VS Code (werkt).
 
 ## 2026-12-13 — Gewassen, bloemen & bomen (sessie 1, deel 5)
 
