@@ -23,6 +23,9 @@ Expo/React Native-API's gebruikt. Native tabs komen op SDK 57 nog uit
   gebruiker; zie `docs/content-toevoegen.md`. Verzin geen itemnamen.
 - Na codewijzigingen die de gebruiker zelf uitrolt: altijd eerst `git pull`, dan pas
   `eas update` / `eas build`.
+- **GitHub doet de assistent zelf** (toestemming Silvana, 2026-12-13): werk op de claude-branch,
+  push, maak een pull request naar `main` en voeg die zelf samen (ready_for_review + merge via
+  `gh api`). Silvana hoeft alleen in VS Code `git pull` te doen. Geen force-push naar `main`.
 
 ## Structuur
 

@@ -3,6 +3,12 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-13 — GitHub-werk door de assistent (sessie 1, deel 9)
+
+- Silvana wil alleen nog VS Code doen (`git pull`). Afspraak: de assistent maakt zelf de pull
+  requests naar `main` én voegt ze samen. Vastgelegd in `AGENTS.md` (Werkwijze).
+- PR #2 (sterren + dagdeelfilter) is zo samengevoegd.
+
 ## 2026-12-13 — Dagdeelfilter (sessie 1, deel 8)
 
 - Op verzoek van Silvana: filter op dagdeel onder het seizoenfilter (alleen bij collecties met
