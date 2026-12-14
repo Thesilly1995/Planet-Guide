@@ -1,0 +1,59 @@
+Blue Fruit|Blauw fruit|Fruta azul|Fruta azul|Fruit bleu|Blaues Obst
+Green Fruit|Groen fruit|Fruta verde|Fruta verde|Fruit vert|Grünes Obst
+Red Fruit|Rood fruit|Fruta roja|Fruta vermelha|Fruit rouge|Rotes Obst
+Yellow Fruit|Geel fruit|Fruta amarilla|Fruta amarela|Fruit jaune|Gelbes Obst
+Green Vegetable|Groene groente|Verdura verde|Legume verde|Légume vert|Grünes Gemüse
+Red Vegetable|Rode groente|Verdura roja|Legume vermelho|Légume rouge|Rotes Gemüse
+Yellow Vegetable|Gele groente|Verdura amarilla|Legume amarelo|Légume jaune|Gelbes Gemüse
+Fruit|Fruit|Fruta|Fruta|Fruit|Obst
+Vegetable|Groente|Verdura|Legume|Légume|Gemüse
+Grain|Graan|Cereal|Grão|Céréale|Getreide
+Flower|Bloem|Flor|Flor|Fleur|Blume
+Fish|Vis|Pescado|Peixe|Poisson|Fisch
+Freshwater Fish|Zoetwatervis|Pez de agua dulce|Peixe de água doce|Poisson d'eau douce|Süßwasserfisch
+Saltwater Fish|Zoutwatervis|Pez de agua salada|Peixe de água salgada|Poisson d'eau de mer|Salzwasserfisch
+Seafood|Zeevruchten|Marisco|Frutos do mar|Fruits de mer|Meeresfrüchte
+Shellfish|Schelpdier|Molusco|Molusco|Coquillage|Muschel
+Shrimp & Lobster|Garnaal & kreeft|Gamba y langosta|Camarão e lagosta|Crevette et homard|Garnele & Hummer
+Lobster|Kreeft|Langosta|Lagosta|Homard|Hummer
+Crab|Krab|Cangrejo|Caranguejo|Crabe|Krabbe
+Sea Urchin|Zee-egel|Erizo de mar|Ouriço-do-mar|Oursin|Seeigel
+Egg|Ei|Huevo|Ovo|Œuf|Ei
+Milk|Melk|Leche|Leite|Lait|Milch
+Meat|Vlees|Carne|Carne|Viande|Fleisch
+Mushroom|Paddenstoel|Seta|Cogumelo|Champignon|Pilz
+Produce|Oogst|Producto|Produto|Produit|Erzeugnis
+Cooking Pot|Kookpot|Olla|Panela|Marmite|Kochtopf
+Oven|Oven|Horno|Forno|Four|Ofen
+Blender|Blender|Batidora|Liquidificador|Mixeur|Mixer
+Simple Dishes|Eenvoudige gerechten|Platos sencillos|Pratos simples|Plats simples|Einfache Gerichte
+Signature Dishes|Signatuurgerechten|Platos estrella|Pratos especiais|Plats signature|Spezialitäten
+Banquet Dishes|Banketgerechten|Platos de banquete|Pratos de banquete|Plats de banquet|Bankettgerichte
+Secret Recipes|Geheime recepten|Recetas secretas|Receitas secretas|Recettes secrètes|Geheimrezepte
+Miracle Feasts|Wonderfeesten|Festines milagrosos|Banquetes milagrosos|Festins miracles|Wunderfeste
+Mysterious Dishes|Mysterieuze gerechten|Platos misteriosos|Pratos misteriosos|Plats mystérieux|Mysteriöse Gerichte
+Dessert|Dessert|Postre|Sobremesa|Dessert|Dessert
+Drink|Drankje|Bebida|Bebida|Boisson|Getränk
+Grilled Dish|Grillgerecht|Plato a la parrilla|Prato grelhado|Plat grillé|Grillgericht
+Soup|Soep|Sopa|Sopa|Soupe|Suppe
+Stew|Stoofpot|Guiso|Ensopado|Ragoût|Eintopf
+Simple Dish|Eenvoudig gerecht|Plato sencillo|Prato simples|Plat simple|Einfaches Gericht
+Banquet Dish|Banketgerecht|Plato de banquete|Prato de banquete|Plat de banquet|Bankettgericht
+Stir-Fry|Roerbakgerecht|Salteado|Salteado|Sauté|Pfannengericht
+Signature Dish|Signatuurgerecht|Plato estrella|Prato especial|Plat signature|Spezialität
+Fried Food|Gefrituurd|Fritura|Fritura|Friture|Frittiertes
+Mysterious Dish|Mysterieus gerecht|Plato misterioso|Prato misterioso|Plat mystérieux|Mysteriöses Gericht
+Secret Recipe|Geheim recept|Receta secreta|Receita secreta|Recette secrète|Geheimrezept
+Miracle Feast|Wonderfeest|Festín milagroso|Banquete milagroso|Festin miracle|Wunderfest
+Mixed Dish|Gemengd gerecht|Plato mixto|Prato misto|Plat mixte|Mischgericht
+Rice Dish|Rijstgerecht|Plato de arroz|Prato de arroz|Plat de riz|Reisgericht
+Sweet|Zoet|Dulce|Doce|Sucré|Süß
+Savory|Hartig|Salado|Salgado|Salé|Herzhaft
+No effect|Geen effect|Sin efecto|Sem efeito|Aucun effet|Kein Effekt
+Power Spread|Krachtspreiding|Expansión de fuerza|Alcance poderoso|Force étendue|Kraftverteilung
+Quick Tilling|Snel ploegen|Labranza rápida|Cultivo rápido|Labour rapide|Schnelles Pflügen
+Mighty Strike|Krachtige slag|Golpe poderoso|Golpe poderoso|Frappe puissante|Mächtiger Schlag
+Angler's Strength|Hengelaarskracht|Fuerza del pescador|Força do pescador|Force du pêcheur|Anglerkraft
+Lightfoot|Lichtvoetig|Pies ligeros|Pés leves|Pied léger|Leichtfuß
+Spreading Joy|Vreugde delen|Compartir alegría|Espalhar alegria|Partager la joie|Freude teilen
+Mysterious Flavor|Mysterieuze smaak|Sabor misterioso|Sabor misterioso|Saveur mystérieuse|Mysteriöser Geschmack

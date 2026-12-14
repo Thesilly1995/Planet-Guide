@@ -84,11 +84,13 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
     const result = subItems.filter((item) => {
       // Zoeken in de gekozen taal én in het Engels (de naam die veel spelers kennen).
       // Bij groepen (bv. bloemsoort) telt ook de groepsnaam mee: "lelie" vindt alle lelies.
+      // `search` bevat extra zoektermen, bv. ingrediënten: "melk" vindt alle recepten met melk.
       const group = item.group ? groupMap.get(item.group) : undefined;
       if (
         q &&
         !tr(item.name, language).toLowerCase().includes(q) &&
         !item.name.en.toLowerCase().includes(q) &&
+        !item.search?.includes(q) &&
         !(group && (tr(group.label, language).toLowerCase().includes(q) || group.label.en.toLowerCase().includes(q)))
       )
         return false;
@@ -330,10 +332,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
         )}
         {hasTimes && (
           <Segmented<TimeOfDay | 'all'>
-            options={[
-              { key: 'all', label: t.times.all },
-              ...TIME_ORDER.map((x) => ({ key: x, label: `${TIME_EMOJI[x]} ${t.times[x]}` })),
-            ]}
+            options={[{ key: 'all', label: t.times.all }, ...TIME_ORDER.map((x) => ({ key: x, label: `${TIME_EMOJI[x]} ${t.times[x]}` }))]}
             value={time}
             onChange={setTime}
             wrap

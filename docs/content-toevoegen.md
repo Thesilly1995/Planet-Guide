@@ -74,3 +74,23 @@ Vertalingen: `scripts/gameta/translations/plants.txt` en `flowers.txt` (daarin o
 kleurnamen van de bloemvarianten). Het script maakt ook `src/data/flower-breeding.ts`
 (kweekbomen van gameta.gg/petit-planet/flowers/breeding/) voor het scherm `/kweken`, en zet
 bij elke gekweekte kleur een detailregel "Kweken: A + B".
+
+## Recepten verversen
+
+```bash
+python3 scripts/gameta/import_recipes.py
+```
+
+Genereert `src/data/collections/recipes.ts` (niet met de hand bewerken) uit
+gameta.gg/petit-planet/recipes/ plus alle detailpagina's (±166 downloads). Optioneel een
+cachemap als argument, zodat al gedownloade pagina's niet opnieuw worden opgehaald.
+- Sub-tabs = kookgerei: Kookpot / Oven / Blender / Bijzonder (wonderfeesten en Mysterieuze
+  thee hebben geen vast kookgerei). Groepen = soort recept.
+- Details: ingrediënten (×aantal), kookgerei, soort, kookniveau, smaak, kracht, kooktijd en
+  effect (kans + duur of aantal keer); de uitleg van het effect staat als notitie.
+- Het veld `search` bevat de ingrediënten en effecten in alle talen, zodat zoeken op
+  bv. "melk" of "vlees" alle recepten daarmee vindt.
+- Vertalingen: `translations/recipes.txt` (receptnamen), `translations/recipe-terms.txt`
+  (ingrediëntcategorieën, soorten, smaken, effecten, kookgerei) en `plants.txt` (gewassen).
+  "Premium X" / "Prime X" wordt in de andere talen "X (premium)" / "X (prime)".
+- Item-id = slug van gameta.gg (uniek; "Grain Porridge" bestaat twee keer).

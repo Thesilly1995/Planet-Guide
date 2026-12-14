@@ -3,6 +3,28 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-14 — Recepten van gameta.gg (sessie 1, deel 16)
+
+**Vraag van Silvana:** recepten van https://gameta.gg/petit-planet/recipes/ toevoegen, te sorteren
+op kookpot, oven en blender, met ingrediënten en effect.
+
+**Gedaan:**
+- Nieuw script `scripts/gameta/import_recipes.py` genereert `src/data/collections/recipes.ts`:
+  **166 recepten**. Sub-tabs: Kookpot (84), Oven (49), Blender (24), Bijzonder (9: de 8
+  wonderfeesten en Mysterieuze thee, die geen vast kookgerei hebben). Groepen per soort:
+  eenvoudig, signatuur, banket, geheim, wonderfeest, mysterieus.
+- Detailvenster per recept: ingrediënten met aantal, kookgerei, soort, kookniveau, smaak,
+  kracht, kooktijd en effect (naam + kans + duur/aantal keer), met de uitleg van het effect
+  als notitie. Wonderfeesten: notitie uit welke soort gerecht ze toevallig ontstaan.
+- Zoeken vindt nu ook ingrediënten en effecten (nieuw optioneel veld `search` op items, in
+  `collection-screen.tsx`): bv. "melk", "vlees" of "hengelaarskracht".
+- Vertalingen: `translations/recipes.txt` (165 namen) en `translations/recipe-terms.txt`
+  (ingrediënten, soorten, smaken, effecten) in alle 6 talen; gewassen uit `plants.txt`.
+- Geen plaatjes (emoji per soort gerecht). Item-id's = gameta-slugs.
+- Gecontroleerd: tsc, web-export, Playwright (tabs, zoeken op "milk", detailvenster).
+
+**Nog open:** hout & steen, meubels en vignettes zijn nog leeg.
+
 ## 2026-12-14 — Premium-functies en meldingen (sessie 1, deel 15)
 
 **Besluiten van Silvana:**
