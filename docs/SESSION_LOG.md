@@ -11,6 +11,10 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
   (`eas build -p ios`).
 - Silvana heeft een Apple Developer-account → bouwt met **All** (Android + iOS).
 - Recepten hoeven niet ingevoerd te worden: `git pull` vóór `eas build` haalt ze binnen.
+- `eas build` faalde bij Silvana met "expo config --json exited with non-zero code: 1". Hier werkt
+  `npx expo config` wel → waarschijnlijk ontbraken lokaal de nieuwe packages (expo-notifications,
+  expo-background-task, expo-task-manager uit deel 15). Oplossing: `npm install` na `git pull`.
+  **Onthouden:** na een pull met gewijzigde `package.json` altijd eerst `npm install`.
 
 ## 2026-12-14 — Recepten van gameta.gg (sessie 1, deel 16)
 
