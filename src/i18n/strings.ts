@@ -32,6 +32,7 @@ const nl = {
     profile: 'Profiel',
   },
   home: {
+    welcome: 'Welkom bij Petit Pocket',
     subtitle: 'Jouw fan-gids voor Petit Planet',
     announcement: 'Mededeling',
     events: 'Actieve events',
@@ -237,6 +238,7 @@ const en: Strings = {
   common: { back: '‹ Back', cancel: 'Cancel', close: 'Close', loading: 'Loading...' },
   tabs: { home: 'Home', collections: 'Collections', vignettes: 'Vignettes', recipes: 'Recipes', profile: 'Profile' },
   home: {
+    welcome: 'Welcome to Petit Pocket',
     subtitle: 'Your fan guide for Petit Planet',
     announcement: 'Announcement',
     events: 'Active events',
@@ -432,6 +434,7 @@ const es: Strings = {
   common: { back: '‹ Volver', cancel: 'Cancelar', close: 'Cerrar', loading: 'Cargando...' },
   tabs: { home: 'Inicio', collections: 'Colecciones', vignettes: 'Viñetas', recipes: 'Recetas', profile: 'Perfil' },
   home: {
+    welcome: 'Bienvenido a Petit Pocket',
     subtitle: 'Tu guía de fans para Petit Planet',
     announcement: 'Aviso',
     events: 'Eventos activos',
@@ -627,6 +630,7 @@ const pt: Strings = {
   common: { back: '‹ Voltar', cancel: 'Cancelar', close: 'Fechar', loading: 'Carregando...' },
   tabs: { home: 'Início', collections: 'Coleções', vignettes: 'Vinhetas', recipes: 'Receitas', profile: 'Perfil' },
   home: {
+    welcome: 'Boas-vindas ao Petit Pocket',
     subtitle: 'Seu guia de fãs para Petit Planet',
     announcement: 'Aviso',
     events: 'Eventos ativos',
@@ -822,6 +826,7 @@ const fr: Strings = {
   common: { back: '‹ Retour', cancel: 'Annuler', close: 'Fermer', loading: 'Chargement...' },
   tabs: { home: 'Accueil', collections: 'Collections', vignettes: 'Vignettes', recipes: 'Recettes', profile: 'Profil' },
   home: {
+    welcome: 'Bienvenue sur Petit Pocket',
     subtitle: 'Ton guide de fan pour Petit Planet',
     announcement: 'Annonce',
     events: 'Événements actifs',
@@ -1017,6 +1022,7 @@ const de: Strings = {
   common: { back: '‹ Zurück', cancel: 'Abbrechen', close: 'Schließen', loading: 'Lädt...' },
   tabs: { home: 'Start', collections: 'Sammlungen', vignettes: 'Vignetten', recipes: 'Rezepte', profile: 'Profil' },
   home: {
+    welcome: 'Willkommen bei Petit Pocket',
     subtitle: 'Dein Fan-Guide für Petit Planet',
     announcement: 'Mitteilung',
     events: 'Aktive Events',

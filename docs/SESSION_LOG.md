@@ -24,6 +24,15 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 5. RevenueCat-producten (€ 3/maand, € 30/jaar) en AdMob-ID's koppelen (zie setup-docs).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-14 — Home-kop "Welkom bij Petit Pocket" (sessie 1, deel 23)
+
+- Home-kop: titel nu `t.home.welcome` ("Welkom bij Petit Pocket", 6 talen) met als icoon een rond
+  uitsnede van de groene planeet uit het logo (`assets/images/header-planet.png`, 256 px) i.p.v. 🪐.
+  `ScreenHeader` kreeg daarvoor een optionele prop `iconImage`.
+- Mededeling in `remote-content.json`: dubbele welkomstzin verwijderd (alleen "De collecties worden
+  ... aangevuld").
+- Silvana's screenshot toonde nog "Petit Planet Gids": `git pull` + browser verversen nodig.
+
 ## 2026-12-14 — Nieuwe naam "Petit Pocket" + logo (sessie 1, deel 22)
 
 **Besluit Silvana:** de app heet **Petit Pocket**; logo = planeet met rivier, vijver met koi,
