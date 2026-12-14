@@ -73,6 +73,7 @@ function AppContent() {
           <Stack.Screen name="account" />
           <Stack.Screen name="premium" />
           <Stack.Screen name="privacy" />
+          <Stack.Screen name="kweken" />
         </Stack>
         <AdBanner />
       </View>

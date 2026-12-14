@@ -71,4 +71,6 @@ python3 scripts/gameta/import_plants.py
 Genereert `src/data/collections/crops.ts` (niet met de hand bewerken) uit
 gameta.gg crops/flowers/trees (+ detailpagina's van gewassen voor de zaadbron).
 Vertalingen: `scripts/gameta/translations/plants.txt` en `flowers.txt` (daarin ook de
-kleurnamen van de bloemvarianten).
+kleurnamen van de bloemvarianten). Het script maakt ook `src/data/flower-breeding.ts`
+(kweekbomen van gameta.gg/petit-planet/flowers/breeding/) voor het scherm `/kweken`, en zet
+bij elke gekweekte kleur een detailregel "Kweken: A + B".
