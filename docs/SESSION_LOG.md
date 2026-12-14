@@ -14,6 +14,16 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 4. URL + anon key in `src/constants/supabase.ts` (stap 6), testen, daarna `eas update`/`eas build`.
 5. Controleren dat de lokale expo-updates-wijzigingen van Silvana (app.json/package.json) in `main` staan.
 
+**App aanmaken in App Store Connect en Google Play Console**: pas als de app echt klaar is
+(besluit Silvana, 2026-12-14), zodat er geen onvolledige build wordt ingestuurd. Dan:
+1. Laatste `git pull` + `npm install`, nieuwe `eas build` (All).
+2. App Store Connect: nieuwe app aanmaken (bundle id uit `app.json`), `eas submit -p ios`, TestFlight.
+3. Google Play Console: nieuwe app aanmaken, eerste .aab handmatig uploaden (interne test).
+4. Store-teksten, screenshots, privacybeleid-URL, leeftijdsclassificatie, datavragenlijst
+   (feedback is openbaar + Supabase, AdMob, RevenueCat).
+5. RevenueCat-producten (€ 3/maand, € 30/jaar) en AdMob-ID's koppelen (zie setup-docs).
+De builds van 14-12-2026 zijn testbuilds; niet insturen.
+
 ## 2026-12-14 — Nieuwe code (sessie 1, deel 20)
 
 - Code **PTPLCOZYGIFT** toegevoegd aan `remote-content.json` (geldig t/m 2027-01-05). Afspraak
