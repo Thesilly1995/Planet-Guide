@@ -22,6 +22,9 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
   volgende `git pull` niet botst. Volgende sessie: controleren of ze in `main` staan.
 - Eerste Android-build: EAS heeft een nieuwe **Android Keystore** gegenereerd en bewaart die op de
   Expo-server (remote credentials). Nooit verwijderen: Play Store-updates moeten met dezelfde sleutel.
+- iOS: bestaand Apple **distribution certificate** hergebruikt (ook gebruikt door
+  @gamerdex/cod-team-finder; verloopt 3 nov 2027). Apple staat maar een paar van deze certificaten
+  per account toe, dus hergebruiken is de bedoeling. Rond nov 2027 vernieuwen.
 
 ## 2026-12-14 — Recepten van gameta.gg (sessie 1, deel 16)
 
