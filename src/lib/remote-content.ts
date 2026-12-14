@@ -19,7 +19,8 @@ export interface RemoteEvent {
 
 export interface RemoteCode {
   code: string;
-  reward: Localized;
+  /** Beloning; mag ontbreken als die onbekend is. */
+  reward?: Localized | null;
   /** ISO-datum; na deze dag wordt de code niet meer getoond. `null` = onbekend. */
   expires?: string | null;
 }
@@ -40,7 +41,7 @@ function normalize(raw: unknown): RemoteContent {
     updatedAt: typeof obj.updatedAt === 'string' ? obj.updatedAt : undefined,
     announcement: obj.announcement && typeof obj.announcement === 'object' ? obj.announcement : null,
     events: Array.isArray(obj.events) ? obj.events.filter((e) => e && typeof e.id === 'string' && e.title) : [],
-    codes: Array.isArray(obj.codes) ? obj.codes.filter((c) => c && typeof c.code === 'string' && c.reward) : [],
+    codes: Array.isArray(obj.codes) ? obj.codes.filter((c) => c && typeof c.code === 'string') : [],
   };
 }
 

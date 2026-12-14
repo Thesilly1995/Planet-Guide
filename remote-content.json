@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T00:00:00Z",
+  "updatedAt": "2026-12-14T00:00:00Z",
   "announcement": {
     "nl": "Welkom bij de Petit Planet Gids! De collecties worden de komende tijd stap voor stap aangevuld.",
     "en": "Welcome to the Petit Planet Guide! The collections will be filled in step by step over the coming weeks.",
@@ -9,5 +9,50 @@
     "de": "Willkommen beim Petit Planet Guide! Die Sammlungen werden in den nächsten Wochen nach und nach ergänzt."
   },
   "events": [],
-  "codes": []
+  "codes": [
+    {
+      "code": "PTPL1204",
+      "expires": "2027-01-03"
+    },
+    {
+      "code": "EB6BZW2FK4YV",
+      "expires": "2027-02-24"
+    },
+    {
+      "code": "CUPTPL1204",
+      "expires": "2027-02-24"
+    },
+    {
+      "code": "PTPL1204COZY",
+      "expires": "2027-02-24"
+    },
+    {
+      "code": "PTPL1204MUFFIN",
+      "expires": "2027-02-24"
+    },
+    {
+      "code": "PTPL1204CHIITAN",
+      "expires": "2027-02-24"
+    },
+    {
+      "code": "PTPL1204SMURFS",
+      "expires": "2027-02-24"
+    },
+    {
+      "code": "PTPL1204LIFESIM",
+      "expires": "2027-02-24"
+    },
+    {
+      "code": "PTPL1204LOOPY",
+      "expires": "2027-02-24"
+    },
+    {
+      "code": "PTPL1204WINX",
+      "expires": null
+    },
+    {
+      "code": "PTPL1204MIRALA",
+      "expires": null
+    }
+  ]
 }

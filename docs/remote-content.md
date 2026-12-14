@@ -42,6 +42,8 @@ Teksten zijn "Localized": `en` is verplicht, `nl`/`es`/`pt`/`fr`/`de` optioneel
 - `announcement`: `null` of weglaten = geen mededeling.
 - Events worden alleen getoond tussen `start` en `end` (beide optioneel).
 - Codes verdwijnen automatisch na de dag van `expires` (`null` = geen einddatum bekend).
+- `reward` is optioneel (weglaten als de beloning onbekend is). Plak codes zonder onzichtbare
+  tekens (kopiëren uit Discord/sites voegt soms een onzichtbaar teken toe).
 
 Komen er later andere terugkerende dingen bij (bv. wekelijks wisselende
 locaties), dan breiden we het schema uit in `src/lib/remote-content.ts`.
