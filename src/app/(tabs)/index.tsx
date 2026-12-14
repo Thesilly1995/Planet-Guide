@@ -18,6 +18,8 @@ import { usePremium } from '@/hooks/use-premium';
 import { tr } from '@/lib/localize';
 import { isEventActive, isNewerVersion, useRemoteContent } from '@/lib/remote-content';
 
+const HEADER_PLANET = require('@/assets/images/header-planet.png');
+
 export default function HomeTab() {
   const colors = useColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
@@ -38,7 +40,7 @@ export default function HomeTab() {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader gradient={['#8C7BFF', '#FFB38A']} icon="🪐" title={t.appName} subtitle={t.home.subtitle} />
+      <ScreenHeader gradient={['#8C7BFF', '#FFB38A']} iconImage={HEADER_PLANET} title={t.home.welcome} subtitle={t.home.subtitle} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottomSpace }]}>
         {updateAvailable ? (
           <Card title={`⬆️ ${t.home.updateTitle}`}>
