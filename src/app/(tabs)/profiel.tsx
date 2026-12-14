@@ -74,6 +74,13 @@ export default function ProfileTab() {
           )}
         </Card>
 
+        <Card title={`💬 ${t.feedback.title}`}>
+          <Text style={styles.body}>{t.feedback.subtitle}</Text>
+          <Link href="/feedback" style={styles.link}>
+            {t.feedback.link}
+          </Link>
+        </Card>
+
         <Card title={`⚙️ ${t.profile.settings}`}>
           <Text style={styles.label}>{t.profile.language}</Text>
           <Segmented options={LANGUAGES.map((l) => ({ key: l.code, label: l.native }))} value={language} onChange={setLanguage} />

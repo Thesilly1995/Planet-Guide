@@ -10,7 +10,7 @@
       { "title": "Welke gegevens verzamelt de app", "paragraphs": ["De collecties en je afvink-voortgang werken volledig lokaal op je toestel — daarvoor wordt niets naar ons verstuurd. Alleen bij de onderstaande, optionele functies worden gegevens gedeeld:"], "bullets": [
         "Cloud Save (account): je e-mailadres en wachtwoord (versleuteld opgeslagen door onze database-provider Supabase) — om in te loggen en je voortgang op meerdere toestellen te gebruiken.",
         "Cloud Save (synchronisatie): je voortgang binnen de app (welke items je hebt afgevinkt en wanneer), gekoppeld aan je account — zodat je voortgang automatisch gelijk blijft tussen je toestellen.",
-        "Feedback versturen (optioneel): je ingevoerde naam (optioneel) en je feedbacktekst — om de gids te verbeteren.",
+        "Feedback (optioneel): je ingevoerde naam (optioneel), je feedbacktekst, de app-versie en het type toestel (iOS/Android/web), opgeslagen bij Supabase. Feedback is openbaar: iedereen die de app gebruikt kan hem lezen, dus zet er geen persoonlijke gegevens in. Er is geen account voor nodig; je toestel krijgt een willekeurige code (wij bewaren alleen een versleutelde versie) zodat alleen jij je eigen feedback kunt verwijderen. De beheerder kan feedback verwijderen, en feedback die meerdere keren gemeld is wordt automatisch verborgen.",
         "Advertenties (alleen zonder Premium): advertentie-ID en apparaatgegevens, verzameld door Google AdMob — om (gepersonaliseerde) advertenties te tonen. Op iOS wordt hier eerst toestemming voor gevraagd; weiger je, dan krijg je niet-gepersonaliseerde advertenties.",
         "Premium-abonnement: aankopen lopen via de App Store / Google Play; RevenueCat verwerkt een anonieme gebruikers-ID en je aankoopstatus om Premium te activeren. Wij zien geen betaalgegevens."
       ] },
@@ -30,7 +30,7 @@
       { "title": "What data the app collects", "paragraphs": ["The collections and your checklist progress work entirely on your device — nothing is sent to us for those. Data is only shared for the optional features below:"], "bullets": [
         "Cloud Save (account): your email address and password (stored securely by our database provider, Supabase) — to sign in and use your progress on multiple devices.",
         "Cloud Save (sync): your in-app progress (which items you checked off and when), tied to your account — so your progress automatically stays the same across your devices.",
-        "Sending feedback (optional): your entered name (optional) and feedback text — to improve the guide.",
+        "Feedback (optional): your entered name (optional), your feedback text, the app version and device type (iOS/Android/web), stored with Supabase. Feedback is public: everyone who uses the app can read it, so don’t include personal details. No account is needed; your device gets a random code (we only store a hashed version) so that only you can delete your own feedback. The administrator can delete feedback, and feedback that is reported several times is hidden automatically.",
         "Ads (non-Premium only): advertising ID and device data, collected by Google AdMob — to show (personalized) ads. On iOS you are asked for permission first; if you decline, you get non-personalized ads.",
         "Premium subscription: purchases go through the App Store / Google Play; RevenueCat processes an anonymous user ID and your purchase status to activate Premium. We never see payment details."
       ] },

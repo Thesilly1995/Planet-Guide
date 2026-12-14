@@ -65,6 +65,35 @@ $$;
 grant execute on function delete_own_account() to authenticated;
 ```
 
+## 6. Feedback (openbaar, zonder account)
+
+1. SQL Editor → New query → plak de inhoud van **`supabase/feedback.sql`** → Run.
+   Maakt de tabel `petit_planet_feedback` + functies. Mag je vaker uitvoeren.
+2. **Beheerderswachtwoord instellen** (nieuwe query, vervang `JOUW-WACHTWOORD`):
+
+   ```sql
+   insert into petit_planet_feedback_admin (id, password_hash)
+   values (1, extensions.crypt('JOUW-WACHTWOORD', extensions.gen_salt('bf')))
+   on conflict (id) do update set password_hash = excluded.password_hash;
+   ```
+
+   Zo wijzig je het later ook. Het wachtwoord staat **nergens in de app of in Git** (de repo is
+   openbaar): de server bewaart alleen een bcrypt-hash en controleert het zelf.
+
+Hoe het werkt:
+- Iedereen leest alle feedback (alleen naam, tekst, datum, app-versie, platform).
+- Plaatsen/verwijderen/melden alleen via functies (`post_feedback`, `delete_own_feedback`,
+  `report_feedback`, `feedback_admin_check`, `admin_delete_feedback`); direct schrijven in de
+  tabel kan niet.
+- Eigen feedback verwijderen: elk toestel heeft een willekeurig token (lokaal), de server bewaart
+  alleen de sha256-hash. Werkt dus alleen op het toestel waarmee je de feedback plaatste.
+- Beheer in de app: Profiel → Feedback → onderaan "🔒 Beheer" → wachtwoord → bij elk bericht
+  verschijnt "Verwijderen". Het wachtwoord blijft alleen op dat toestel bewaard.
+- Spam: max. 5 berichten per toestel per uur, 300 in totaal per uur; 3–1000 tekens.
+- Melden (eis van Apple voor openbare inhoud): wie meldt ziet het bericht niet meer; na 3
+  meldingen van verschillende toestellen is het voor iedereen verborgen (blijft in de tabel
+  staan, met `reports` ≥ 3 — in het dashboard te zien en te verwijderen of terug te zetten).
+
 ## 5. App koppelen
 
 Project Settings → API → kopieer **Project URL** en de **anon public** key
