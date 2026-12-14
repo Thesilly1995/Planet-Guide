@@ -1,4 +1,4 @@
--- Feedback voor Petit Planet Gids — plak dit in Supabase → SQL Editor → New query → Run.
+-- Feedback voor Petit Pocket — plak dit in Supabase → SQL Editor → New query → Run.
 -- Zie docs/supabase-setup.md (stap 5). Het beheerderswachtwoord staat hier NIET in:
 -- dat stel je apart in met het commando onderaan (stap 5b).
 

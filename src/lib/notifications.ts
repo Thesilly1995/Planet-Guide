@@ -66,7 +66,7 @@ const saveState = (s: NotifyState) => AsyncStorage.setItem(NOTIFY_STATE_KEY, JSO
 export async function requestNotifyPermission(): Promise<boolean> {
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL, {
-      name: 'Petit Planet Gids',
+      name: 'Petit Pocket',
       importance: Notifications.AndroidImportance.DEFAULT,
     });
   }

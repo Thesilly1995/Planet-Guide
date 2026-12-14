@@ -17,7 +17,7 @@ export const LANGUAGES: { code: Language; label: string; native: string }[] = [
 ];
 
 const nl = {
-  appName: 'Petit Planet Gids',
+  appName: 'Petit Pocket',
   common: {
     back: '‹ Terug',
     cancel: 'Annuleren',
@@ -227,13 +227,13 @@ const nl = {
     title: 'Privacybeleid',
   },
   disclaimer:
-    'Petit Planet Gids is een onofficiële, door fans gemaakte app. Niet verbonden aan, goedgekeurd door of gesponsord door de ontwikkelaars of uitgevers van Petit Planet. Alle game-namen, -afbeeldingen en -handelsmerken zijn eigendom van hun respectieve eigenaren.',
+    'Petit Pocket is een onofficiële, door fans gemaakte app. Niet verbonden aan, goedgekeurd door of gesponsord door de ontwikkelaars of uitgevers van Petit Planet. Alle game-namen, -afbeeldingen en -handelsmerken zijn eigendom van hun respectieve eigenaren.',
 };
 
 export type Strings = typeof nl;
 
 const en: Strings = {
-  appName: 'Petit Planet Guide',
+  appName: 'Petit Pocket',
   common: { back: '‹ Back', cancel: 'Cancel', close: 'Close', loading: 'Loading...' },
   tabs: { home: 'Home', collections: 'Collections', vignettes: 'Vignettes', recipes: 'Recipes', profile: 'Profile' },
   home: {
@@ -424,11 +424,11 @@ const en: Strings = {
   },
   privacy: { title: 'Privacy policy' },
   disclaimer:
-    'Petit Planet Guide is an unofficial, fan-made app. Not affiliated with, endorsed by or sponsored by the developers or publishers of Petit Planet. All game names, images and trademarks are the property of their respective owners.',
+    'Petit Pocket is an unofficial, fan-made app. Not affiliated with, endorsed by or sponsored by the developers or publishers of Petit Planet. All game names, images and trademarks are the property of their respective owners.',
 };
 
 const es: Strings = {
-  appName: 'Guía de Petit Planet',
+  appName: 'Petit Pocket',
   common: { back: '‹ Volver', cancel: 'Cancelar', close: 'Cerrar', loading: 'Cargando...' },
   tabs: { home: 'Inicio', collections: 'Colecciones', vignettes: 'Viñetas', recipes: 'Recetas', profile: 'Perfil' },
   home: {
@@ -619,11 +619,11 @@ const es: Strings = {
   },
   privacy: { title: 'Política de privacidad' },
   disclaimer:
-    'Guía de Petit Planet es una app no oficial hecha por fans. No está afiliada, respaldada ni patrocinada por los desarrolladores o editores de Petit Planet. Todos los nombres, imágenes y marcas del juego pertenecen a sus respectivos propietarios.',
+    'Petit Pocket es una app no oficial hecha por fans. No está afiliada, respaldada ni patrocinada por los desarrolladores o editores de Petit Planet. Todos los nombres, imágenes y marcas del juego pertenecen a sus respectivos propietarios.',
 };
 
 const pt: Strings = {
-  appName: 'Guia de Petit Planet',
+  appName: 'Petit Pocket',
   common: { back: '‹ Voltar', cancel: 'Cancelar', close: 'Fechar', loading: 'Carregando...' },
   tabs: { home: 'Início', collections: 'Coleções', vignettes: 'Vinhetas', recipes: 'Receitas', profile: 'Perfil' },
   home: {
@@ -814,11 +814,11 @@ const pt: Strings = {
   },
   privacy: { title: 'Política de privacidade' },
   disclaimer:
-    'Guia de Petit Planet é um app não oficial feito por fãs. Não é afiliado, endossado ou patrocinado pelos desenvolvedores ou editores de Petit Planet. Todos os nomes, imagens e marcas do jogo pertencem aos seus respectivos proprietários.',
+    'Petit Pocket é um app não oficial feito por fãs. Não é afiliado, endossado ou patrocinado pelos desenvolvedores ou editores de Petit Planet. Todos os nomes, imagens e marcas do jogo pertencem aos seus respectivos proprietários.',
 };
 
 const fr: Strings = {
-  appName: 'Guide Petit Planet',
+  appName: 'Petit Pocket',
   common: { back: '‹ Retour', cancel: 'Annuler', close: 'Fermer', loading: 'Chargement...' },
   tabs: { home: 'Accueil', collections: 'Collections', vignettes: 'Vignettes', recipes: 'Recettes', profile: 'Profil' },
   home: {
@@ -1009,11 +1009,11 @@ const fr: Strings = {
   },
   privacy: { title: 'Politique de confidentialité' },
   disclaimer:
-    "Guide Petit Planet est une app non officielle créée par des fans. Elle n'est ni affiliée, ni approuvée, ni sponsorisée par les développeurs ou éditeurs de Petit Planet. Tous les noms, images et marques du jeu appartiennent à leurs propriétaires respectifs.",
+    "Petit Pocket est une app non officielle créée par des fans. Elle n'est ni affiliée, ni approuvée, ni sponsorisée par les développeurs ou éditeurs de Petit Planet. Tous les noms, images et marques du jeu appartiennent à leurs propriétaires respectifs.",
 };
 
 const de: Strings = {
-  appName: 'Petit Planet Guide',
+  appName: 'Petit Pocket',
   common: { back: '‹ Zurück', cancel: 'Abbrechen', close: 'Schließen', loading: 'Lädt...' },
   tabs: { home: 'Start', collections: 'Sammlungen', vignettes: 'Vignetten', recipes: 'Rezepte', profile: 'Profil' },
   home: {
@@ -1204,7 +1204,7 @@ const de: Strings = {
   },
   privacy: { title: 'Datenschutzerklärung' },
   disclaimer:
-    'Petit Planet Guide ist eine inoffizielle, von Fans erstellte App. Nicht verbunden mit, unterstützt oder gesponsert von den Entwicklern oder Herausgebern von Petit Planet. Alle Spielnamen, Bilder und Marken gehören ihren jeweiligen Eigentümern.',
+    'Petit Pocket ist eine inoffizielle, von Fans erstellte App. Nicht verbunden mit, unterstützt oder gesponsert von den Entwicklern oder Herausgebern von Petit Planet. Alle Spielnamen, Bilder und Marken gehören ihren jeweiligen Eigentümern.',
 };
 
 export const STRINGS = { nl, en, es, pt, fr, de } satisfies Record<Language, Strings>;

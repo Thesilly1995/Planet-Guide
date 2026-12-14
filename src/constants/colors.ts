@@ -1,7 +1,7 @@
 import { useThemePreference } from '@/hooks/use-theme-preference';
 
 /**
- * Kleurenpalet van Petit Planet Gids: zacht "kosmisch" — lavendel, perzik,
+ * Kleurenpalet van Petit Pocket: zacht "kosmisch" — lavendel, perzik,
  * mint en een diepe nachtblauwe donkere modus. Gebruik in componenten altijd
  * `useColors()` zodat licht/donker automatisch klopt.
  */

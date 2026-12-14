@@ -22,7 +22,7 @@ page = f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacybeleid / Privacy policy — Petit Planet Gids</title>
+<title>Privacybeleid / Privacy policy — Petit Pocket</title>
 <style>
   :root {{ --bg:#F4F1FB; --card:#fff; --line:#E3DEF3; --ink:#2E2A4F; --soft:#77729A; --accent:#6B58E8; --note:#FFF8EC; --noteb:#F8E2B8; }}
   @media (prefers-color-scheme: dark) {{ :root {{ --bg:#15132A; --card:#211E3D; --line:#353058; --ink:#EEEBFF; --soft:#A9A3CF; --accent:#BDB3FF; --note:#2F2A1C; --noteb:#4C4226; }} }}
@@ -41,7 +41,7 @@ page = f'''<!DOCTYPE html>
 </head>
 <body>
 <div class="banner"><div class="inner">
-  <div>Petit Planet Gids · GamerDex</div>
+  <div>Petit Pocket · GamerDex</div>
   <h1>Privacybeleid · Privacy policy</h1>
   <div>Laatst bijgewerkt: {e(data["updated"]["nl"])} · Last updated: {e(data["updated"]["en"])}</div>
 </div></div>

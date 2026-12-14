@@ -1,4 +1,4 @@
-# Petit Planet Gids
+# Petit Pocket
 
 Onofficiële, door fans gemaakte gids-app voor de mobiele game **Petit Planet**.
 Niet verbonden aan de ontwikkelaars of uitgevers van Petit Planet.

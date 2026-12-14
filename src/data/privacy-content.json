@@ -1,12 +1,12 @@
 {
   "updated": { "nl": "14 december 2026", "en": "December 14, 2026" },
   "intro": {
-    "nl": "Petit Planet Gids is een onofficiële, door fans gemaakte gids voor de mobiele game Petit Planet. De app is niet gemaakt door, en niet verbonden aan, de officiële ontwikkelaars of uitgevers van Petit Planet.",
-    "en": "Petit Planet Guide is an unofficial, fan-made guide for the mobile game Petit Planet. The app is not made by, and not affiliated with, the official developers or publishers of Petit Planet."
+    "nl": "Petit Pocket is een onofficiële, door fans gemaakte gids voor de mobiele game Petit Planet. De app is niet gemaakt door, en niet verbonden aan, de officiële ontwikkelaars of uitgevers van Petit Planet.",
+    "en": "Petit Pocket is an unofficial, fan-made guide for the mobile game Petit Planet. The app is not made by, and not affiliated with, the official developers or publishers of Petit Planet."
   },
   "sections": {
     "nl": [
-      { "title": "Wie is verantwoordelijk voor deze app", "paragraphs": ["Petit Planet Gids wordt gemaakt en onderhouden door GamerDex (eenmanszaak/hobbyproject, geen onderdeel van een groter bedrijf). Vragen over privacy of je gegevens kun je sturen naar gamerdex0826@gmail.com."] },
+      { "title": "Wie is verantwoordelijk voor deze app", "paragraphs": ["Petit Pocket wordt gemaakt en onderhouden door GamerDex (eenmanszaak/hobbyproject, geen onderdeel van een groter bedrijf). Vragen over privacy of je gegevens kun je sturen naar gamerdex0826@gmail.com."] },
       { "title": "Welke gegevens verzamelt de app", "paragraphs": ["De collecties en je afvink-voortgang werken volledig lokaal op je toestel — daarvoor wordt niets naar ons verstuurd. Alleen bij de onderstaande, optionele functies worden gegevens gedeeld:"], "bullets": [
         "Cloud Save (account): je e-mailadres en wachtwoord (versleuteld opgeslagen door onze database-provider Supabase) — om in te loggen en je voortgang op meerdere toestellen te gebruiken.",
         "Cloud Save (synchronisatie): je voortgang binnen de app (welke items je hebt afgevinkt en wanneer), gekoppeld aan je account — zodat je voortgang automatisch gelijk blijft tussen je toestellen.",
@@ -22,11 +22,11 @@
         "We verkopen geen gegevens aan derden."
       ] },
       { "title": "Bewaartermijn en verwijderen", "paragraphs": ["Je account en online voortgang blijven bewaard zolang je account bestaat. Je kunt je account (inclusief je online voortgang) zelf direct verwijderen in de app, via Profiel → Account beheren → \"Account verwijderen\". Voor andere verzoeken kun je mailen naar gamerdex0826@gmail.com."] },
-      { "title": "Kinderen", "paragraphs": ["Petit Planet Gids is een algemene fan-gids en verzamelt niet bewust extra gegevens van kinderen. Gebruik je Cloud Save als ouder/verzorger namens een kind, gebruik dan bij voorkeur je eigen e-mailadres."] },
+      { "title": "Kinderen", "paragraphs": ["Petit Pocket is een algemene fan-gids en verzamelt niet bewust extra gegevens van kinderen. Gebruik je Cloud Save als ouder/verzorger namens een kind, gebruik dan bij voorkeur je eigen e-mailadres."] },
       { "title": "Wijzigingen in dit beleid", "paragraphs": ["Als de app nieuwe functies krijgt die andere gegevens verzamelen, werken we dit beleid bij en passen we de datum bovenaan aan."] }
     ],
     "en": [
-      { "title": "Who is responsible for this app", "paragraphs": ["Petit Planet Guide is made and maintained by GamerDex (sole developer / hobby project, not part of a larger company). Questions about privacy or your data can be sent to gamerdex0826@gmail.com."] },
+      { "title": "Who is responsible for this app", "paragraphs": ["Petit Pocket is made and maintained by GamerDex (sole developer / hobby project, not part of a larger company). Questions about privacy or your data can be sent to gamerdex0826@gmail.com."] },
       { "title": "What data the app collects", "paragraphs": ["The collections and your checklist progress work entirely on your device — nothing is sent to us for those. Data is only shared for the optional features below:"], "bullets": [
         "Cloud Save (account): your email address and password (stored securely by our database provider, Supabase) — to sign in and use your progress on multiple devices.",
         "Cloud Save (sync): your in-app progress (which items you checked off and when), tied to your account — so your progress automatically stays the same across your devices.",
@@ -42,7 +42,7 @@
         "We do not sell data to third parties."
       ] },
       { "title": "Retention and deletion", "paragraphs": ["Your account and online progress are kept as long as your account exists. You can delete your account (including your online progress) yourself directly in the app, via Profile → Manage account → \"Delete account\". For other requests, email gamerdex0826@gmail.com."] },
-      { "title": "Children", "paragraphs": ["Petit Planet Guide is a general-audience fan guide and does not knowingly collect extra data from children. If you use Cloud Save as a parent/guardian on behalf of a child, we recommend using your own email address."] },
+      { "title": "Children", "paragraphs": ["Petit Pocket is a general-audience fan guide and does not knowingly collect extra data from children. If you use Cloud Save as a parent/guardian on behalf of a child, we recommend using your own email address."] },
       { "title": "Changes to this policy", "paragraphs": ["If the app adds new features that collect different data, we'll update this policy and the date at the top."] }
     ]
   }
