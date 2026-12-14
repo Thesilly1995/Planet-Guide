@@ -63,6 +63,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
   /** Handmatig open/dicht geklapte groepen; anders geldt `group.collapsed`. */
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
 
+  const subLabels = useMemo(() => new Map((collection.subTabs ?? []).map((x) => [x.key, x.label])), [collection.subTabs]);
   const groupMap = useMemo(() => new Map((collection.groups ?? []).map((g) => [g.key, g])), [collection.groups]);
 
   const doneStatus = collection.statuses.length;
@@ -201,6 +202,11 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
         <Text style={styles.name} numberOfLines={2}>
           {tr(item.name, language)}
         </Text>
+        {collection.subTabsAreLocations && item.sub ? (
+          <Text style={styles.meta} numberOfLines={2}>
+            {`📍 ${tr(subLabels.get(item.sub), language)}`}
+          </Text>
+        ) : null}
         {(item.seasons || item.time) && (
           <Text style={styles.meta} numberOfLines={1}>
             {[seasonText(item, true), item.time ? TIME_EMOJI[item.time] : null].filter(Boolean).join(' · ')}
