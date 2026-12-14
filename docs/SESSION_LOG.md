@@ -24,6 +24,18 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 5. RevenueCat-producten (€ 3/maand, € 30/jaar) en AdMob-ID's koppelen (zie setup-docs).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-14 — App bekijken tijdens ontwikkeling (sessie 1, deel 21)
+
+- Productie-builds (.aab / App Store-build) zijn niet direct te installeren; iOS-productie alleen via
+  TestFlight (vereist app in App Store Connect, bewust uitgesteld).
+- Advies aan Silvana om de app te bekijken:
+  1. Snel, layout: `npx expo start --web` (browser; meldingen/advertenties/aankopen werken daar niet).
+  2. Android-telefoon: `eas build -p android --profile preview` → installeerbare .apk via link/QR.
+  3. iPhone zonder App Store Connect: `eas device:create` (iPhone registreren via link/QR),
+     daarna `eas build -p ios --profile preview` (ad-hoc build, installeren via link/QR).
+  4. Daarna wijzigingen naar die testbuilds sturen met `eas update --channel preview`.
+- Expo Go werkt niet goed: de app gebruikt native modules (AdMob, RevenueCat, meldingen).
+
 ## 2026-12-14 — Nieuwe code (sessie 1, deel 20)
 
 - Code **PTPLCOZYGIFT** toegevoegd aan `remote-content.json` (geldig t/m 2027-01-05). Afspraak
