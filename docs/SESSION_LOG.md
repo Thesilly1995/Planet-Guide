@@ -9,6 +9,8 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
   Apple Developer-account (€ 99/jaar) is. "All" bouwt ook iOS en vraagt dan om in te loggen bij
   Apple; zonder dat account mislukt het iOS-deel. Later kan iOS altijd nog los
   (`eas build -p ios`).
+- Silvana heeft een Apple Developer-account → bouwt met **All** (Android + iOS).
+- Recepten hoeven niet ingevoerd te worden: `git pull` vóór `eas build` haalt ze binnen.
 
 ## 2026-12-14 — Recepten van gameta.gg (sessie 1, deel 16)
 
