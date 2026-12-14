@@ -3,10 +3,10 @@ import { getLocales } from 'expo-localization';
 import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
-import { STORAGE_PREFIX } from '@/constants/storage';
+import { LANGUAGE_KEY } from '@/constants/storage';
 import { LANGUAGES, type Language, STRINGS, type Strings } from '@/i18n/strings';
 
-const STORAGE_KEY = `${STORAGE_PREFIX}language`;
+const STORAGE_KEY = LANGUAGE_KEY;
 const VALID: Language[] = LANGUAGES.map((l) => l.code);
 
 /** Standaardtaal = toesteltaal als we die ondersteunen, anders Engels. */

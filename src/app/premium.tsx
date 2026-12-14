@@ -25,6 +25,7 @@ export default function PremiumScreen() {
       style={[styles.plan, plan === 'annual' && styles.planHighlight, purchasing && styles.disabled]}
       onPress={() => purchasePremium(plan)}
       disabled={purchasing}>
+      {plan === 'annual' ? <Text style={styles.planBadge}>{t.premium.annualBadge}</Text> : null}
       <Text style={styles.planLabel}>{label}</Text>
       <Text style={styles.planPrice}>{price ?? '—'}</Text>
       <Text style={styles.planPeriod}>{period}</Text>
@@ -85,8 +86,28 @@ function makeStyles(c: ThemeColors) {
     perk: { fontSize: 15, color: c.ink, lineHeight: 22 },
     active: { fontSize: 15, fontWeight: '700', color: c.ink },
     plans: { flexDirection: 'row', gap: 10 },
-    plan: { flex: 1, backgroundColor: c.card, borderRadius: 18, borderWidth: 2, borderColor: c.line, padding: 16, alignItems: 'center', gap: 4 },
+    plan: {
+      flex: 1,
+      backgroundColor: c.card,
+      borderRadius: 18,
+      borderWidth: 2,
+      borderColor: c.line,
+      padding: 16,
+      alignItems: 'center',
+      gap: 4,
+    },
     planHighlight: { borderColor: c.accent },
+    planBadge: {
+      alignSelf: 'center',
+      fontSize: 11,
+      fontWeight: '800',
+      color: '#FFFFFF',
+      backgroundColor: c.mint,
+      borderRadius: 999,
+      paddingHorizontal: 8,
+      paddingVertical: 2,
+      overflow: 'hidden',
+    },
     planLabel: { fontSize: 13, fontWeight: '800', color: c.inkSoft, textTransform: 'uppercase' },
     planPrice: { fontSize: 22, fontWeight: '800', color: c.ink },
     planPeriod: { fontSize: 12, color: c.inkSoft },

@@ -21,7 +21,9 @@ export function CollectionRow({ stat }: { stat: CollectionStat }) {
         </View>
         <View style={styles.body}>
           <View style={styles.titleRow}>
-            <Text style={styles.title}>{tr(collection.title, language)}</Text>
+            <Text style={styles.title} numberOfLines={1}>
+              {tr(collection.title, language)}
+            </Text>
             <Text style={styles.count}>{t.collections.progress(done, total)}</Text>
           </View>
           <ProgressBar value={done} total={total} color={collection.gradient[1]} />
@@ -38,8 +40,8 @@ function makeStyles(c: ThemeColors) {
     icon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
     iconText: { fontSize: 22 },
     body: { flex: 1, gap: 6 },
-    titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
-    title: { fontSize: 15, fontWeight: '700', color: c.ink },
+    titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 },
+    title: { flex: 1, fontSize: 15, fontWeight: '700', color: c.ink },
     count: { fontSize: 12, fontWeight: '700', color: c.inkSoft },
     chevron: { fontSize: 22, color: c.inkSoft },
   });

@@ -8,3 +8,7 @@ export const STORAGE_PREFIX = 'petitplanet:';
 export const PROGRESS_KEY = `${STORAGE_PREFIX}progress`;
 export const REMOTE_CACHE_KEY = `${STORAGE_PREFIX}remote-content:cache`;
 export const PREMIUM_TEST_KEY = `${STORAGE_PREFIX}premium:test`;
+export const LANGUAGE_KEY = `${STORAGE_PREFIX}language`;
+/** Meldingen: instellingen (aan/uit per soort) en wat er al gemeld/gezien is. Lokaal per toestel. */
+export const NOTIFY_SETTINGS_KEY = `${STORAGE_PREFIX}notifications:settings`;
+export const NOTIFY_STATE_KEY = `${STORAGE_PREFIX}notifications:state`;

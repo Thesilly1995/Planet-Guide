@@ -4,8 +4,10 @@ import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollVie
 import { Card } from '@/components/card';
 import { ScreenHeader } from '@/components/screen-header';
 import { type ThemeColors, useColors } from '@/constants/colors';
+import { PremiumLock } from '@/components/premium-lock';
 import { useAuth } from '@/hooks/use-auth';
 import { useLanguage } from '@/hooks/use-language';
+import { usePremium } from '@/hooks/use-premium';
 import { useProgress } from '@/hooks/use-progress';
 import { confirmAsync } from '@/lib/confirm';
 
@@ -15,6 +17,7 @@ export default function AccountScreen() {
   const { language, t } = useLanguage();
   const { session, loading, configured, signIn, signUp, signOut, deleteAccount } = useAuth();
   const { syncStatus, lastSyncedAt, syncNow } = useProgress();
+  const { premium } = usePremium();
 
   const [mode, setMode] = useState<'signIn' | 'signUp'>('signIn');
   const [email, setEmail] = useState('');
@@ -78,20 +81,32 @@ export default function AccountScreen() {
             <Card>
               <Text style={styles.muted}>{t.account.signedInAs}</Text>
               <Text style={styles.email}>{session.user.email}</Text>
-              <Text style={[styles.body, syncStatus === 'error' && styles.error]}>{syncText}</Text>
-              <Pressable style={styles.primary} onPress={syncNow} disabled={syncStatus === 'syncing'}>
-                <Text style={styles.primaryText}>{syncStatus === 'syncing' ? t.account.syncing : t.account.syncNow}</Text>
-              </Pressable>
+              {premium ? (
+                <>
+                  <Text style={[styles.body, syncStatus === 'error' && styles.error]}>{syncText}</Text>
+                  <Pressable style={styles.primary} onPress={syncNow} disabled={syncStatus === 'syncing'}>
+                    <Text style={styles.primaryText}>{syncStatus === 'syncing' ? t.account.syncing : t.account.syncNow}</Text>
+                  </Pressable>
+                </>
+              ) : (
+                <Text style={styles.body}>{t.account.paused}</Text>
+              )}
               <Pressable style={styles.secondary} onPress={signOut}>
                 <Text style={styles.secondaryText}>{t.account.signOut}</Text>
               </Pressable>
             </Card>
-            <Text style={styles.muted}>{t.account.explainer}</Text>
+            {premium ? (
+              <Text style={styles.muted}>{t.account.explainer}</Text>
+            ) : (
+              <PremiumLock title={`☁️ ${t.account.title}`} text={t.premium.lockedCloud} />
+            )}
             {message ? <Text style={message.error ? styles.error : styles.success}>{message.text}</Text> : null}
             <Pressable onPress={remove} disabled={busy} style={styles.deleteLink}>
               <Text style={styles.deleteText}>{t.account.deleteAccount}</Text>
             </Pressable>
           </>
+        ) : !premium ? (
+          <PremiumLock title={`☁️ ${t.account.title}`} text={t.premium.lockedCloud} />
         ) : (
           <>
             <Text style={styles.body}>{t.account.explainer}</Text>
@@ -121,9 +136,7 @@ export default function AccountScreen() {
                 style={[styles.primary, (busy || !email || password.length < 6) && styles.disabled]}
                 onPress={submit}
                 disabled={busy || !email || password.length < 6}>
-                <Text style={styles.primaryText}>
-                  {busy ? t.account.working : mode === 'signIn' ? t.account.signIn : t.account.signUp}
-                </Text>
+                <Text style={styles.primaryText}>{busy ? t.account.working : mode === 'signIn' ? t.account.signIn : t.account.signUp}</Text>
               </Pressable>
               <Pressable
                 onPress={() => {

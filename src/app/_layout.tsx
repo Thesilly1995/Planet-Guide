@@ -12,6 +12,7 @@ import { AD_BANNER_HEIGHT, useColors } from '@/constants/colors';
 import { initializePurchasesIfNeeded } from '@/constants/purchases';
 import { AuthProvider } from '@/hooks/use-auth';
 import { LanguageProvider } from '@/hooks/use-language';
+import { NotificationsProvider } from '@/hooks/use-notifications';
 import { PremiumProvider, usePremium } from '@/hooks/use-premium';
 import { ProgressProvider, useProgress } from '@/hooks/use-progress';
 import { ThemePreferenceProvider, useThemePreference } from '@/hooks/use-theme-preference';
@@ -31,7 +32,9 @@ export default function RootLayout() {
           <PremiumProvider>
             <AuthProvider>
               <ProgressProvider>
-                <AppContent />
+                <NotificationsProvider>
+                  <AppContent />
+                </NotificationsProvider>
               </ProgressProvider>
             </AuthProvider>
           </PremiumProvider>

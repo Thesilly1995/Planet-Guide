@@ -30,6 +30,8 @@ export interface RemoteContent {
   announcement?: Localized | null;
   events: RemoteEvent[];
   codes: RemoteCode[];
+  /** Nieuwste app-versie in de stores (bv. "1.1.0"); oudere apps tonen/melden een update. */
+  latestVersion?: string | null;
 }
 
 /** Ingebakken standaard (als er nog nooit iets opgehaald kon worden). */
@@ -42,13 +44,15 @@ function normalize(raw: unknown): RemoteContent {
     announcement: obj.announcement && typeof obj.announcement === 'object' ? obj.announcement : null,
     events: Array.isArray(obj.events) ? obj.events.filter((e) => e && typeof e.id === 'string' && e.title) : [],
     codes: Array.isArray(obj.codes) ? obj.codes.filter((c) => c && typeof c.code === 'string') : [],
+    latestVersion: typeof obj.latestVersion === 'string' ? obj.latestVersion : null,
   };
 }
 
 let memoryCache: RemoteContent | null = null;
 let inflight: Promise<RemoteContent | null> | null = null;
 
-async function fetchRemote(): Promise<RemoteContent | null> {
+/** Haalt remote-content.json vers op (en werkt de cache bij). `null` bij geen verbinding. */
+export async function fetchRemote(): Promise<RemoteContent | null> {
   if (!REMOTE_CONTENT_URL) return null;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -96,6 +100,17 @@ export function useRemoteContent(): RemoteContent {
   }, []);
 
   return content;
+}
+
+/** True als `latest` (bv. "1.2.0") nieuwer is dan `current`. */
+export function isNewerVersion(latest: string | null | undefined, current: string): boolean {
+  if (!latest) return false;
+  const a = latest.split('.').map((x) => parseInt(x, 10) || 0);
+  const b = current.split('.').map((x) => parseInt(x, 10) || 0);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0);
+  }
+  return false;
 }
 
 export function isEventActive(event: RemoteEvent, now = new Date()): boolean {

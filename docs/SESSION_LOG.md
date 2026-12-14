@@ -3,6 +3,42 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-14 — Premium-functies en meldingen (sessie 1, deel 15)
+
+**Besluiten van Silvana:**
+- **Totale voortgang** en **Cloud Save** worden Premium.
+- Prijzen: **€ 3 per maand / € 30 per jaar** (jaar = "2 maanden gratis"). Nog in te stellen in
+  App Store Connect / Google Play / RevenueCat (zie `docs/revenuecat-setup.md`).
+- Instelling **meldingen** voor: app-update, nieuwe codes, wekelijkse Cloud Save-herinnering,
+  start van een nieuw event.
+
+**Gedaan:**
+- Premium-poort: Home "Jouw voortgang" en Profiel "Totale voortgang" tonen zonder Premium een
+  `PremiumLock`-kaart (component `src/components/premium-lock.tsx`). Voortgang per collectie
+  blijft gratis.
+- Cloud Save: `ProgressProvider` synchroniseert alleen met Premium (anders gepauzeerd, lokaal werkt
+  alles). Account-scherm: zonder Premium geen inlogformulier maar uitleg + link naar Premium;
+  al ingelogd zonder Premium → "gepauzeerd", uitloggen/account verwijderen blijft mogelijk.
+- Premium-scherm: nieuwe voordelenlijst en label "2 maanden gratis" bij het jaarabonnement.
+- Meldingen (alleen iOS/Android, op web verborgen) via `expo-notifications` +
+  `expo-background-task` + `expo-task-manager` (`src/lib/notifications.ts`,
+  `src/hooks/use-notifications.tsx`), instellingen in Profiel → 🔔 Meldingen (standaard alles uit;
+  toestemming wordt gevraagd bij aanzetten):
+  - geen pushserver: een achtergrondtaak haalt een paar keer per dag `remote-content.json` op en
+    meldt nieuwe codes, events die begonnen zijn en een nieuwe app-versie;
+  - toekomstige events worden vooraf ingepland op hun starttijd;
+  - wekelijkse Cloud Save-herinnering: zondag 18:00, alleen met Premium.
+  - Elke code/event/versie wordt maar één keer gemeld; bij de eerste keer worden bestaande codes
+    alleen onthouden.
+- `remote-content.json` heeft nu `latestVersion` (nu "1.0.0"). Hoger zetten ná een store-release →
+  oudere apps tonen op Home "Nieuwe versie" en sturen een melding.
+- Privacybeleid: sectie "Meldingen" (NL/EN), datum 14 december 2026; HTML opnieuw gebouwd.
+- Kleine fix: lange collectienaam liep over het getal in de collectierij.
+
+**Let op:** nieuwe native modules → er is een **nieuwe build** (`eas build`) nodig; een
+`eas update` alleen is niet genoeg. Meldingen/achtergrondtaak zijn niet op een echt toestel getest
+(alleen typecheck + Android/web-bundel).
+
 ## 2026-12-14 — Bloemen kweken (sessie 1, deel 14)
 
 - Op verzoek van Silvana (screenshot "Lily breeding"): nieuw scherm **Bloemen kweken** (`/kweken`),

@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import * as Clipboard from 'expo-clipboard';
 import { Link } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -6,15 +7,17 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Card } from '@/components/card';
 import { CollectionRow } from '@/components/collection-row';
 import { DisclaimerBox } from '@/components/disclaimer-box';
+import { PremiumLock } from '@/components/premium-lock';
 import { ProgressBar } from '@/components/progress-bar';
 import { ScreenHeader } from '@/components/screen-header';
 import { type ThemeColors, useColors } from '@/constants/colors';
 import { useBottomSpace } from '@/hooks/use-bottom-space';
 import { useCollectionStats } from '@/hooks/use-collection-stats';
 import { useLanguage } from '@/hooks/use-language';
+import { usePremium } from '@/hooks/use-premium';
 import { useProgress } from '@/hooks/use-progress';
 import { tr } from '@/lib/localize';
-import { isCodeActive, isEventActive, useRemoteContent } from '@/lib/remote-content';
+import { isCodeActive, isEventActive, isNewerVersion, useRemoteContent } from '@/lib/remote-content';
 
 const CODES_KEY = 'codes';
 
@@ -27,6 +30,9 @@ export default function HomeTab() {
   const bottomSpace = useBottomSpace();
   const [copied, setCopied] = useState<string | null>(null);
   const { getStatus, setStatus } = useProgress();
+  const { premium } = usePremium();
+  const appVersion = Constants.expoConfig?.version ?? '1.0.0';
+  const updateAvailable = isNewerVersion(remote.latestVersion, appVersion);
 
   /** Afgevinkte (ingewisselde) codes staan in de voortgang onder sleutel `codes` → ook via Cloud Save. */
   const isRedeemed = (code: string) => getStatus(CODES_KEY, code) > 0;
@@ -50,6 +56,11 @@ export default function HomeTab() {
     <View style={styles.screen}>
       <ScreenHeader gradient={['#8C7BFF', '#FFB38A']} icon="🪐" title={t.appName} subtitle={t.home.subtitle} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottomSpace }]}>
+        {updateAvailable ? (
+          <Card title={`⬆️ ${t.home.updateTitle}`}>
+            <Text style={styles.body}>{t.home.updateAvailable(remote.latestVersion!)}</Text>
+          </Card>
+        ) : null}
         {remote.announcement ? (
           <Card title={`📣 ${t.home.announcement}`}>
             <Text style={styles.body}>{tr(remote.announcement, language)}</Text>
@@ -112,15 +123,19 @@ export default function HomeTab() {
           )}
         </Card>
 
-        <Card title={`📈 ${t.home.progress}`}>
-          <View style={styles.overallRow}>
-            <Text style={styles.overallNumber}>{t.collections.progress(done, total)}</Text>
-            <Link href="/collecties" style={styles.link}>
-              {t.home.seeAll}
-            </Link>
-          </View>
-          <ProgressBar value={done} total={total} />
-        </Card>
+        {premium ? (
+          <Card title={`📈 ${t.home.progress}`}>
+            <View style={styles.overallRow}>
+              <Text style={styles.overallNumber}>{t.collections.progress(done, total)}</Text>
+              <Link href="/collecties" style={styles.link}>
+                {t.home.seeAll}
+              </Link>
+            </View>
+            <ProgressBar value={done} total={total} />
+          </Card>
+        ) : (
+          <PremiumLock title={`📈 ${t.home.progress}`} text={t.premium.lockedProgress} />
+        )}
 
         {topStats.map((s) => (
           <CollectionRow key={s.collection.id} stat={s} />
