@@ -12,3 +12,8 @@ export const LANGUAGE_KEY = `${STORAGE_PREFIX}language`;
 /** Meldingen: instellingen (aan/uit per soort) en wat er al gemeld/gezien is. Lokaal per toestel. */
 export const NOTIFY_SETTINGS_KEY = `${STORAGE_PREFIX}notifications:settings`;
 export const NOTIFY_STATE_KEY = `${STORAGE_PREFIX}notifications:state`;
+/** Feedback: geheim toestel-token (om eigen feedback te kunnen verwijderen), eigen/gemelde berichten, beheerderswachtwoord. */
+export const FEEDBACK_TOKEN_KEY = `${STORAGE_PREFIX}feedback:token`;
+export const FEEDBACK_MINE_KEY = `${STORAGE_PREFIX}feedback:mine`;
+export const FEEDBACK_HIDDEN_KEY = `${STORAGE_PREFIX}feedback:hidden`;
+export const FEEDBACK_ADMIN_KEY = `${STORAGE_PREFIX}feedback:admin`;

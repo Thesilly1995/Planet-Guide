@@ -3,6 +3,33 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-14 — Feedback-pagina en aparte codes-pagina (sessie 1, deel 18)
+
+**Vragen van Silvana:**
+- Feedbackknop: iedereen kan feedback plaatsen en lezen; gebruikers kunnen hun eigen feedback
+  verwijderen; alleen Silvana kan in de app alle feedback verwijderen (met een wachtwoord).
+- Codes naar een aparte pagina, zodat Home overzichtelijker wordt.
+
+**Gedaan:**
+- `src/app/codes.tsx`: alle codes met kopiëren + afvinken (logica gedeeld via `src/hooks/use-codes.tsx`).
+  Home toont nu een compacte kaart "🎁 Codes · X nog niet ingewisseld · Y actief" → tik = codes-pagina.
+- `src/app/feedback.tsx` + `src/lib/feedback.ts`; link in Profiel (kaart 💬 Feedback).
+  - Supabase: `supabase/feedback.sql` (tabel + RPC-functies + RLS), stappen in
+    `docs/supabase-setup.md` stap 6. Lokaal getest op Postgres 16 als rol `anon` (lezen, plaatsen,
+    eigen verwijderen, verkeerd/goed beheerderswachtwoord, spamlimiet, melden) en end-to-end in de
+    web-app via een tijdelijke testserver.
+  - **Wachtwoord:** Silvana gaf het wachtwoord in de chat. Het staat bewust NIET in de code of in Git
+    (repo is openbaar en een app is uit te lezen). Het wordt eenmalig in de Supabase SQL Editor
+    ingesteld (alleen bcrypt-hash) en door de server gecontroleerd. In de app: Feedback → "🔒 Beheer".
+  - Eigen feedback verwijderen werkt zonder account via een willekeurig toestel-token (alleen op het
+    toestel waarmee je plaatste).
+  - Toegevoegd (niet gevraagd, wel nodig voor Apple-richtlijn 1.2 over openbare inhoud): knop
+    **Melden**; gemelde berichten verdwijnen voor de melder, na 3 meldingen voor iedereen.
+- Teksten in 6 talen (`codes`, `feedback`), privacybeleid bijgewerkt (feedback is openbaar).
+
+**Nog open:** Supabase is nog niet gekoppeld (URL/anon key leeg) → tot die tijd toont het
+feedbackscherm "wordt nog opgezet". Daarna: `supabase/feedback.sql` uitvoeren + wachtwoord instellen.
+
 ## 2026-12-14 — Vraag: platform kiezen bij `eas build` (sessie 1, deel 17)
 
 - Silvana kreeg bij `eas build` de keuze All / Android / iOS. Advies: **Android**, tenzij er een

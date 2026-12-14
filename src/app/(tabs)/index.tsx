@@ -1,7 +1,6 @@
 import Constants from 'expo-constants';
-import * as Clipboard from 'expo-clipboard';
-import { Link } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { Link, router } from 'expo-router';
+import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Card } from '@/components/card';
@@ -12,14 +11,12 @@ import { ProgressBar } from '@/components/progress-bar';
 import { ScreenHeader } from '@/components/screen-header';
 import { type ThemeColors, useColors } from '@/constants/colors';
 import { useBottomSpace } from '@/hooks/use-bottom-space';
+import { useCodes } from '@/hooks/use-codes';
 import { useCollectionStats } from '@/hooks/use-collection-stats';
 import { useLanguage } from '@/hooks/use-language';
 import { usePremium } from '@/hooks/use-premium';
-import { useProgress } from '@/hooks/use-progress';
 import { tr } from '@/lib/localize';
-import { isCodeActive, isEventActive, isNewerVersion, useRemoteContent } from '@/lib/remote-content';
-
-const CODES_KEY = 'codes';
+import { isEventActive, isNewerVersion, useRemoteContent } from '@/lib/remote-content';
 
 export default function HomeTab() {
   const colors = useColors();
@@ -28,26 +25,13 @@ export default function HomeTab() {
   const remote = useRemoteContent();
   const { stats, done, total } = useCollectionStats();
   const bottomSpace = useBottomSpace();
-  const [copied, setCopied] = useState<string | null>(null);
-  const { getStatus, setStatus } = useProgress();
+  const { codes, open } = useCodes();
   const { premium } = usePremium();
   const appVersion = Constants.expoConfig?.version ?? '1.0.0';
   const updateAvailable = isNewerVersion(remote.latestVersion, appVersion);
 
-  /** Afgevinkte (ingewisselde) codes staan in de voortgang onder sleutel `codes` → ook via Cloud Save. */
-  const isRedeemed = (code: string) => getStatus(CODES_KEY, code) > 0;
-  const toggleRedeemed = (code: string) => setStatus(CODES_KEY, code, isRedeemed(code) ? 0 : 1);
-
   const events = remote.events.filter((e) => isEventActive(e));
-  // Nog niet ingewisselde codes bovenaan.
-  const codes = remote.codes.filter((c) => isCodeActive(c)).sort((a, b) => Number(isRedeemed(a.code)) - Number(isRedeemed(b.code)));
   const formatDate = (iso: string) => new Date(iso).toLocaleDateString(language, { day: 'numeric', month: 'long' });
-
-  const copy = async (code: string) => {
-    await Clipboard.setStringAsync(code);
-    setCopied(code);
-    setTimeout(() => setCopied((c) => (c === code ? null : c)), 1500);
-  };
 
   // Op Home de drie collecties waar je het verst mee bent (of de eerste drie).
   const topStats = [...stats].sort((a, b) => b.done - a.done).slice(0, 3);
@@ -84,44 +68,12 @@ export default function HomeTab() {
           )}
         </Card>
 
-        <Card title={`🎁 ${t.home.codes}`}>
-          {codes.length === 0 ? (
-            <Text style={styles.muted}>{t.home.noCodes}</Text>
-          ) : (
-            codes.map((c) => (
-              <View key={c.code} style={[styles.codeRow, isRedeemed(c.code) && styles.codeRowDone]}>
-                <Pressable
-                  onPress={() => toggleRedeemed(c.code)}
-                  hitSlop={8}
-                  accessibilityRole="checkbox"
-                  accessibilityState={{ checked: isRedeemed(c.code) }}
-                  accessibilityLabel={`${c.code}: ${t.home.redeemed}`}
-                  style={[styles.check, isRedeemed(c.code) && styles.checkOn]}>
-                  {isRedeemed(c.code) ? <Text style={styles.checkMark}>✓</Text> : null}
-                </Pressable>
-                <View style={{ flex: 1 }}>
-                  <Text style={[styles.code, isRedeemed(c.code) && styles.codeDone]} selectable>
-                    {c.code}
-                  </Text>
-                  {c.reward || c.expires || isRedeemed(c.code) ? (
-                    <Text style={styles.muted}>
-                      {[
-                        isRedeemed(c.code) ? `✓ ${t.home.redeemed}` : null,
-                        c.reward ? tr(c.reward, language) : null,
-                        c.expires ? t.home.expires(formatDate(c.expires)) : null,
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </Text>
-                  ) : null}
-                </View>
-                <Pressable style={styles.copyButton} onPress={() => copy(c.code)}>
-                  <Text style={styles.copyText}>{copied === c.code ? t.home.copied : t.home.copy}</Text>
-                </Pressable>
-              </View>
-            ))
-          )}
-        </Card>
+        <Pressable onPress={() => router.push('/codes')} accessibilityRole="button" accessibilityLabel={t.codes.open}>
+          <Card title={`🎁 ${t.home.codes}`}>
+            <Text style={styles.body}>{codes.length === 0 ? t.home.noCodes : t.codes.summary(open, codes.length)}</Text>
+            <Text style={styles.link}>{t.codes.open}</Text>
+          </Card>
+        </Pressable>
 
         {premium ? (
           <Card title={`📈 ${t.home.progress}`}>
@@ -155,15 +107,6 @@ function makeStyles(c: ThemeColors) {
     muted: { fontSize: 13, color: c.inkSoft, fontWeight: '400' },
     listItem: { gap: 2 },
     itemTitle: { fontSize: 15, fontWeight: '700', color: c.ink },
-    codeRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-    codeRowDone: { opacity: 0.55 },
-    check: { width: 24, height: 24, borderRadius: 7, borderWidth: 2, borderColor: c.line, alignItems: 'center', justifyContent: 'center' },
-    checkOn: { backgroundColor: c.mint, borderColor: c.mint },
-    checkMark: { color: '#FFFFFF', fontWeight: '900', fontSize: 14 },
-    codeDone: { textDecorationLine: 'line-through' },
-    code: { fontSize: 16, fontWeight: '800', color: c.ink, letterSpacing: 1 },
-    copyButton: { backgroundColor: c.accent, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
-    copyText: { color: '#FFFFFF', fontWeight: '700', fontSize: 12 },
     overallRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
     overallNumber: { fontSize: 22, fontWeight: '800', color: c.ink },
     link: { color: c.accentDark, fontWeight: '700', fontSize: 13 },

@@ -18,6 +18,9 @@ export const isSupabaseConfigured = SUPABASE_URL.length > 0 && SUPABASE_ANON_KEY
 /** Tabel met één rij voortgang per gebruiker — zie docs/supabase-setup.md. */
 export const PROGRESS_TABLE = 'petit_planet_progress';
 
+/** Openbare feedback — zie supabase/feedback.sql. Schrijven alleen via RPC-functies. */
+export const FEEDBACK_TABLE = 'petit_planet_feedback';
+
 // De statische web-export rendert schermen ook server-side (Node), waar
 // `window`/localStorage niet bestaan. Daar gebruikt de auth-client een
 // in-memory opslag i.p.v. AsyncStorage.
