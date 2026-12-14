@@ -12,8 +12,11 @@ import { type ThemeColors, useColors } from '@/constants/colors';
 import { useBottomSpace } from '@/hooks/use-bottom-space';
 import { useCollectionStats } from '@/hooks/use-collection-stats';
 import { useLanguage } from '@/hooks/use-language';
+import { useProgress } from '@/hooks/use-progress';
 import { tr } from '@/lib/localize';
 import { isCodeActive, isEventActive, useRemoteContent } from '@/lib/remote-content';
+
+const CODES_KEY = 'codes';
 
 export default function HomeTab() {
   const colors = useColors();
@@ -23,9 +26,15 @@ export default function HomeTab() {
   const { stats, done, total } = useCollectionStats();
   const bottomSpace = useBottomSpace();
   const [copied, setCopied] = useState<string | null>(null);
+  const { getStatus, setStatus } = useProgress();
+
+  /** Afgevinkte (ingewisselde) codes staan in de voortgang onder sleutel `codes` → ook via Cloud Save. */
+  const isRedeemed = (code: string) => getStatus(CODES_KEY, code) > 0;
+  const toggleRedeemed = (code: string) => setStatus(CODES_KEY, code, isRedeemed(code) ? 0 : 1);
 
   const events = remote.events.filter((e) => isEventActive(e));
-  const codes = remote.codes.filter((c) => isCodeActive(c));
+  // Nog niet ingewisselde codes bovenaan.
+  const codes = remote.codes.filter((c) => isCodeActive(c)).sort((a, b) => Number(isRedeemed(a.code)) - Number(isRedeemed(b.code)));
   const formatDate = (iso: string) => new Date(iso).toLocaleDateString(language, { day: 'numeric', month: 'long' });
 
   const copy = async (code: string) => {
@@ -69,14 +78,27 @@ export default function HomeTab() {
             <Text style={styles.muted}>{t.home.noCodes}</Text>
           ) : (
             codes.map((c) => (
-              <View key={c.code} style={styles.codeRow}>
+              <View key={c.code} style={[styles.codeRow, isRedeemed(c.code) && styles.codeRowDone]}>
+                <Pressable
+                  onPress={() => toggleRedeemed(c.code)}
+                  hitSlop={8}
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: isRedeemed(c.code) }}
+                  accessibilityLabel={`${c.code}: ${t.home.redeemed}`}
+                  style={[styles.check, isRedeemed(c.code) && styles.checkOn]}>
+                  {isRedeemed(c.code) ? <Text style={styles.checkMark}>✓</Text> : null}
+                </Pressable>
                 <View style={{ flex: 1 }}>
-                  <Text style={styles.code} selectable>
+                  <Text style={[styles.code, isRedeemed(c.code) && styles.codeDone]} selectable>
                     {c.code}
                   </Text>
-                  {c.reward || c.expires ? (
+                  {c.reward || c.expires || isRedeemed(c.code) ? (
                     <Text style={styles.muted}>
-                      {[c.reward ? tr(c.reward, language) : null, c.expires ? t.home.expires(formatDate(c.expires)) : null]
+                      {[
+                        isRedeemed(c.code) ? `✓ ${t.home.redeemed}` : null,
+                        c.reward ? tr(c.reward, language) : null,
+                        c.expires ? t.home.expires(formatDate(c.expires)) : null,
+                      ]
                         .filter(Boolean)
                         .join(' · ')}
                     </Text>
@@ -119,6 +141,11 @@ function makeStyles(c: ThemeColors) {
     listItem: { gap: 2 },
     itemTitle: { fontSize: 15, fontWeight: '700', color: c.ink },
     codeRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+    codeRowDone: { opacity: 0.55 },
+    check: { width: 24, height: 24, borderRadius: 7, borderWidth: 2, borderColor: c.line, alignItems: 'center', justifyContent: 'center' },
+    checkOn: { backgroundColor: c.mint, borderColor: c.mint },
+    checkMark: { color: '#FFFFFF', fontWeight: '900', fontSize: 14 },
+    codeDone: { textDecorationLine: 'line-through' },
     code: { fontSize: 16, fontWeight: '800', color: c.ink, letterSpacing: 1 },
     copyButton: { backgroundColor: c.accent, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
     copyText: { color: '#FFFFFF', fontWeight: '700', fontSize: 12 },
