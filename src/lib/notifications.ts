@@ -1,0 +1,205 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import Constants from 'expo-constants';
+import * as BackgroundTask from 'expo-background-task';
+import * as Notifications from 'expo-notifications';
+import * as TaskManager from 'expo-task-manager';
+import { Platform } from 'react-native';
+
+import { NOTIFY_SETTINGS_KEY, NOTIFY_STATE_KEY } from '@/constants/storage';
+import { type Language, STRINGS } from '@/i18n/strings';
+import { tr } from '@/lib/localize';
+import { fetchRemote, isCodeActive, isNewerVersion, type RemoteContent } from '@/lib/remote-content';
+
+/**
+ * Meldingen — alles lokaal op het toestel, zonder pushserver:
+ * - Een achtergrondtaak haalt een paar keer per dag remote-content.json op en meldt
+ *   nieuwe codes, een nieuwe app-versie (`latestVersion`) en events die net begonnen zijn.
+ * - De start van bekende, toekomstige events wordt vooraf ingepland (op de starttijd).
+ * - De wekelijkse Cloud Save-herinnering is een herhalende lokale melding (Premium).
+ */
+export const notificationsSupported = true;
+
+export interface NotifySettings {
+  updates: boolean;
+  codes: boolean;
+  events: boolean;
+  cloudReminder: boolean;
+}
+export const DEFAULT_NOTIFY: NotifySettings = { updates: false, codes: false, events: false, cloudReminder: false };
+
+/** Wat al gemeld/gezien is, zodat elke code/event/versie maar één keer gemeld wordt. */
+interface NotifyState {
+  language: Language;
+  premium: boolean;
+  seenCodes: string[] | null; // null = nog nooit gekeken (dan niets melden, alleen onthouden)
+  seenEvents: string[];
+  notifiedVersion: string | null;
+}
+const DEFAULT_STATE: NotifyState = { language: 'en', premium: false, seenCodes: null, seenEvents: [], notifiedVersion: null };
+
+const TASK = 'petitplanet-remote-check';
+const REMINDER_ID = 'cloud-reminder';
+const EVENT_PREFIX = 'event-';
+const CHANNEL = 'default';
+/** Wekelijkse herinnering: zondag (1) om 18:00. */
+const REMINDER = { weekday: 1, hour: 18, minute: 0 };
+
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({ shouldPlaySound: false, shouldSetBadge: false, shouldShowBanner: true, shouldShowList: true }),
+});
+
+async function readJson<T>(key: string, fallback: T): Promise<T> {
+  try {
+    const raw = await AsyncStorage.getItem(key);
+    return raw ? { ...fallback, ...JSON.parse(raw) } : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export const loadNotifySettings = () => readJson(NOTIFY_SETTINGS_KEY, DEFAULT_NOTIFY);
+export const saveNotifySettings = (s: NotifySettings) => AsyncStorage.setItem(NOTIFY_SETTINGS_KEY, JSON.stringify(s)).catch(() => {});
+const loadState = () => readJson(NOTIFY_STATE_KEY, DEFAULT_STATE);
+const saveState = (s: NotifyState) => AsyncStorage.setItem(NOTIFY_STATE_KEY, JSON.stringify(s)).catch(() => {});
+
+/** Vraagt (zo nodig) toestemming. False = de gebruiker heeft meldingen voor de app uitgezet. */
+export async function requestNotifyPermission(): Promise<boolean> {
+  if (Platform.OS === 'android') {
+    await Notifications.setNotificationChannelAsync(CHANNEL, {
+      name: 'Petit Planet Gids',
+      importance: Notifications.AndroidImportance.DEFAULT,
+    });
+  }
+  const current = await Notifications.getPermissionsAsync();
+  if (current.granted) return true;
+  if (!current.canAskAgain) return false;
+  return (await Notifications.requestPermissionsAsync()).granted;
+}
+
+async function hasPermission() {
+  try {
+    return (await Notifications.getPermissionsAsync()).granted;
+  } catch {
+    return false;
+  }
+}
+
+function present(title: string, body: string) {
+  return Notifications.scheduleNotificationAsync({
+    content: { title, body },
+    trigger: Platform.OS === 'android' ? { channelId: CHANNEL } : null,
+  });
+}
+
+/** Plant de start van toekomstige events in (en ruimt verouderde in). */
+async function scheduleEventStarts(remote: RemoteContent, enabled: boolean, lang: Language) {
+  const t = STRINGS[lang].notifications;
+  const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+  const wanted = new Map<string, Date>();
+  if (enabled) {
+    for (const e of remote.events) {
+      const start = e.start ? new Date(e.start) : null;
+      if (start && start.getTime() > Date.now()) wanted.set(EVENT_PREFIX + e.id, start);
+    }
+  }
+  for (const n of scheduled) {
+    if (n.identifier.startsWith(EVENT_PREFIX) && !wanted.has(n.identifier)) {
+      await Notifications.cancelScheduledNotificationAsync(n.identifier);
+    }
+  }
+  const already = new Set(scheduled.map((n) => n.identifier));
+  for (const [id, date] of wanted) {
+    if (already.has(id)) continue;
+    const e = remote.events.find((x) => EVENT_PREFIX + x.id === id)!;
+    await Notifications.scheduleNotificationAsync({
+      identifier: id,
+      content: { title: t.eventTitle(`${e.emoji ? `${e.emoji} ` : ''}${tr(e.title, lang)}`), body: tr(e.description, lang) || t.eventBody },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date, channelId: CHANNEL },
+    });
+  }
+}
+
+/**
+ * Vergelijkt remote-content met wat al gezien is. `notify` = false (app staat open): alles
+ * alleen als gezien markeren — de gebruiker ziet het dan al op Home.
+ */
+async function checkRemote(remote: RemoteContent, notify: boolean) {
+  const settings = await loadNotifySettings();
+  const state = await loadState();
+  const lang = state.language;
+  const t = STRINGS[lang].notifications;
+  const canNotify = notify && (await hasPermission());
+
+  const activeCodes = remote.codes.filter((c) => isCodeActive(c)).map((c) => c.code);
+  if (state.seenCodes !== null) {
+    const fresh = activeCodes.filter((c) => !state.seenCodes!.includes(c));
+    if (fresh.length > 0 && canNotify && settings.codes) {
+      await present(fresh.length === 1 ? t.newCode(fresh[0]) : t.newCodes(fresh.length), t.codeBody);
+    }
+  }
+  state.seenCodes = Array.from(new Set([...(state.seenCodes ?? []), ...activeCodes]));
+
+  // Events die al begonnen zijn maar die we nog niet kenden (dus niet vooraf ingepland waren).
+  const now = Date.now();
+  for (const e of remote.events) {
+    const started = !e.start || new Date(e.start).getTime() <= now;
+    const ended = e.end && new Date(e.end).getTime() < now;
+    if (state.seenEvents.includes(e.id)) continue;
+    if (started && !ended && canNotify && settings.events) {
+      await present(t.eventTitle(`${e.emoji ? `${e.emoji} ` : ''}${tr(e.title, lang)}`), tr(e.description, lang) || t.eventBody);
+    }
+    state.seenEvents.push(e.id);
+  }
+
+  const current = Constants.expoConfig?.version ?? '1.0.0';
+  if (isNewerVersion(remote.latestVersion, current) && state.notifiedVersion !== remote.latestVersion) {
+    if (canNotify && settings.updates) await present(t.updateTitle, t.updateBody(remote.latestVersion!));
+    if (notify) state.notifiedVersion = remote.latestVersion ?? null;
+  }
+
+  await saveState(state);
+  await scheduleEventStarts(remote, settings.events && (await hasPermission()), lang);
+}
+
+TaskManager.defineTask(TASK, async () => {
+  try {
+    const remote = await fetchRemote();
+    if (remote) await checkRemote(remote, true);
+    return BackgroundTask.BackgroundTaskResult.Success;
+  } catch {
+    return BackgroundTask.BackgroundTaskResult.Failed;
+  }
+});
+
+/**
+ * Brengt alles in lijn met de instellingen: achtergrondtaak aan/uit, wekelijkse herinnering
+ * (alleen met Premium), event-starts inplannen, en huidige codes/events als gezien markeren.
+ */
+export async function applyNotifications(opts: {
+  settings: NotifySettings;
+  premium: boolean;
+  language: Language;
+  remote: RemoteContent | null;
+}) {
+  const { settings, premium, language, remote } = opts;
+  const state = await loadState();
+  await saveState({ ...state, language, premium });
+  const permitted = await hasPermission();
+
+  const needsTask = permitted && (settings.codes || settings.events || settings.updates);
+  const registered = await TaskManager.isTaskRegisteredAsync(TASK);
+  if (needsTask && !registered) await BackgroundTask.registerTaskAsync(TASK, { minimumInterval: 6 * 60 });
+  if (!needsTask && registered) await BackgroundTask.unregisterTaskAsync(TASK);
+
+  await Notifications.cancelScheduledNotificationAsync(REMINDER_ID);
+  if (permitted && premium && settings.cloudReminder) {
+    const t = STRINGS[language].notifications;
+    await Notifications.scheduleNotificationAsync({
+      identifier: REMINDER_ID,
+      content: { title: t.reminderTitle, body: t.reminderBody },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.WEEKLY, ...REMINDER, channelId: CHANNEL },
+    });
+  }
+
+  if (remote) await checkRemote(remote, false);
+}

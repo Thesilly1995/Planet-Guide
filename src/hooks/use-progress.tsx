@@ -4,6 +4,7 @@ import { AppState } from 'react-native';
 
 import { PROGRESS_KEY } from '@/constants/storage';
 import { useAuth } from '@/hooks/use-auth';
+import { usePremium } from '@/hooks/use-premium';
 import { syncProgress } from '@/lib/cloud-sync';
 import { EMPTY_PROGRESS, mergeProgress, normalizeProgress, type ProgressData } from '@/lib/progress-data';
 
@@ -34,12 +35,14 @@ const ProgressContext = createContext<ProgressContextValue>({
 
 /**
  * Houdt alle collectie-voortgang bij: lokaal in AsyncStorage (altijd), en —
- * als je ingelogd bent — automatisch gesynchroniseerd met Supabase:
+ * als je ingelogd bent én Premium hebt — automatisch gesynchroniseerd met Supabase:
  * bij inloggen, bij het openen van de app, en kort na elke wijziging.
  */
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const { session } = useAuth();
-  const userId = session?.user.id ?? null;
+  const { premium } = usePremium();
+  // Cloud Save is Premium: zonder Premium wordt er niet gesynchroniseerd (lokaal blijft alles werken).
+  const userId = premium ? (session?.user.id ?? null) : null;
 
   const [data, setData] = useState<ProgressData>(EMPTY_PROGRESS);
   const [loaded, setLoaded] = useState(false);
