@@ -73,6 +73,18 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "owner": "gamerdex",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/97a49b14-1b59-44d3-af0b-3e6d6f9f7f3f"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "97a49b14-1b59-44d3-af0b-3e6d6f9f7f3f"
+      }
     }
   }
 }
