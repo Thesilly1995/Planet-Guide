@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { type Href, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -52,6 +53,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
   const { language, t } = useLanguage();
   const { data, getStatus, setStatus } = useProgress();
   const bottomSpace = useBottomSpace();
+  const router = useRouter();
 
   const [sub, setSub] = useState<string>(ALL_SUBS);
   const [query, setQuery] = useState('');
@@ -235,6 +237,15 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
       <View style={styles.listHeader}>
         <ProgressBar value={done} total={subItems.length} color={collection.gradient[1]} />
         <Text style={styles.hint}>{t.collections.hint}</Text>
+        {collection.links
+          ?.filter((l) => !l.subs || sub === ALL_SUBS || l.subs.includes(sub))
+          .map((l) => (
+            <Pressable key={l.href} style={styles.linkCard} onPress={() => router.push(l.href as Href)} accessibilityRole="link">
+              <Text style={styles.linkIcon}>{l.icon}</Text>
+              <Text style={styles.linkText}>{tr(l.label, language)}</Text>
+              <Text style={styles.linkArrow}>›</Text>
+            </Pressable>
+          ))}
       </View>
     ) : null;
   const listEmpty =
@@ -568,6 +579,21 @@ function makeStyles(c: ThemeColors) {
       fontWeight: '600',
     },
     meta: { fontSize: 10, color: c.inkSoft, textAlign: 'center' },
+    linkCard: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 10,
+      backgroundColor: c.card,
+      borderRadius: 14,
+      borderWidth: 1,
+      borderColor: c.accent,
+      paddingHorizontal: 14,
+      paddingVertical: 12,
+      marginTop: 4,
+    },
+    linkIcon: { fontSize: 20 },
+    linkText: { flex: 1, fontSize: 14, fontWeight: '800', color: c.accentDark },
+    linkArrow: { fontSize: 20, color: c.accentDark, fontWeight: '700' },
     dots: { flexDirection: 'row', gap: 3 },
     dot: {
       width: 9,

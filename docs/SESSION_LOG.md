@@ -3,6 +3,22 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-14 — Bloemen kweken (sessie 1, deel 14)
+
+- Op verzoek van Silvana (screenshot "Lily breeding"): nieuw scherm **Bloemen kweken** (`/kweken`),
+  bereikbaar via de knop "🧬 Bloemen kweken" boven de lijst bij Gewassen → Bloemen (en Alles).
+- Kweekbomen van gameta.gg (flowers/breeding): 24 bomen, 48 gekweekte kleuren, 13 soorten;
+  Petunia: nog geen combinatie bekend (melding in de app). Data gegenereerd in
+  `src/data/flower-breeding.ts` door `scripts/gameta/import_plants.py`.
+- Weergave zoals in de game: twee ouders boven, haakje, kind eronder; cirkel gevuld met de
+  kleur(en) van de variant, rand = zeldzaamheid (grijs/blauw/paars/goud). Boom krimpt mee met
+  de schermbreedte (anders horizontaal scrollen). Tik op een bloem = verzameld afvinken (zelfde
+  voortgang als de collectie, ✓-badge).
+- Uitleg "Zo werkt het" (4 stappen, zeldzaamheid, zeldzame kleuren vallen terug) in eigen
+  woorden, 6 talen; bronvermelding "Combinaties: gameta.gg".
+- Detailvenster van een gekweekte kleur toont nu ook "Kweken: Groenblauw + Groenblauw".
+- Generiek: `CollectionDef.links` (knop naar extra scherm, optioneel per sub-tab).
+
 ## 2026-12-14 — Codes afvinken (sessie 1, deel 13)
 
 - Op verzoek van Silvana: elke code op Home heeft naast de kopieerknop een afvinkvakje

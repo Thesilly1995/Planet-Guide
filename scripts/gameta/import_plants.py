@@ -168,8 +168,63 @@ for c in tiles('trees'):
     price = int(re.search(r'\d+', c['price']).group(0))
     items.append(item_line(c['slug'], loc(c['name']), sub, gkey, EMOJI.get(c['slug'], GROUP_EMOJI.get(c['sec'])), price, d))
 
+# --- Kweekbomen (flowers/breeding) ------------------------------------------
+def slug(name):
+    return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+
+
+def breeding():
+    s = fetch(f'{BASE}/flowers/breeding/', TMP / 'breeding.html')
+    out = {}
+    for sec in re.finditer(r'<section id="([^"]+)" class="panel">(.*?)</section>', s, re.S):
+        sp, body = sec.group(1), sec.group(2)
+        if 'breeding</a>' not in body:
+            continue
+        trees = []
+        for t in re.finditer(r'<div class="(?:wide )?bf-tree"[^>]*>(.*?)<!--\]--></div>(?=<div class="(?:wide )?bf-tree"|<!--\]--></div>)', body, re.S):
+            tb = t.group(1)
+            lines = [tuple(map(float, m)) for m in re.findall(r'<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"', tb)]
+            nodes = {}
+            for m in re.finditer(r'<div class="nd" style="left:([\d.]+)px;top:([\d.]+)px;"><span class="q-([a-z]+) dsc" title="([^"]+)">', tb):
+                nodes[(float(m.group(1)), float(m.group(2)))] = (slug(H.unescape(m.group(4))), m.group(3))
+            vert = {(x1, y2): y1 for x1, y1, x2, y2 in lines if x1 == x2}
+            parents = {}
+            for x1, y1, x2, y2 in lines:
+                if y1 == y2 and x1 != x2:
+                    parents[((x1 + x2) / 2, y1 + 16)] = ((x1, vert[(x1, y1)] - 84), (x2, vert[(x2, y1)] - 84))
+            def build(k):
+                n = {'id': nodes[k][0], 'q': nodes[k][1]}
+                if k in parents:
+                    n['parents'] = [build(parents[k][0]), build(parents[k][1])]
+                return n
+            used = {p for v in parents.values() for p in v}
+            trees += [build(k) for k in nodes if k not in used]
+        out[sp] = trees
+    return out
+
+
+BREED = breeding()
+RECIPES = {}  # variant-id -> [(ouder-id, ouder-id)]
+def collect(n):
+    if 'parents' in n:
+        pair = (n['parents'][0]['id'], n['parents'][1]['id'])
+        if pair not in RECIPES.setdefault(n['id'], []):
+            RECIPES[n['id']].append(pair)
+        for p in n['parents']:
+            collect(p)
+for trees in BREED.values():
+    for t in trees:
+        collect(t)
+L['breed'] = {'en': 'Breeding', 'nl': 'Kweken', 'es': 'Cruce', 'pt': 'Cruzamento', 'fr': 'Croisement', 'de': 'Kreuzung'}
+COLOR_NAME = {}
+
 # --- Bloemen: soort = uitklapbare groep, kleur = item ------------------------
-for c in tiles('flowers'):
+flower_tiles = tiles('flowers')
+for c in flower_tiles:
+    species = re.sub(r'\s*·.*$', '', c['sec'])
+    suffix = species if c['name'].endswith(' ' + species) else species.split()[-1]
+    COLOR_NAME[slug(c['name'])] = loc(c['name'][: -len(suffix)].strip())
+for c in flower_tiles:
     species = re.sub(r'\s*·.*$', '', c['sec'])
     gkey = c['secslug']
     if gkey not in seen:
@@ -180,6 +235,8 @@ for c in tiles('flowers'):
     price = int(re.search(r'\d+', c['price']).group(0))
     hexes = [h for h, _ in c['colors']]
     d = [(L['colors'], js_loc(join_loc([loc(n.strip()) for _, n in c['colors']], ', ')))]
+    if id_ in RECIPES:
+        d.append((L['breed'], js_loc({k: ' / '.join(f'{COLOR_NAME[a][k]} + {COLOR_NAME[b][k]}' for a, b in RECIPES[id_]) for k in LANGS})))
     items.append(item_line(id_, loc(color), 'bloemen', gkey, EMOJI.get(gkey), price, d, hexes))
 
 ids = [re.search(r"id: '([^']+)'", i).group(1) for i in items]
@@ -211,6 +268,9 @@ export const cropsCollection: CollectionDef = {{
   groups: [
 {chr(10).join(groups)}
   ],
+  links: [
+    {{ href: '/kweken', icon: '🧬', subs: ['bloemen'], label: {{ en: 'Flower breeding', nl: 'Bloemen kweken', es: 'Cruzar flores', pt: 'Cruzar flores', fr: 'Croiser des fleurs', de: 'Blumen kreuzen' }} }},
+  ],
   statuses: ['collected'],
   items: [
 {chr(10).join(items)}
@@ -218,6 +278,40 @@ export const cropsCollection: CollectionDef = {{
 }};
 """
 (ROOT / 'src/data/collections/crops.ts').write_text(out, encoding='utf-8')
+
+def js_node(n):
+    par = f", parents: [{js_node(n['parents'][0])}, {js_node(n['parents'][1])}]" if 'parents' in n else ''
+    return f"{{ id: '{n['id']}', rarity: '{n['q']}'{par} }}"
+for trees in BREED.values():
+    for t in trees:
+        def check(n):
+            assert n['id'] in ids, n['id']
+            for p in n.get('parents', []):
+                check(p)
+        check(t)
+species_order = [g for g in dict.fromkeys(re.search(r"group: '([^']+)'", i).group(1) for i in items if "sub: 'bloemen'" in i)]
+blines = []
+for sp in species_order:
+    trees = BREED.get(sp, [])
+    blines.append(f"  {{ group: '{sp}', trees: [" + ', '.join(js_node(t) for t in trees) + '] },')
+(ROOT / 'src/data/flower-breeding.ts').write_text(f"""/**
+ * Gegenereerd door scripts/gameta/import_plants.py — niet met de hand bewerken.
+ * Kweekbomen van bloemen (gameta.gg/petit-planet/flowers/breeding/, december 2026).
+ * Elke boom: de wortel is de gekweekte kleur, `parents` zijn de twee bloemen die je naast
+ * elkaar plant. `id` verwijst naar een item in de collectie 'gewassen'; `group` = bloemsoort.
+ */
+export type Rarity = 'grey' | 'blue' | 'purple' | 'gold';
+export interface BreedNode {{
+  id: string;
+  rarity: Rarity;
+  parents?: [BreedNode, BreedNode];
+}}
+
+export const FLOWER_BREEDING: {{ group: string; trees: BreedNode[] }}[] = [
+{chr(10).join(blines)}
+];
+""", encoding='utf-8')
+print(f'flower-breeding.ts: {sum(len(v) for v in BREED.values())} bomen, {len(RECIPES)} gekweekte kleuren')
 print(f'crops.ts: {len(items)} items, {len(groups)} groepen')
 for m in sorted(missing):
     print('Geen vertaling voor:', m, file=sys.stderr)

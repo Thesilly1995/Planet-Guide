@@ -35,6 +35,15 @@ export interface CollectionItem {
   colors?: string[];
 }
 
+export interface CollectionLink {
+  /** Route binnen de app, bv. "/kweken". */
+  href: string;
+  icon: string;
+  label: Localized;
+  /** Alleen tonen bij deze sub-tabs (en bij "Alles"). Leeg = altijd. */
+  subs?: string[];
+}
+
 /** Een (uitklapbare) groep items binnen een collectie, bv. één bloemsoort met al zijn kleuren. */
 export interface CollectionGroup {
   key: string;
@@ -65,5 +74,7 @@ export interface CollectionDef {
   stars?: boolean;
   /** Groepen met een kop (tik om in/uit te klappen). Items verwijzen ernaar via `group`. */
   groups?: CollectionGroup[];
+  /** Knoppen naar een extra scherm (bv. bloemen kweken), getoond boven de lijst. */
+  links?: CollectionLink[];
   items: CollectionItem[];
 }
