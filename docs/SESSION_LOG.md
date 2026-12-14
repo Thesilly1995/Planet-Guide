@@ -3,6 +3,13 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-14 — Codes afvinken (sessie 1, deel 13)
+
+- Op verzoek van Silvana: elke code op Home heeft naast de kopieerknop een afvinkvakje
+  ("ingewisseld"). Afgevinkte codes worden doorgestreept/gedimd en zakken naar onderen.
+  Opgeslagen in de voortgang onder sleutel `codes` (itemId = de code) → gaat mee met Cloud Save.
+- Getest in de webversie: codes worden live van GitHub `main` geladen, kopiëren en afvinken werken.
+
 ## 2026-12-14 — Eerste codes (sessie 1, deel 12)
 
 - 11 codes van Silvana in `remote-content.json` gezet (PTPL1204 t/m 3 jan 2027; EB6BZW2FK4YV,
