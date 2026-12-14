@@ -3,6 +3,13 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-14 — Vraag: platform kiezen bij `eas build` (sessie 1, deel 17)
+
+- Silvana kreeg bij `eas build` de keuze All / Android / iOS. Advies: **Android**, tenzij er een
+  Apple Developer-account (€ 99/jaar) is. "All" bouwt ook iOS en vraagt dan om in te loggen bij
+  Apple; zonder dat account mislukt het iOS-deel. Later kan iOS altijd nog los
+  (`eas build -p ios`).
+
 ## 2026-12-14 — Recepten van gameta.gg (sessie 1, deel 16)
 
 **Vraag van Silvana:** recepten van https://gameta.gg/petit-planet/recipes/ toevoegen, te sorteren
