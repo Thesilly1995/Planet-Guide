@@ -14,6 +14,11 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 4. URL + anon key in `src/constants/supabase.ts` (stap 6), testen, daarna `eas update`/`eas build`.
 5. Controleren dat de lokale expo-updates-wijzigingen van Silvana (app.json/package.json) in `main` staan.
 
+## 2026-12-14 — Nieuwe code (sessie 1, deel 20)
+
+- Code **PTPLCOZYGIFT** toegevoegd aan `remote-content.json` (geldig t/m 2027-01-05). Afspraak
+  Silvana: bij nieuwe codes alleen de code en de einddatum noteren (geen beloning).
+
 ## 2026-12-14 — Builds terugvinden (sessie 1, deel 19)
 
 - Builds blijven bewaard op expo.dev → project → **Builds** (download .aab/.ipa), of `eas build:list`.
