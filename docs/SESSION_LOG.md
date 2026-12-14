@@ -27,6 +27,8 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
   per account toe, dus hergebruiken is de bedoeling. Rond nov 2027 vernieuwen.
 - iOS: nieuw **provisioning profile** voor Petit Planet Gids laten genereren (Y).
 - iOS: bestaande Apple **Push Key** van Heartopedia hergebruikt (1 key werkt voor alle apps van het account).
+- Eerste productie-builds (Android + iOS, profiel `production`) draaien op EAS. Android levert een
+  .aab (voor Play Console, niet direct te installeren); iOS indienen via `eas submit -p ios`.
 
 ## 2026-12-14 — Recepten van gameta.gg (sessie 1, deel 16)
 
