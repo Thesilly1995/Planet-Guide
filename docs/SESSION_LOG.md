@@ -3,6 +3,16 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-14 — Eerste codes (sessie 1, deel 12)
+
+- 11 codes van Silvana in `remote-content.json` gezet (PTPL1204 t/m 3 jan 2027; EB6BZW2FK4YV,
+  CUPTPL1204, PTPL1204COZY/MUFFIN/CHIITAN/SMURFS/LIFESIM/LOOPY t/m 24 feb 2027; PTPL1204WINX en
+  PTPL1204MIRALA zonder einddatum). Beloning onbekend → weggelaten.
+- De geplakte tekst bevatte onzichtbare tekens (U+2060) vóór de codes; die zijn verwijderd,
+  anders zou de kopieerknop een ongeldige code kopiëren.
+- `reward` is nu optioneel (type, validatie en Home-weergave aangepast) — vereist een app-update
+  om codes zonder beloning te tonen in oudere builds (er is nog geen release, dus geen probleem).
+
 ## 2026-12-14 — Plek op de kaartjes (sessie 1, deel 11)
 
 - Op verzoek van Silvana: bij vissen en insecten staat de plek (📍 Rivier, 📍 Op bomen …) nu ook

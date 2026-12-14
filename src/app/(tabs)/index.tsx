@@ -74,10 +74,13 @@ export default function HomeTab() {
                   <Text style={styles.code} selectable>
                     {c.code}
                   </Text>
-                  <Text style={styles.muted}>
-                    {tr(c.reward, language)}
-                    {c.expires ? ` · ${t.home.expires(formatDate(c.expires))}` : ''}
-                  </Text>
+                  {c.reward || c.expires ? (
+                    <Text style={styles.muted}>
+                      {[c.reward ? tr(c.reward, language) : null, c.expires ? t.home.expires(formatDate(c.expires)) : null]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </Text>
+                  ) : null}
                 </View>
                 <Pressable style={styles.copyButton} onPress={() => copy(c.code)}>
                   <Text style={styles.copyText}>{copied === c.code ? t.home.copied : t.home.copy}</Text>
