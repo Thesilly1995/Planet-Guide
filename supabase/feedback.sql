@@ -1,6 +1,6 @@
 -- Feedback voor Petit Planet Gids — plak dit in Supabase → SQL Editor → New query → Run.
--- Zie docs/supabase-setup.md (stap 6). Het beheerderswachtwoord staat hier NIET in:
--- dat stel je apart in met het commando onderaan (stap 6b).
+-- Zie docs/supabase-setup.md (stap 5). Het beheerderswachtwoord staat hier NIET in:
+-- dat stel je apart in met het commando onderaan (stap 5b).
 
 create extension if not exists pgcrypto with schema extensions;
 
@@ -113,7 +113,7 @@ revoke execute on function feedback_token_hash(text), post_feedback(text, text, 
 grant execute on function post_feedback(text, text, text, text, text), delete_own_feedback(bigint, text),
   report_feedback(bigint, text), feedback_admin_check(text), admin_delete_feedback(bigint, text) to anon, authenticated;
 
--- Stap 6b — beheerderswachtwoord instellen of wijzigen (vervang JOUW-WACHTWOORD, apart uitvoeren):
+-- Stap 5b — beheerderswachtwoord instellen of wijzigen (vervang JOUW-WACHTWOORD, apart uitvoeren):
 -- insert into petit_planet_feedback_admin (id, password_hash)
 -- values (1, extensions.crypt('JOUW-WACHTWOORD', extensions.gen_salt('bf')))
 -- on conflict (id) do update set password_hash = excluded.password_hash;

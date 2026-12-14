@@ -65,7 +65,7 @@ $$;
 grant execute on function delete_own_account() to authenticated;
 ```
 
-## 6. Feedback (openbaar, zonder account)
+## 5. Feedback (openbaar, zonder account)
 
 1. SQL Editor → New query → plak de inhoud van **`supabase/feedback.sql`** → Run.
    Maakt de tabel `petit_planet_feedback` + functies. Mag je vaker uitvoeren.
@@ -94,7 +94,7 @@ Hoe het werkt:
   meldingen van verschillende toestellen is het voor iedereen verborgen (blijft in de tabel
   staan, met `reports` ≥ 3 — in het dashboard te zien en te verwijderen of terug te zetten).
 
-## 5. App koppelen
+## 6. App koppelen
 
 Project Settings → API → kopieer **Project URL** en de **anon public** key
 (nooit de `service_role`-key) naar `SUPABASE_URL` / `SUPABASE_ANON_KEY` in
