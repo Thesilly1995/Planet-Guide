@@ -1,0 +1,165 @@
+Blissful Floral & Fruit Tea|Zalige bloemen-fruitthee|Té dichoso de flores y frutas|Chá feliz de flores e frutas|Thé bienheureux fleurs et fruits|Wohliger Blüten-Früchtetee
+Aromatic Fruit Tea|Aromatische fruitthee|Té aromático de frutas|Chá aromático de frutas|Thé aromatique aux fruits|Aromatischer Früchtetee
+Catch of the Day Soup|Vangst-van-de-dag-soep|Sopa de la pesca del día|Sopa da pesca do dia|Soupe de la pêche du jour|Fang-des-Tages-Suppe
+Steamed Seafood|Gestoomde zeevruchten|Marisco al vapor|Frutos do mar no vapor|Fruits de mer vapeur|Gedämpfte Meeresfrüchte
+Veggie Stir-Fry|Roerbakgroenten|Salteado de verduras|Salteado de legumes|Sauté de légumes|Gemüsepfanne
+Grain Porridge|Graanpap|Gachas de cereales|Mingau de grãos|Bouillie de céréales|Getreidebrei
+Tomato Lobster Bisque|Tomaat-kreeftbisque|Bisque de langosta y tomate|Bisque de lagosta e tomate|Bisque de homard à la tomate|Tomaten-Hummer-Bisque
+Country-Style Congee|Rijstepap op boerenwijze|Congee campestre|Congee caseiro|Congee à la campagnarde|Congee nach Landart
+Crab & Clam Stir-Fry|Roerbak met krab en schelpdieren|Salteado de cangrejo y almejas|Salteado de caranguejo e mariscos|Sauté crabe et palourdes|Krabben-Muschel-Pfanne
+Full Sail Shrimp & Fish Soup|Volle-zeilen garnalen-vissoep|Sopa a toda vela de gambas y pescado|Sopa a todo vapor de camarão e peixe|Soupe toutes voiles crevettes et poisson|Volle-Segel-Garnelen-Fischsuppe
+Shellfish Congee|Rijstepap met schelpdieren|Congee de marisco|Congee de mariscos|Congee aux coquillages|Muschel-Congee
+Mushroom & Fish Broth|Paddenstoelen-visbouillon|Caldo de setas y pescado|Caldo de cogumelos e peixe|Bouillon champignons et poisson|Pilz-Fisch-Brühe
+Seafood Congee|Rijstepap met zeevruchten|Congee de mariscos|Congee de frutos do mar|Congee aux fruits de mer|Meeresfrüchte-Congee
+Tomato Braised Fish|Gestoofde vis in tomaat|Pescado guisado con tomate|Peixe ensopado com tomate|Poisson braisé à la tomate|Geschmorter Fisch in Tomate
+Fruit-Infused Fish Stew|Visstoofpot met fruit|Guiso de pescado con fruta|Ensopado de peixe com frutas|Ragoût de poisson aux fruits|Fischeintopf mit Früchten
+Homestyle Claypot Medley|Huisgemaakte stoofpotmix|Mezcla casera en olla de barro|Mistura caseira na panela de barro|Mélange maison en marmite|Hausgemachter Tontopf-Mix
+Mushroom Soup|Paddenstoelensoep|Sopa de setas|Sopa de cogumelos|Soupe aux champignons|Pilzsuppe
+Rare Claypot Medley|Zeldzame stoofpotmix|Mezcla rara en olla de barro|Mistura rara na panela de barro|Mélange rare en marmite|Seltener Tontopf-Mix
+Dreamy Claypot Medley|Dromerige stoofpotmix|Mezcla de ensueño en olla de barro|Mistura dos sonhos na panela de barro|Mélange de rêve en marmite|Traumhafter Tontopf-Mix
+Pineapple Risotto|Ananasrisotto|Risotto de piña|Risoto de abacaxi|Risotto à l'ananas|Ananas-Risotto
+Sea Urchin Lobster Bisque|Zee-egel-kreeftbisque|Bisque de langosta y erizo|Bisque de lagosta e ouriço|Bisque de homard aux oursins|Seeigel-Hummer-Bisque
+Carrot & Meat Stew|Wortel-vleesstoofpot|Guiso de carne y zanahoria|Ensopado de carne e cenoura|Ragoût de viande aux carottes|Karotten-Fleisch-Eintopf
+Steamed Eggs with Meat Patty|Gestoomd ei met gehaktpasteitje|Huevos al vapor con carne|Ovos no vapor com carne|Œufs vapeur à la galette de viande|Gedämpftes Ei mit Fleischpastete
+Mount Veggie Mash|Groentepureeberg|Montaña de puré de verduras|Montanha de purê de legumes|Montagne de purée de légumes|Gemüsepüree-Berg
+Forager's Salad|Plukkerssalade|Ensalada del recolector|Salada do coletor|Salade du cueilleur|Sammlersalat
+Fruity Seafood Laksa|Fruitige zeevruchtenlaksa|Laksa afrutada de mariscos|Laksa frutada de frutos do mar|Laksa fruité aux fruits de mer|Fruchtige Meeresfrüchte-Laksa
+Dazzling Juice|Stralend sap|Zumo deslumbrante|Suco deslumbrante|Jus éblouissant|Strahlender Saft
+Tranquil Fruity Rice Brew|Rustgevend fruitig rijstdrankje|Bebida tranquila de arroz y fruta|Bebida tranquila de arroz e frutas|Boisson apaisante riz et fruits|Ruhiger Frucht-Reistrunk
+Fruit & Veggie Juice|Fruit-groentesap|Zumo de frutas y verduras|Suco de frutas e legumes|Jus fruits et légumes|Obst-Gemüse-Saft
+Cloud-Froth Wheat Milk|Wolkenschuim-tarwemelk|Leche de trigo espumosa|Leite de trigo espumoso|Lait de blé mousse de nuage|Wolkenschaum-Weizenmilch
+Veggie Rice Yogurt|Groente-rijstyoghurt|Yogur de arroz y verduras|Iogurte de arroz e legumes|Yaourt riz et légumes|Gemüse-Reis-Joghurt
+Floral Fruit Claypot Milk|Bloemen-fruitmelk uit de kruik|Leche floral y frutal en cántaro|Leite floral e frutado no pote|Lait floral et fruité en pot|Blumig-fruchtige Krugmilch
+Pinecarrot Blaze|Ananas-wortelvuur|Llamarada de piña y zanahoria|Explosão de abacaxi e cenoura|Flamme ananas-carotte|Ananas-Karotten-Feuer
+Fruit-Crusted Baked Fish|Gebakken vis met fruitkorst|Pescado horneado con costra de fruta|Peixe assado em crosta de frutas|Poisson en croûte de fruits|Gebackener Fisch mit Fruchtkruste
+Pineapple Fish Skewers|Ananas-visspiesjes|Brochetas de pescado y piña|Espetinhos de peixe e abacaxi|Brochettes poisson-ananas|Ananas-Fischspieße
+Fish Baked Clay Pot Rice|Ovenrijst met vis uit de stoofpot|Arroz con pescado al horno en olla|Arroz de peixe assado na panela de barro|Riz au poisson en marmite au four|Fisch-Reis aus dem Tontopf
+Grilled Fish & Veggies|Gegrilde vis met groenten|Pescado y verduras a la parrilla|Peixe grelhado com legumes|Poisson et légumes grillés|Gegrillter Fisch mit Gemüse
+Seafood Clay Pot Rice|Zeevruchtenrijst uit de stoofpot|Arroz con mariscos en olla de barro|Arroz de frutos do mar na panela de barro|Riz aux fruits de mer en marmite|Meeresfrüchte-Reis aus dem Tontopf
+Sizzling Mixed Fruit Skewers|Sissende fruitspiesjes|Brochetas de frutas chisporroteantes|Espetinhos de frutas na brasa|Brochettes de fruits grésillantes|Brutzelnde Fruchtspieße
+Wheat Cake|Tarwecake|Pastel de trigo|Bolo de trigo|Gâteau au blé|Weizenkuchen
+Baked Rice Pudding|Gebakken rijstpudding|Arroz con leche al horno|Arroz-doce assado|Riz au lait au four|Gebackener Milchreis
+Tomato Potato Cakes|Tomaat-aardappelkoekjes|Tortitas de patata y tomate|Bolinhos de batata e tomate|Galettes pommes de terre-tomate|Tomaten-Kartoffel-Puffer
+Seafood Combo Noodle Soup|Noedelsoep met zeevruchtenmix|Sopa de fideos con mariscos|Sopa de macarrão com frutos do mar|Soupe de nouilles aux fruits de mer|Nudelsuppe mit Meeresfrüchten
+Chilled Fruit Noodles|Koude fruitnoedels|Fideos fríos con fruta|Macarrão gelado com frutas|Nouilles froides aux fruits|Kalte Obstnudeln
+Four Seasons Soup|Vierseizoenensoep|Sopa de las cuatro estaciones|Sopa das quatro estações|Soupe des quatre saisons|Vier-Jahreszeiten-Suppe
+Spring Noodle Soup|Lentenoedelsoep|Sopa de fideos primaveral|Sopa de macarrão primaveril|Soupe de nouilles printanière|Frühlingsnudelsuppe
+Veggie Soba|Groentesoba|Soba de verduras|Soba de legumes|Soba aux légumes|Gemüse-Soba
+Homestyle Blend|Huisgemaakte mix|Batido casero|Batida caseira|Mélange maison|Hausgemachter Mix
+Rare Blend|Zeldzame mix|Batido raro|Batida rara|Mélange rare|Seltener Mix
+Dreamy Blend|Dromerige mix|Batido de ensueño|Batida dos sonhos|Mélange de rêve|Traumhafter Mix
+Homestyle Mixed Grill|Huisgemaakte grillschotel|Parrillada casera|Grelhado misto caseiro|Grillade mixte maison|Hausgemachte Grillplatte
+Rare Mixed Grill|Zeldzame grillschotel|Parrillada rara|Grelhado misto raro|Grillade mixte rare|Seltene Grillplatte
+Dreamy Mixed Grill|Dromerige grillschotel|Parrillada de ensueño|Grelhado misto dos sonhos|Grillade mixte de rêve|Traumhafte Grillplatte
+Chromabloom Melon Tea|Kleurenbloesem-meloenthee|Té de melón cromaflor|Chá de melão cromaflor|Thé au melon chromafleur|Farbblüten-Melonentee
+Field & Orchard Salad|Veld-en-boomgaardsalade|Ensalada de campo y huerto|Salada do campo e pomar|Salade champs et verger|Feld-und-Obstgarten-Salat
+Jumbo Fish Temaki|Jumbo-vistemaki|Temaki gigante de pescado|Temaki gigante de peixe|Temaki géant au poisson|Riesen-Fisch-Temaki
+Urchin Shell Steamed Egg|Gestoomd ei in zee-egelschaal|Huevo al vapor en erizo|Ovo no vapor na casca de ouriço|Œuf vapeur en coque d'oursin|Gedämpftes Ei in der Seeigelschale
+Hearty Mixed Stew|Stevige gemengde stoofpot|Guiso mixto contundente|Ensopado misto reforçado|Ragoût mixte copieux|Herzhafter gemischter Eintopf
+Crystal Fish Rice|Kristalvisrijst|Arroz de pescado cristalino|Arroz de peixe cristalino|Riz au poisson cristallin|Kristallfisch-Reis
+Dreamy Garden's Bounty Feast|Dromerig tuinoogstfeest|Festín de ensueño del huerto|Banquete dos sonhos da horta|Festin de rêve du potager|Traumhaftes Gartenernte-Festmahl
+Floral Melon Pie|Bloemige meloentaart|Tarta floral de melón|Torta floral de melão|Tarte florale au melon|Blumige Melonentarte
+Simmered Fish and Bamboo Soup|Gestoofde vis-bamboesoep|Sopa de pescado y bambú|Sopa de peixe e bambu|Soupe mijotée poisson-bambou|Geschmorte Fisch-Bambus-Suppe
+Shrimp & Fish Tempura|Garnalen-vistempura|Tempura de gambas y pescado|Tempurá de camarão e peixe|Tempura crevettes et poisson|Garnelen-Fisch-Tempura
+Rare Crab & Spring Bamboo Broth|Zeldzame krab-lentebamboebouillon|Caldo raro de cangrejo y bambú|Caldo raro de caranguejo e bambu|Bouillon rare crabe et bambou printanier|Seltene Krabben-Frühlingsbambus-Brühe
+Dreamy Fish Trio|Dromerig vistrio|Trío de pescado de ensueño|Trio de peixes dos sonhos|Trio de poissons de rêve|Traumhaftes Fischtrio
+Tomato & Bamboo Shoot Borscht|Tomaat-bamboescheut-borsjtsj|Borsch de tomate y brotes de bambú|Borscht de tomate e broto de bambu|Bortsch tomate et pousses de bambou|Tomaten-Bambussprossen-Borschtsch
+Spicy Smashatouille Rice|Pittige smashatouille-rijst|Arroz picante smashatouille|Arroz picante smashatouille|Riz épicé smashatouille|Scharfer Smashatouille-Reis
+Golden Jade Salad|Gouden-jadesalade|Ensalada de oro y jade|Salada de ouro e jade|Salade or et jade|Gold-Jade-Salat
+Pitaya Berry Bowl|Pitaya-bessenbowl|Bol de pitaya y bayas|Tigela de pitaia e frutas vermelhas|Bol pitaya et baies|Pitaya-Beeren-Bowl
+Chakalaka Clam Chowder|Chakalaka-schelpdierensoep|Crema de almejas chakalaka|Sopa cremosa de mariscos chakalaka|Chaudrée de palourdes chakalaka|Chakalaka-Muschelsuppe
+Spicy Salsa Wrap|Pittige salsawrap|Wrap picante de salsa|Wrap picante de salsa|Wrap épicé à la salsa|Scharfer Salsa-Wrap
+Mille-Feuille Cabbage Pot|Millefeuille-koolpot|Olla de col mil hojas|Panela de repolho mil-folhas|Marmite de chou mille-feuille|Mille-Feuille-Kohltopf
+Fruity Wheat Milk|Fruitige tarwemelk|Leche de trigo afrutada|Leite de trigo frutado|Lait de blé fruité|Fruchtige Weizenmilch
+Hexian Rice & Wheat Milk|Hexiaanse rijst-tarwemelk|Leche de arroz y trigo de Hexia|Leite de arroz e trigo de Hexia|Lait riz et blé de Hexia|Hexianische Reis-Weizen-Milch
+Prime Veggie Wheat Blend|Eersteklas groente-tarwemix|Batido selecto de trigo y verduras|Batida seleta de trigo e legumes|Mélange de choix blé et légumes|Erstklassiger Gemüse-Weizen-Mix
+Hexian Fruity Rice Drink|Hexiaans fruitig rijstdrankje|Bebida afrutada de arroz de Hexia|Bebida frutada de arroz de Hexia|Boisson fruitée au riz de Hexia|Hexianischer Frucht-Reistrunk
+Vibrant Veggie Juice|Levendig groentesap|Zumo vibrante de verduras|Suco vibrante de legumes|Jus de légumes vitaminé|Lebhafter Gemüsesaft
+Hexian Fruit Blend|Hexiaanse fruitmix|Batido de frutas de Hexia|Batida de frutas de Hexia|Mélange de fruits de Hexia|Hexianischer Früchtemix
+Dragon Fruit & Mango Yogurt|Drakenvrucht-mangoyoghurt|Yogur de pitahaya y mango|Iogurte de pitaia e manga|Yaourt fruit du dragon et mangue|Drachenfrucht-Mango-Joghurt
+Berry Bloom Milk|Bessenbloesemmelk|Leche de bayas en flor|Leite de frutas vermelhas em flor|Lait baies en fleur|Beerenblütenmilch
+Taffean Fruit Blend|Taffeaanse fruitmix|Batido de frutas de Taffeh|Batida de frutas de Taffeh|Mélange de fruits de Taffeh|Taffeanischer Früchtemix
+Seared Seafood Platter|Dichtgeschroeide zeevruchtenschotel|Bandeja de mariscos sellados|Travessa de frutos do mar selados|Plateau de fruits de mer saisis|Angebratene Meeresfrüchteplatte
+Fried Fish & Tomato Pizza|Pizza met gebakken vis en tomaat|Pizza de pescado frito y tomate|Pizza de peixe frito e tomate|Pizza poisson frit et tomate|Pizza mit gebratenem Fisch und Tomate
+Seaside Skewers|Strandspiesjes|Brochetas de la costa|Espetinhos da praia|Brochettes du bord de mer|Strandspieße
+Ocean Breeze Pizza|Zeebriespizza|Pizza brisa marina|Pizza brisa do mar|Pizza brise marine|Meeresbrise-Pizza
+Dreamy Miracle Garlic Lobster|Dromerige wonderkreeft met knoflook|Langosta milagrosa al ajo de ensueño|Lagosta milagrosa ao alho dos sonhos|Homard miracle à l'ail de rêve|Traumhafter Wunder-Knoblauchhummer
+Strawberry Shortcake|Aardbeienshortcake|Tarta de fresas|Bolo de morango|Fraisier|Erdbeer-Shortcake
+Mushroom, Fruit & Veggie Skewers|Spiesjes met paddenstoel, fruit en groente|Brochetas de setas, fruta y verdura|Espetinhos de cogumelo, fruta e legumes|Brochettes champignons, fruits et légumes|Pilz-Obst-Gemüse-Spieße
+Steamed Rice Cake|Gestoomde rijstcake|Pastel de arroz al vapor|Bolo de arroz no vapor|Gâteau de riz vapeur|Gedämpfter Reiskuchen
+Garden Fresh Pizza|Tuinverse pizza|Pizza fresca del huerto|Pizza fresca da horta|Pizza fraîcheur du jardin|Gartenfrische Pizza
+Fruity Popcorn|Fruitige popcorn|Palomitas afrutadas|Pipoca frutada|Pop-corn fruité|Fruchtiges Popcorn
+Blueberry Souffle|Blauwebessensoufflé|Suflé de arándanos|Suflê de mirtilo|Soufflé aux myrtilles|Heidelbeer-Soufflé
+Crispy Stuffed Eggplant|Krokante gevulde aubergine|Berenjena rellena crujiente|Berinjela recheada crocante|Aubergine farcie croustillante|Knusprige gefüllte Aubergine
+Cream Cheese Garlic Bun|Roomkaas-knoflookbroodje|Bollo de ajo y queso crema|Pão de alho com cream cheese|Brioche ail et fromage frais|Frischkäse-Knoblauch-Brötchen
+Hearty Fish & Veggie Ramen|Stevige vis-groenteramen|Ramen contundente de pescado y verduras|Lámen reforçado de peixe e legumes|Ramen copieux poisson et légumes|Herzhafte Fisch-Gemüse-Ramen
+Spicy Lobster Soup|Pittige kreeftensoep|Sopa picante de langosta|Sopa picante de lagosta|Soupe épicée au homard|Scharfe Hummersuppe
+Seabreeze Lobster Stew|Zeebries-kreeftstoofpot|Guiso de langosta brisa marina|Ensopado de lagosta brisa do mar|Ragoût de homard brise marine|Meeresbrise-Hummereintopf
+Dreamy Coast Seafood Feast|Dromerig kustzeevruchtenfeest|Festín costero de mariscos de ensueño|Banquete litorâneo de frutos do mar dos sonhos|Festin côtier de fruits de mer de rêve|Traumhaftes Küsten-Meeresfrüchtefest
+Rainbow Fruit Rice Bowl|Regenboog-fruitrijstkom|Bol de arroz arcoíris con frutas|Tigela de arroz arco-íris com frutas|Bol de riz arc-en-ciel aux fruits|Regenbogen-Frucht-Reisschale
+Dreamy Ruby & Emerald Fish Feast|Dromerig robijn-smaragdvisfeest|Festín de pescado rubí y esmeralda de ensueño|Banquete de peixe rubi e esmeralda dos sonhos|Festin de poisson rubis et émeraude de rêve|Traumhaftes Rubin-Smaragd-Fischfest
+Dreamy Shellfish & Seafood Platter|Dromerige schelpdier-zeevruchtenschotel|Bandeja de mariscos de ensueño|Travessa de mariscos dos sonhos|Plateau coquillages et fruits de mer de rêve|Traumhafte Muschel-Meeresfrüchteplatte
+Granny's Veggie Fried Rice|Oma's gebakken rijst met groenten|Arroz frito con verduras de la abuela|Arroz frito com legumes da vovó|Riz sauté aux légumes de mamie|Omas Gemüse-Bratreis
+Dreamy Fresh-Catch Sushi|Dromerige sushi van verse vangst|Sushi de pesca fresca de ensueño|Sushi de pesca fresca dos sonhos|Sushi pêche fraîche de rêve|Traumhaftes Frischfang-Sushi
+Dreamy Urchin Jungle Feast|Dromerig zee-egel-junglefeest|Festín selvático de erizo de ensueño|Banquete da selva com ouriço dos sonhos|Festin jungle aux oursins de rêve|Traumhaftes Seeigel-Dschungelfest
+Dreamy Carrot Borscht|Dromerige wortelborsjtsj|Borsch de zanahoria de ensueño|Borscht de cenoura dos sonhos|Bortsch aux carottes de rêve|Traumhafter Karotten-Borschtsch
+Dreamy Eggplant Meatball Feast|Dromerig auberginegehaktbalfeest|Festín de albóndigas y berenjena de ensueño|Banquete de almôndegas e berinjela dos sonhos|Festin boulettes et aubergine de rêve|Traumhaftes Auberginen-Fleischbällchen-Fest
+Dreamy Golden Fried Rice|Dromerige gouden gebakken rijst|Arroz frito dorado de ensueño|Arroz frito dourado dos sonhos|Riz sauté doré de rêve|Traumhafter goldener Bratreis
+Dreamy Cabbage Spring Rolls|Dromerige koolloempia's|Rollitos de col de ensueño|Rolinhos de repolho dos sonhos|Rouleaux de printemps au chou de rêve|Traumhafte Kohl-Frühlingsrollen
+Dreamy Volcano Seafood Rice|Dromerige vulkaanrijst met zeevruchten|Arroz volcán con mariscos de ensueño|Arroz vulcão com frutos do mar dos sonhos|Riz volcan aux fruits de mer de rêve|Traumhafter Vulkan-Meeresfrüchtereis
+Dreamy All-in-One Taco|Dromerige alles-in-één-taco|Taco todo en uno de ensueño|Taco tudo em um dos sonhos|Taco tout-en-un de rêve|Traumhafter All-in-One-Taco
+Dreamy Light Salad|Dromerige lichte salade|Ensalada ligera de ensueño|Salada leve dos sonhos|Salade légère de rêve|Traumhafter leichter Salat
+Dreamy Chili-Garlic Crab Pot|Dromerige chili-knoflook-krabpot|Olla de cangrejo al ajo y chile de ensueño|Panela de caranguejo com alho e pimenta dos sonhos|Marmite de crabe ail-piment de rêve|Traumhafter Chili-Knoblauch-Krabbentopf
+Dreamy Passionfruit Splash|Dromerige passievruchtplons|Chapuzón de maracuyá de ensueño|Splash de maracujá dos sonhos|Éclaboussure de passion de rêve|Traumhafter Maracuja-Spritzer
+Dreamy Melonberry Juice|Dromerig meloen-bessensap|Zumo de melón y bayas de ensueño|Suco de melão e frutas vermelhas dos sonhos|Jus melon-baies de rêve|Traumhafter Melonen-Beeren-Saft
+Orchard Party No. 1|Boomgaardfeest nr. 1|Fiesta del huerto n.º 1|Festa do pomar nº 1|Fête du verger n° 1|Obstgartenparty Nr. 1
+Dreamy Grilled Shrimp with Fruit|Dromerige gegrilde garnalen met fruit|Gambas a la parrilla con fruta de ensueño|Camarão grelhado com frutas dos sonhos|Crevettes grillées aux fruits de rêve|Traumhafte gegrillte Garnelen mit Obst
+Fruity Rice Cake Trio|Fruitig rijstcaketrio|Trío de pasteles de arroz afrutados|Trio de bolos de arroz frutados|Trio de gâteaux de riz fruités|Fruchtiges Reiskuchen-Trio
+Tricolor Veggie Rice Bake|Driekleurige groente-rijstovenschotel|Arroz al horno tricolor con verduras|Arroz de forno tricolor com legumes|Gratin de riz tricolore aux légumes|Dreifarbiger Gemüse-Reisauflauf
+Seasonal Veggie BBQ Party|Seizoensgroente-barbecuefeest|Barbacoa de verduras de temporada|Churrasco de legumes da estação|Barbecue de légumes de saison|Saisonale Gemüse-Grillparty
+Dreamy Strawberry Shortcake|Dromerige aardbeienshortcake|Tarta de fresas de ensueño|Bolo de morango dos sonhos|Fraisier de rêve|Traumhafter Erdbeer-Shortcake
+Dreamy Cottage Pie|Dromerige cottage pie|Pastel de carne y patata de ensueño|Torta de carne e batata dos sonhos|Hachis parmentier de rêve|Traumhafter Cottage Pie
+Dreamy Pineapple Lava Tart|Dromerige ananas-lavataart|Tarta volcán de piña de ensueño|Torta vulcão de abacaxi dos sonhos|Tarte coulante à l'ananas de rêve|Traumhafte Ananas-Lava-Tarte
+Dreamy Dragon Lava Cake|Dromerige drakenlavacake|Volcán de pitahaya de ensueño|Bolo vulcão de pitaia dos sonhos|Moelleux coulant au fruit du dragon de rêve|Traumhafter Drachen-Lavakuchen
+Dreamy Wheatstack Burger|Dromerige tarwetorenburger|Hamburguesa torre de trigo de ensueño|Hambúrguer torre de trigo dos sonhos|Burger tour de blé de rêve|Traumhafter Weizenturm-Burger
+Dreamy Minced Garlic Seafood Platter|Dromerige zeevruchtenschotel met knoflook|Bandeja de mariscos al ajo de ensueño|Travessa de frutos do mar ao alho dos sonhos|Plateau de fruits de mer à l'ail de rêve|Traumhafte Knoblauch-Meeresfrüchteplatte
+Dreamy Stargazy Blueberry Pie|Dromerige sterrenkijk-blauwebessentaart|Tarta de arándanos mirando las estrellas de ensueño|Torta de mirtilo olhando as estrelas dos sonhos|Tarte aux myrtilles stargazy de rêve|Traumhafter Sternguck-Heidelbeerkuchen
+Rice Cake Noodles with Veggies & Mushrooms|Rijstcakenoedels met groenten en paddenstoelen|Fideos de pastel de arroz con verduras y setas|Macarrão de bolo de arroz com legumes e cogumelos|Nouilles de gâteau de riz aux légumes et champignons|Reiskuchennudeln mit Gemüse und Pilzen
+Dreamy Tomato Noodle Soup|Dromerige tomatennoedelsoep|Sopa de fideos con tomate de ensueño|Sopa de macarrão com tomate dos sonhos|Soupe de nouilles à la tomate de rêve|Traumhafte Tomaten-Nudelsuppe
+Bamboo Apple Slushie|Bamboe-appelslush|Granizado de manzana y bambú|Raspadinha de maçã e bambu|Granité pomme-bambou|Bambus-Apfel-Slush
+Kabuto Rice Bun|Kabuto-rijstbroodje|Bollo de arroz kabuto|Pãozinho de arroz kabuto|Brioche de riz kabuto|Kabuto-Reisbrötchen
+BBQ Meatshrooms|Barbecue-vleespaddenstoelen|Setas carnosas a la barbacoa|Cogumelos carnudos no churrasco|Champignons-viande au barbecue|BBQ-Fleischpilze
+Caterpillar Fungus Herbal Remedy|Kruidenmiddel met rupsenzwam|Remedio herbal de hongo oruga|Remédio herbal de fungo-lagarta|Remède aux herbes au cordyceps|Kräutermittel mit Raupenpilz
+Glistening Fruit Pie|Glinsterende fruittaart|Tarta de frutas reluciente|Torta de frutas reluzente|Tarte aux fruits scintillante|Glänzender Obstkuchen
+Carapulcra Stew|Carapulcra-stoofpot|Guiso de carapulcra|Ensopado de carapulcra|Ragoût carapulcra|Carapulcra-Eintopf
+Waffle Fruit Tea|Wafel-fruitthee|Té de frutas con gofre|Chá de frutas com waffle|Thé aux fruits et gaufre|Waffel-Früchtetee
+Spring Revel Dumplings|Lentefeest-dumplings|Empanadillas de la fiesta de primavera|Bolinhos da festa da primavera|Raviolis de la fête du printemps|Frühlingsfest-Teigtaschen
+Spring Revel Tangyuan|Lentefeest-tangyuan|Tangyuan de la fiesta de primavera|Tangyuan da festa da primavera|Tangyuan de la fête du printemps|Frühlingsfest-Tangyuan
+Baa-rilliant Cake|Bè-geweldige taart|Pastel be-estupendo|Bolo mé-ravilhoso|Gâteau bê-lissime|Mäh-gnifique Torte
+Net Fortune Braised Fish|Gestoofde gelukvis uit het net|Pescado guisado de la fortuna|Peixe ensopado da fortuna|Poisson braisé de la bonne pêche|Geschmorter Glücksfisch aus dem Netz
+Di San Xian|Di San Xian|Di San Xian|Di San Xian|Di San Xian|Di San Xian
+Citrus Peach Bun|Citrus-perzikbroodje|Bollo de melocotón cítrico|Pãozinho de pêssego cítrico|Brioche pêche aux agrumes|Zitrus-Pfirsichbrötchen
+Pandan Peach Bun|Pandan-perzikbroodje|Bollo de melocotón y pandan|Pãozinho de pêssego com pandan|Brioche pêche au pandan|Pandan-Pfirsichbrötchen
+Blueberry Peach Bun|Blauwebessen-perzikbroodje|Bollo de melocotón y arándanos|Pãozinho de pêssego com mirtilo|Brioche pêche aux myrtilles|Heidelbeer-Pfirsichbrötchen
+Tidal Wave Yogurt|Vloedgolfyoghurt|Yogur maremoto|Iogurte maremoto|Yaourt raz-de-marée|Flutwellen-Joghurt
+Campfire-Grilled Fish|Vis van het kampvuur|Pescado a la hoguera|Peixe na fogueira|Poisson grillé au feu de camp|Lagerfeuer-Fisch
+Cloudlet Cookies|Wolkjeskoekjes|Galletas nubecita|Biscoitos nuvenzinha|Biscuits petits nuages|Wölkchenkekse
+Fruit Fiesta Donut|Fruitfeestdonut|Dónut fiesta de frutas|Donut festa das frutas|Donut fiesta de fruits|Obstfiesta-Donut
+Crimson Tassel Peach Bun|Karmozijnrood-kwastje-perzikbroodje|Bollo de melocotón borla carmesí|Pãozinho de pêssego borla carmesim|Brioche pêche pompon pourpre|Purpurquasten-Pfirsichbrötchen
+Strawberry Mousse Cake|Aardbeienmoussetaart|Tarta de mousse de fresa|Bolo de mousse de morango|Gâteau mousse à la fraise|Erdbeer-Mousse-Torte
+Sunny Pineapple Cake|Zonnige ananastaart|Pastel de piña soleado|Bolo de abacaxi ensolarado|Gâteau ensoleillé à l'ananas|Sonniger Ananaskuchen
+Golden Wheat Cake|Gouden tarwetaart|Pastel de trigo dorado|Bolo de trigo dourado|Gâteau au blé doré|Goldener Weizenkuchen
+Gingerbread Cookie|Peperkoekkoekje|Galleta de jengibre|Biscoito de gengibre|Biscuit en pain d'épices|Lebkuchenkeks
+Celebration Cake|Feesttaart|Tarta de celebración|Bolo de comemoração|Gâteau de fête|Festtorte
+Miracle Feast Stew|Wonderfeest-stoofpot|Guiso festín milagroso|Ensopado banquete milagroso|Ragoût festin miracle|Wunderfest-Eintopf
+Miracle Feast Mega Skewer|Wonderfeest-megaspies|Megabrocheta festín milagroso|Megaespeto banquete milagroso|Méga-brochette festin miracle|Wunderfest-Megaspieß
+Miracle Feast Bountiful Rice|Wonderfeest-rijke rijst|Arroz abundante festín milagroso|Arroz farto banquete milagroso|Riz abondant festin miracle|Wunderfest-Fülle-Reis
+Miracle Feast Blazing Stir-Fry|Wonderfeest-vlammende roerbak|Salteado ardiente festín milagroso|Salteado flamejante banquete milagroso|Sauté flamboyant festin miracle|Wunderfest-Flammenpfanne
+Miracle Feast Dessert Tower|Wonderfeest-desserttoren|Torre de postres festín milagroso|Torre de sobremesas banquete milagroso|Tour de desserts festin miracle|Wunderfest-Desserturm
+Miracle Feast Claypot Soup|Wonderfeest-soep uit de kruik|Sopa en olla de barro festín milagroso|Sopa na panela de barro banquete milagroso|Soupe en marmite festin miracle|Wunderfest-Tontopfsuppe
+Miracle Feast Golden Fry Bowl|Wonderfeest-gouden frituurkom|Bol dorado de fritos festín milagroso|Tigela dourada de fritos banquete milagroso|Bol doré de fritures festin miracle|Wunderfest-Goldene Frittierschale
+Miracle Feast Barrel Punch|Wonderfeest-tonbowl|Ponche en barril festín milagroso|Ponche no barril banquete milagroso|Punch en tonneau festin miracle|Wunderfest-Fassbowle
+Mysterious Tea|Mysterieuze thee|Té misterioso|Chá misterioso|Thé mystérieux|Mysteriöser Tee
+Mysterious Dish|Mysterieus gerecht|Plato misterioso|Prato misterioso|Plat mystérieux|Mysteriöses Gericht
+Mysterious Juice|Mysterieus sap|Zumo misterioso|Suco misterioso|Jus mystérieux|Mysteriöser Saft
+Mysterious Baked Treat|Mysterieus baksel|Horneado misterioso|Assado misterioso|Pâtisserie mystérieuse|Mysteriöses Gebäck

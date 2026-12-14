@@ -33,6 +33,8 @@ export interface CollectionItem {
   group?: string;
   /** Kleurstipjes (hex) op de kaart, bv. de kleuren van een bloemvariant. */
   colors?: string[];
+  /** Extra zoektekst (kleine letters), bv. ingrediënten en effecten van een recept in alle talen. */
+  search?: string;
 }
 
 export interface CollectionLink {
