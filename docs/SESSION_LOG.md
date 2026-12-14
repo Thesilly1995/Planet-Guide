@@ -3,6 +3,12 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-14 — Plek op de kaartjes (sessie 1, deel 11)
+
+- Op verzoek van Silvana: bij vissen en insecten staat de plek (📍 Rivier, 📍 Op bomen …) nu ook
+  op elk kaartje, boven de seizoenen — handig als je op naam zoekt. Werkt voor elke collectie met
+  `subTabsAreLocations`.
+
 ## 2026-12-14 — Sub-tabs en filters volledig zichtbaar (sessie 1, deel 10)
 
 - Melding Silvana: bij Insecten viel "On the ground" van het scherm (horizontaal scrollen was
