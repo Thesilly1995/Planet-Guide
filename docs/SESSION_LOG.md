@@ -15,6 +15,11 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
   `npx expo config` wel → waarschijnlijk ontbraken lokaal de nieuwe packages (expo-notifications,
   expo-background-task, expo-task-manager uit deel 15). Oplossing: `npm install` na `git pull`.
   **Onthouden:** na een pull met gewijzigde `package.json` altijd eerst `npm install`.
+- Daarna installeerde `eas build` zelf **expo-updates** op Silvana's pc (updates.url
+  `https://u.expo.dev/97a49b14-1b59-44d3-af0b-3e6d6f9f7f3f`, runtimeVersion policy appVersion) en vroeg
+  om opnieuw te draaien. Die wijzigingen (app.json, package.json, package-lock.json) staan alleen lokaal:
+  Silvana zet ze na de build eenmalig via VS Code Bronbeheer → Commit + Sync op GitHub, zodat een
+  volgende `git pull` niet botst. Volgende sessie: controleren of ze in `main` staan.
 
 ## 2026-12-14 — Recepten van gameta.gg (sessie 1, deel 16)
 
