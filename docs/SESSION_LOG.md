@@ -14,6 +14,14 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 4. URL + anon key in `src/constants/supabase.ts` (stap 6), testen, daarna `eas update`/`eas build`.
 5. Controleren dat de lokale expo-updates-wijzigingen van Silvana (app.json/package.json) in `main` staan.
 
+## 2026-12-14 — Builds terugvinden (sessie 1, deel 19)
+
+- Builds blijven bewaard op expo.dev → project → **Builds** (download .aab/.ipa), of `eas build:list`.
+- iOS: niet downloaden maar `eas submit -p ios` → "Select a build from EAS" → nieuwste build.
+- Android: eerste upload van een nieuwe app moet handmatig in de Play Console (.aab downloaden
+  van expo.dev → Play Console → Testen/Productie → nieuwe release → uploaden). Later kan
+  `eas submit -p android` (vereist een Google service-account-sleutel).
+
 ## 2026-12-14 — Feedback-pagina en aparte codes-pagina (sessie 1, deel 18)
 
 **Vragen van Silvana:**
