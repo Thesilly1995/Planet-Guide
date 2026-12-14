@@ -3,6 +3,12 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 2026-12-14 — Sub-tabs en filters volledig zichtbaar (sessie 1, deel 10)
+
+- Melding Silvana: bij Insecten viel "On the ground" van het scherm (horizontaal scrollen was
+  niet duidelijk). Sub-tabs, seizoenfilter en dagdeelfilter lopen nu door op meerdere regels
+  (`Segmented` prop `wrap`), zodat alle opties altijd zichtbaar zijn.
+
 ## 2026-12-13 — GitHub-werk door de assistent (sessie 1, deel 9)
 
 - Silvana wil alleen nog VS Code doen (`git pull`). Afspraak: de assistent maakt zelf de pull
