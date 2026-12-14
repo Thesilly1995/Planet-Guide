@@ -265,7 +265,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
         title={tr(collection.title, language)}
         subtitle={t.collections.progress(done, subItems.length)}
         showBack={showBack}>
-        {subOptions && <Segmented options={subOptions} value={sub} onChange={setSub} onDark />}
+        {subOptions && <Segmented options={subOptions} value={sub} onChange={setSub} onDark wrap />}
       </ScreenHeader>
 
       <View style={styles.controls}>
@@ -308,6 +308,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
             ]}
             value={season}
             onChange={setSeason}
+            wrap
           />
         )}
         {hasTimes && (
@@ -318,6 +319,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
             ]}
             value={time}
             onChange={setTime}
+            wrap
           />
         )}
       </View>
