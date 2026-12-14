@@ -41,6 +41,8 @@ lieveheersbeestje, vlinder, bij, vergrootglas en boekje op lichtblauw, met de te
 - Let op: het bronbestand is 1024 px JPG; voor de stores is een scherpere/grotere versie (PNG, zonder
   rand) beter als Silvana die heeft. Tekst in het icoon is klein op het beginscherm.
 - Zichtbaar in de app na een nieuwe build (icoon/naam zijn native); de browser toont de naam meteen.
+- Vraag "moet ik nog eas draaien?" → nu niet: Silvana test in de browser (`git pull` volstaat). Pas een
+  preview-build als ze het op haar telefoon wil zien; productie-build pas als de app klaar is.
 
 ## 2026-12-14 — App bekijken tijdens ontwikkeling (sessie 1, deel 21)
 
