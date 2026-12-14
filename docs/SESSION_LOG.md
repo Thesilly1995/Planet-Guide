@@ -3,6 +3,17 @@
 Nieuwste sessie bovenaan. Leg hier vast wat er gebouwd is, welke keuzes gemaakt
 zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
+## 📌 Onthouden voor later (vaste lijst — bijwerken als iets klaar is)
+
+**Supabase opzetten** — pas als de app qua layout klaar is (besluit Silvana, 2026-12-14). Dan samen doorlopen:
+1. Apart Supabase-project aanmaken (niet het Heartopedia-project), zie `docs/supabase-setup.md`.
+2. Cloud Save: tabel + beveiliging + `delete_own_account` (stap 3–4).
+3. **Feedback**: `supabase/feedback.sql` uitvoeren en het **beheerderswachtwoord** instellen (stap 5).
+   Silvana heeft het wachtwoord zelf gekozen en weet het; het staat bewust niet in de repo
+   (openbaar). Vraag haar het in te vullen in de SQL Editor.
+4. URL + anon key in `src/constants/supabase.ts` (stap 6), testen, daarna `eas update`/`eas build`.
+5. Controleren dat de lokale expo-updates-wijzigingen van Silvana (app.json/package.json) in `main` staan.
+
 ## 2026-12-14 — Feedback-pagina en aparte codes-pagina (sessie 1, deel 18)
 
 **Vragen van Silvana:**
@@ -15,7 +26,7 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
   Home toont nu een compacte kaart "🎁 Codes · X nog niet ingewisseld · Y actief" → tik = codes-pagina.
 - `src/app/feedback.tsx` + `src/lib/feedback.ts`; link in Profiel (kaart 💬 Feedback).
   - Supabase: `supabase/feedback.sql` (tabel + RPC-functies + RLS), stappen in
-    `docs/supabase-setup.md` stap 6. Lokaal getest op Postgres 16 als rol `anon` (lezen, plaatsen,
+    `docs/supabase-setup.md` stap 5. Lokaal getest op Postgres 16 als rol `anon` (lezen, plaatsen,
     eigen verwijderen, verkeerd/goed beheerderswachtwoord, spamlimiet, melden) en end-to-end in de
     web-app via een tijdelijke testserver.
   - **Wachtwoord:** Silvana gaf het wachtwoord in de chat. Het staat bewust NIET in de code of in Git

@@ -15,6 +15,8 @@ Expo/React Native-API's gebruikt. Native tabs komen op SDK 57 nog uit
 - **Sessielog**: lees `docs/SESSION_LOG.md` voor context over eerdere sessies, en zet na
   elke sessie met noemenswaardige wijzigingen/besluiten een nieuwe sectie bovenaan.
   De gebruiker wil dat alles wat besproken en besloten wordt daar meteen wordt vastgelegd.
+  Bovenaan staat een vaste lijst **📌 Onthouden voor later** (o.a. Supabase opzetten): breng die
+  zelf ter sprake als het moment daar is, en werk hem bij.
 - Communiceer met de gebruiker in het Nederlands.
 - Packages toevoegen: `npx expo install <pkg>`. Uitzonderingen (te nieuwe peer-deps):
   `react-native-purchases@^10`, `react-native-google-mobile-ads@16` — zelfde als Heartopedia.
