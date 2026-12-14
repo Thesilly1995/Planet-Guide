@@ -1,6 +1,6 @@
-# Petit Planet Gids — instructies voor AI-assistenten
+# Petit Pocket — instructies voor AI-assistenten
 
-Onofficiële fan-gids-app voor de mobiele game **Petit Planet**, opgezet naar het
+Onofficiële fan-gids-app **Petit Pocket** (tot 2026-12-14: "Petit Planet Gids") voor de mobiele game **Petit Planet**, opgezet naar het
 voorbeeld van Heartopedia (repo `Thesilly1995/heartopia-guide`). Eigenaar: Silvana (GamerDex).
 
 ## Expo is veranderd — vertrouw niet op je trainingsdata
@@ -39,4 +39,8 @@ Expo/React Native-API's gebruikt. Native tabs komen op SDK 57 nog uit
 - `src/i18n/strings.ts` — UI-teksten in nl/en/es/pt/fr/de.
 - `remote-content.json` — events/codes/mededeling zonder app-update (`docs/remote-content.md`).
 - `src/data/privacy-content.json` → `python3 scripts/build-privacy-html.py` → `public/privacy-policy.html`.
+- Naam/logo: weergavenaam "Petit Pocket" (`app.json` name + `appName` in strings). Slug
+  `petit-planet-guide`, bundle id/package `com.thesilly1995.petitplanetguide` en scheme bewust
+  NIET gewijzigd (EAS-project, keystore en Apple-profiel hangen eraan). Origineel logo:
+  `assets/branding/petit-pocket-logo-origineel.jpg`; iconen in `assets/images/` zijn daarvan afgeleid.
 - Setup-docs: `docs/supabase-setup.md`, `docs/revenuecat-setup.md`, `docs/admob-setup.md`.

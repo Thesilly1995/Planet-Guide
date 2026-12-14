@@ -24,6 +24,24 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 5. RevenueCat-producten (€ 3/maand, € 30/jaar) en AdMob-ID's koppelen (zie setup-docs).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-14 — Nieuwe naam "Petit Pocket" + logo (sessie 1, deel 22)
+
+**Besluit Silvana:** de app heet **Petit Pocket**; logo = planeet met rivier, vijver met koi,
+lieveheersbeestje, vlinder, bij, vergrootglas en boekje op lichtblauw, met de tekst "Petit Pocket".
+
+**Gedaan:**
+- Naam overal vervangen (app.json, appName + disclaimer in 6 talen, privacybeleid, meldingskanaal,
+  mededeling in `remote-content.json`, README/AGENTS). Slug, bundle id/package en scheme NIET
+  gewijzigd (EAS-project, Android-keystore en Apple-profiel zijn eraan gekoppeld; gebruikers zien ze niet).
+- Iconen gemaakt uit het aangeleverde beeld (`assets/branding/petit-pocket-logo-origineel.jpg`):
+  de 3D-rand/schaduw van de mockup weggehaald (iOS en Android maken zelf de ronde hoeken).
+  `icon.png` (1024), Android adaptive foreground (planeet in de veilige zone) + lichtblauwe
+  achtergrond, `favicon.png`, `splash-icon.png` (afgeronde variant, 200 breed op het opstartscherm).
+  Het oude monochrome Android-icoon is verwijderd (een silhouet van dit logo werd onduidelijk).
+- Let op: het bronbestand is 1024 px JPG; voor de stores is een scherpere/grotere versie (PNG, zonder
+  rand) beter als Silvana die heeft. Tekst in het icoon is klein op het beginscherm.
+- Zichtbaar in de app na een nieuwe build (icoon/naam zijn native); de browser toont de naam meteen.
+
 ## 2026-12-14 — App bekijken tijdens ontwikkeling (sessie 1, deel 21)
 
 - Productie-builds (.aab / App Store-build) zijn niet direct te installeren; iOS-productie alleen via

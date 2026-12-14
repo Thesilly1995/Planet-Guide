@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Petit Planet Gids",
+    "name": "Petit Pocket",
     "slug": "petit-planet-guide",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -17,10 +17,9 @@
     "android": {
       "package": "com.thesilly1995.petitplanetguide",
       "adaptiveIcon": {
-        "backgroundColor": "#F4F1FB",
+        "backgroundColor": "#D0ECF6",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundImage": "./assets/images/android-icon-background.png"
       },
       "predictiveBackGestureEnabled": false
     },
@@ -35,7 +34,7 @@
         {
           "backgroundColor": "#F4F1FB",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 160
+          "imageWidth": 200
         }
       ],
       [
@@ -48,7 +47,7 @@
       [
         "expo-tracking-transparency",
         {
-          "userTrackingPermission": "Petit Planet Gids gebruikt dit om soms wat relevantere advertenties te tonen. Je kan hier altijd nee op zeggen."
+          "userTrackingPermission": "Petit Pocket gebruikt dit om soms wat relevantere advertenties te tonen. Je kan hier altijd nee op zeggen."
         }
       ],
       "expo-localization",
