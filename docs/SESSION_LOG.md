@@ -35,6 +35,7 @@ De builds van 14-12-2026 zijn testbuilds; niet insturen.
      daarna `eas build -p ios --profile preview` (ad-hoc build, installeren via link/QR).
   4. Daarna wijzigingen naar die testbuilds sturen met `eas update --channel preview`.
 - Expo Go werkt niet goed: de app gebruikt native modules (AdMob, RevenueCat, meldingen).
+- Silvana bekijkt de app nu in de browser (`npx expo start --web`) — werkt.
 
 ## 2026-12-14 — Nieuwe code (sessie 1, deel 20)
 
