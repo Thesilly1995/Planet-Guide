@@ -20,6 +20,8 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
   om opnieuw te draaien. Die wijzigingen (app.json, package.json, package-lock.json) staan alleen lokaal:
   Silvana zet ze na de build eenmalig via VS Code Bronbeheer → Commit + Sync op GitHub, zodat een
   volgende `git pull` niet botst. Volgende sessie: controleren of ze in `main` staan.
+- Eerste Android-build: EAS heeft een nieuwe **Android Keystore** gegenereerd en bewaart die op de
+  Expo-server (remote credentials). Nooit verwijderen: Play Store-updates moeten met dezelfde sleutel.
 
 ## 2026-12-14 — Recepten van gameta.gg (sessie 1, deel 16)
 
