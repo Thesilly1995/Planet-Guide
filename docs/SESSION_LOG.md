@@ -12,7 +12,7 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    Silvana heeft het wachtwoord zelf gekozen en weet het; het staat bewust niet in de repo
    (openbaar). Vraag haar het in te vullen in de SQL Editor.
 4. URL + anon key in `src/constants/supabase.ts` (stap 6), testen, daarna `eas update`/`eas build`.
-5. Controleren dat de lokale expo-updates-wijzigingen van Silvana (app.json/package.json) in `main` staan.
+5. ~~Lokale expo-updates-wijzigingen in `main`~~ — gedaan 2026-12-14 (deel 24).
 
 **App aanmaken in App Store Connect en Google Play Console**: pas als de app echt klaar is
 (besluit Silvana, 2026-12-14), zodat er geen onvolledige build wordt ingestuurd. Dan:
@@ -23,6 +23,17 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    (feedback is openbaar + Supabase, AdMob, RevenueCat).
 5. RevenueCat-producten (€ 3/maand, € 30/jaar) en AdMob-ID's koppelen (zie setup-docs).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
+
+## 2026-12-14 — `git pull` geblokkeerd door lokale app.json (sessie 1, deel 24)
+
+- Silvana's `git pull` faalde: lokale wijzigingen in `app.json` (door `eas build` toegevoegd) zouden
+  overschreven worden. Opgelost door dezelfde instellingen in `main` te zetten: `expo-updates`
+  (~57.0.29) in package.json, en in app.json `owner: gamerdex`, `runtimeVersion {policy: appVersion}`,
+  `updates.url https://u.expo.dev/97a49b14-1b59-44d3-af0b-3e6d6f9f7f3f` en
+  `extra.eas.projectId 97a49b14-1b59-44d3-af0b-3e6d6f9f7f3f`.
+- Silvana: `git stash` → `git pull` → `npm install` (haar lokale versie blijft als reserve in de stash).
+- Owner "gamerdex" is afgeleid van "@gamerdex/cod-team-finder" in de EAS-uitvoer; klopt het niet,
+  dan meldt `eas build` dat en passen we het aan.
 
 ## 2026-12-14 — Home-kop "Welkom bij Petit Pocket" (sessie 1, deel 23)
 
