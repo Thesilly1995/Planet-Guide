@@ -26,6 +26,7 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
   @gamerdex/cod-team-finder; verloopt 3 nov 2027). Apple staat maar een paar van deze certificaten
   per account toe, dus hergebruiken is de bedoeling. Rond nov 2027 vernieuwen.
 - iOS: nieuw **provisioning profile** voor Petit Planet Gids laten genereren (Y).
+- iOS: bestaande Apple **Push Key** van Heartopedia hergebruikt (1 key werkt voor alle apps van het account).
 
 ## 2026-12-14 — Recepten van gameta.gg (sessie 1, deel 16)
 
