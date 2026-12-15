@@ -28,6 +28,23 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Meubels gevuld: 1.055 stuks (sessie 2, deel 9)
+
+**Wens Silvana:** meubels van gameta.gg/petit-planet/furniture/, alleen namen en afvinkbaar.
+
+**Gedaan:**
+- Nieuw script `scripts/gameta/import_furniture.py` → `src/data/collections/furniture.ts`:
+  1.055 meubels, 7 sub-tabs (Basismeubels, Functioneel, Interieur, Decoratie, Groen, Buiten,
+  Overig) en 33 uitklapbare soorten (Bedden, Zitmeubels, Verlichting, Potplanten, …) met een emoji
+  per soort. Status "In bezit". id = gameta-slug.
+- Namen in en/de/es/fr/pt = **officiële game-namen** (gameta heeft die taalversies). Nederlands zit
+  niet in de game → in het Nederlands de Engelse naam (wat NL-spelers in de game zien). Alleen de
+  categorienamen zijn in het Nederlands vertaald.
+- gameta's lijstpagina toont maar 100 meubels (`?page=` werkt niet server-side); het script haalt
+  daarom elke soortpagina op (33 × 5 talen).
+- tsc + web-export + Playwright (Basismeubels → Bedden) OK.
+- Nog leeg: alleen Vignettes.
+
 ## 2026-12-15 — Materialen: tabs Mijnen en Verzamelen (sessie 2, deel 8)
 
 - Silvana: sub-tab "Mijnbouw" heet nu **Mijnen** (nl; ook de vindplaats van Steen), en Strand + Overig
