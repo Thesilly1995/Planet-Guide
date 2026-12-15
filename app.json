@@ -68,7 +68,15 @@
           "color": "#8C7BFF"
         }
       ],
-      "expo-background-task"
+      "expo-background-task",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Petit Pocket gebruikt je foto's alleen als je zelf een foto van je personage kiest voor je profiel.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

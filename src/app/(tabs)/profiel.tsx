@@ -7,6 +7,7 @@ import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Card } from '@/components/card';
 import { CollectionRow } from '@/components/collection-row';
 import { DisclaimerBox } from '@/components/disclaimer-box';
+import { PlayerCard } from '@/components/player-card';
 import { PremiumLock } from '@/components/premium-lock';
 import { ProgressBar } from '@/components/progress-bar';
 import { ScreenHeader } from '@/components/screen-header';
@@ -35,6 +36,8 @@ export default function ProfileTab() {
     <View style={styles.screen}>
       <ScreenHeader gradient={['#FF8FA3', '#8C7BFF']} icon="🪐" title={t.profile.title} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottomSpace }]}>
+        <PlayerCard />
+
         {premium ? (
           <Card title={t.profile.overall}>
             <View style={styles.overallRow}>

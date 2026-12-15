@@ -140,7 +140,8 @@ async function scheduleEventStarts(remote: RemoteContent, enabled: boolean, lang
 async function checkRemote(remote: RemoteContent, notify: boolean) {
   const state = await loadState();
   // Codes/events zijn Premium: zonder Premium alleen als gezien markeren. Updates altijd.
-  const settings = state.premium ? await loadNotifySettings() : DEFAULT_NOTIFY;
+  // Event-meldingen zijn weggehaald (besluit Silvana 2026-12-15): `events` staat altijd uit.
+  const settings = { ...(state.premium ? await loadNotifySettings() : DEFAULT_NOTIFY), events: false };
   const lang = state.language;
   const t = STRINGS[lang].notifications;
   const canNotify = notify && (await hasPermission());
@@ -198,7 +199,8 @@ export async function applyNotifications(opts: {
 }) {
   const { premium, language, remote } = opts;
   // Codes/events/herinnering zijn Premium: zonder Premium staan die uit (instellingen blijven bewaard).
-  const settings = premium ? opts.settings : DEFAULT_NOTIFY;
+  // Event-meldingen zijn weggehaald (besluit Silvana 2026-12-15): `events` staat altijd uit.
+  const settings = { ...(premium ? opts.settings : DEFAULT_NOTIFY), events: false };
   const state = await loadState();
   await saveState({ ...state, language, premium });
   const permitted = await hasPermission();

@@ -19,3 +19,5 @@ export const FEEDBACK_TOKEN_KEY = `${STORAGE_PREFIX}feedback:token`;
 export const FEEDBACK_MINE_KEY = `${STORAGE_PREFIX}feedback:mine`;
 export const FEEDBACK_HIDDEN_KEY = `${STORAGE_PREFIX}feedback:hidden`;
 export const FEEDBACK_ADMIN_KEY = `${STORAGE_PREFIX}feedback:admin`;
+/** Spelerkaart op Profiel (foto, naam, planeet, UID). Alleen lokaal op dit toestel. */
+export const PLAYER_PROFILE_KEY = `${STORAGE_PREFIX}player-profile`;
