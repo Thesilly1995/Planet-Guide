@@ -79,6 +79,7 @@ function AppContent() {
           <Stack.Screen name="privacy" />
           <Stack.Screen name="kweken" />
           <Stack.Screen name="codes" />
+          <Stack.Screen name="buren" />
           <Stack.Screen name="feedback" />
           <Stack.Screen name="meldingen" />
         </Stack>

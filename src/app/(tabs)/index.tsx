@@ -4,6 +4,8 @@ import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Card } from '@/components/card';
+import { NEIGHBOURS } from '@/data/neighbours';
+import { formatBirthday, upcomingBirthdays } from '@/lib/birthdays';
 import { DisclaimerBox } from '@/components/disclaimer-box';
 import { ProgressBar } from '@/components/progress-bar';
 import { ScreenHeader } from '@/components/screen-header';
@@ -45,6 +47,10 @@ export default function HomeTab() {
     },
   ];
 
+  const birthdays = upcomingBirthdays(NEIGHBOURS);
+  const birthdaysToday = birthdays.filter((b) => b.days === 0);
+  const nextBirthday = birthdays[0];
+
   return (
     <View style={styles.screen}>
       <ScreenHeader gradient={['#8C7BFF', '#FFB38A']} iconImage={HEADER_PLANET} title={t.home.welcome} subtitle={t.home.subtitle} />
@@ -61,9 +67,21 @@ export default function HomeTab() {
         ) : null}
 
         {/* Events-kaart weggehaald (besluit Silvana 2026-12-15); remote-content kan nog wel events bevatten. */}
-        <Card title={`🏡 ${t.home.neighbours}`}>
-          <Text style={styles.muted}>{t.home.neighboursSoon}</Text>
-        </Card>
+        <Pressable onPress={() => router.push('/buren')} accessibilityRole="button" accessibilityLabel={t.neighbours.open}>
+          <Card title={`🏡 ${t.home.neighbours}`}>
+            <Text style={styles.body}>
+              {birthdaysToday.length > 0
+                ? t.neighbours.todayBirthday(birthdaysToday.map((b) => b.neighbour.name).join(', '))
+                : t.neighbours.nextBirthday(
+                    nextBirthday.neighbour.name,
+                    `${formatBirthday(language, nextBirthday.neighbour.birthday)} · ${
+                      nextBirthday.days === 1 ? t.neighbours.tomorrow : t.neighbours.inDays(nextBirthday.days)
+                    }`
+                  )}
+            </Text>
+            <Text style={styles.link}>{t.neighbours.open}</Text>
+          </Card>
+        </Pressable>
 
         <Pressable onPress={() => router.push('/codes')} accessibilityRole="button" accessibilityLabel={t.codes.open}>
           <Card title={`🎁 ${t.home.codes}`}>

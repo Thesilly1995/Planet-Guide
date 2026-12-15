@@ -28,6 +28,31 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Buren, verjaardagsagenda en verjaardagsmelding (sessie 2, deel 17)
+
+**Wens Silvana:** alle buren van https://gameta.gg/petit-planet/neighbors/ in de app: naam, verjaardag,
+waar ze van houden, en je vriendschapslevel kunnen invullen. Buren met een lege tabel (geen vriendschap)
+onderaan. Plus een soort agenda met de verjaardagen en een Premium-melding als een buur jarig is.
+
+**Gedaan:**
+- `scripts/gameta/import_neighbours.py` → `src/data/neighbours.ts`: 16 buren, 11 met vriendschap.
+  Per buur: bijnaam, verjaardag, thuisplaneet + regio (Hexia/Taffeh/Norvan), **Houdt van** (met tag
+  zoals "Meubel"/"Haar signatuurgerecht"), en extra ook **Vindt leuk** en **Houdt niet van** (staat op
+  gameta, handig voor cadeaus). de/fr/es/pt = officiële gameta-namen; nl = namen die de app al gebruikt,
+  aangevuld via `translations/neighbours-nl.txt`. Namen van buren worden niet vertaald.
+- Zonder vriendschap ("trekken nooit bij je in", onderaan): Elsasani, Mobai, Trixie, Glenn, Mors.
+  **Nerina** heeft op gameta wél vriendschapslevels, alleen is nog niet bekend waar ze van houdt → zij
+  staat gewoon bij de buren met "Nog niet bekend wat deze buur het liefst krijgt."
+- Nieuw scherm `src/app/buren.tsx` met tabs **Buren** (kaarten + level −/+ van 0 t/m 20, max is niet
+  bekend) en **Agenda** (binnenkort jarig met "over N dagen", maandkalender ma–zo met ‹ › en jarigen
+  gemarkeerd, lijst "Jarig in deze maand"). Levels worden opgeslagen als voortgang (collectie-id `buren`),
+  dus ze gaan mee met Cloud Save.
+- Home-kaart "Buren" toont nu wie vandaag jarig is of de volgende verjaardag, en opent het burenscherm.
+- Meldingen: nieuwe Premium-schakelaar **Verjaardag van een buur**: per buur een jaarlijkse lokale
+  melding om 9:00. Premium-teksten (6 talen) noemen nu verjaardagen; "events" uit `lockedRest` gehaald.
+- Getest op web (nl): level opslaan na herladen, agenda bladeren, geen overflow. Meldingen niet op toestel
+  getest. Geen nieuwe packages → `eas update` is genoeg.
+
 ## 2026-12-15 — npm audit-meldingen (sessie 2, deel 16)
 
 Na `npm install` meldt npm "6 vulnerabilities (3 moderate, 3 high)". Gecontroleerd: het gaat om

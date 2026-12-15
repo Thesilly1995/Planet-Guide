@@ -9,8 +9,10 @@ export interface NotifySettings {
   codes: boolean;
   events: boolean;
   cloudReminder: boolean;
+  /** Premium: melding op de verjaardag van een buur (jaarlijks, 9:00). */
+  birthdays: boolean;
 }
-export const DEFAULT_NOTIFY: NotifySettings = { updates: false, codes: false, events: false, cloudReminder: false };
+export const DEFAULT_NOTIFY: NotifySettings = { updates: false, codes: false, events: false, cloudReminder: false, birthdays: false };
 
 export async function loadNotifySettings(): Promise<NotifySettings> {
   return DEFAULT_NOTIFY;

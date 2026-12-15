@@ -7,6 +7,7 @@ import { Platform } from 'react-native';
 
 import { NOTIFY_ASKED_KEY, NOTIFY_SETTINGS_KEY, NOTIFY_STATE_KEY } from '@/constants/storage';
 import { type Language, STRINGS } from '@/i18n/strings';
+import { NEIGHBOURS } from '@/data/neighbours';
 import { tr } from '@/lib/localize';
 import { fetchRemote, isCodeActive, isNewerVersion, type RemoteContent } from '@/lib/remote-content';
 
@@ -16,8 +17,9 @@ import { fetchRemote, isCodeActive, isNewerVersion, type RemoteContent } from '@
  *   nieuwe codes, een nieuwe app-versie (`latestVersion`) en events die net begonnen zijn.
  * - De start van bekende, toekomstige events wordt vooraf ingepland (op de starttijd).
  * - De wekelijkse Cloud Save-herinnering is een herhalende lokale melding (Premium).
+ * - Verjaardagen van buren: één jaarlijks herhalende lokale melding per buur (Premium).
  * De melding voor een nieuwe app-versie is gratis en staat altijd aan (besluit Silvana,
- * 2026-12-15); codes, events en de Cloud Save-herinnering zijn Premium.
+ * 2026-12-15); codes, verjaardagen van buren en de Cloud Save-herinnering zijn Premium.
  */
 export const notificationsSupported = true;
 
@@ -27,8 +29,10 @@ export interface NotifySettings {
   codes: boolean;
   events: boolean;
   cloudReminder: boolean;
+  /** Premium: melding op de verjaardag van een buur (jaarlijks, 9:00). */
+  birthdays: boolean;
 }
-export const DEFAULT_NOTIFY: NotifySettings = { updates: false, codes: false, events: false, cloudReminder: false };
+export const DEFAULT_NOTIFY: NotifySettings = { updates: false, codes: false, events: false, cloudReminder: false, birthdays: false };
 
 /** Wat al gemeld/gezien is, zodat elke code/event/versie maar één keer gemeld wordt. */
 interface NotifyState {
@@ -43,6 +47,9 @@ const DEFAULT_STATE: NotifyState = { language: 'en', premium: false, seenCodes: 
 const TASK = 'petitplanet-remote-check';
 const REMINDER_ID = 'cloud-reminder';
 const EVENT_PREFIX = 'event-';
+const BIRTHDAY_PREFIX = 'bday-';
+/** Verjaardagsmelding om 9:00 (lokale tijd). */
+const BIRTHDAY_HOUR = 9;
 const CHANNEL = 'default';
 /** Wekelijkse herinnering: zondag (1) om 18:00. */
 const REMINDER = { weekday: 1, hour: 18, minute: 0 };
@@ -103,6 +110,32 @@ function present(title: string, body: string) {
     content: { title, body },
     trigger: Platform.OS === 'android' ? { channelId: CHANNEL } : null,
   });
+}
+
+/** Plant per buur een jaarlijkse verjaardagsmelding in, of ruimt ze op als ze uit staan. */
+async function scheduleBirthdays(enabled: boolean, lang: Language) {
+  const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+  for (const n of scheduled) {
+    if (n.identifier.startsWith(BIRTHDAY_PREFIX)) await Notifications.cancelScheduledNotificationAsync(n.identifier);
+  }
+  if (!enabled) return;
+  const t = STRINGS[lang].notifications;
+  for (const nb of NEIGHBOURS) {
+    const [month, day] = nb.birthday;
+    await Notifications.scheduleNotificationAsync({
+      identifier: BIRTHDAY_PREFIX + nb.id,
+      content: { title: t.birthdayTitle(nb.name), body: t.birthdayBody },
+      // Maand telt vanaf 0 (zoals JavaScript Date).
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.YEARLY,
+        month: month - 1,
+        day,
+        hour: BIRTHDAY_HOUR,
+        minute: 0,
+        channelId: CHANNEL,
+      },
+    });
+  }
 }
 
 /** Plant de start van toekomstige events in (en ruimt verouderde in). */
@@ -220,6 +253,7 @@ export async function applyNotifications(opts: {
       trigger: { type: Notifications.SchedulableTriggerInputTypes.WEEKLY, ...REMINDER, channelId: CHANNEL },
     });
   }
+  await scheduleBirthdays(permitted && settings.birthdays, language);
 
   if (remote) await checkRemote(remote, false);
 }

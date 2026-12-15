@@ -1,0 +1,54 @@
+# Buren: Engels|Nederlands (aanvulling op namen die de app al heeft). Zie import_neighbours.py.
+Her signature dish|Haar signatuurgerecht
+His signature dish|Zijn signatuurgerecht
+Dish|Gerecht
+Furniture|Meubel
+Meat Dish|Vleesgerecht
+Vegetarian Dish|Vegetarisch gerecht
+Fridge|Koelkast
+Classic|Klassiek
+Plastic|Plastic
+Welcoming Pine Seed|Zaad van de welkomstden
+Black|Zwart
+Brown|Bruin
+Multicolor|Veelkleurig
+Bathtub|Badkuip
+Water Feature|Waterornament
+Pepper|Peper
+Romantic|Romantisch
+Sporty|Sportief
+Natural Fiber|Natuurvezel
+Headwear|Hoofddeksel
+Beetle|Kever
+Metal|Metaal
+Glass|Glas
+Glasses|Bril
+Plushie|Knuffel
+Dress|Jurk
+Flower|Bloem
+Shore-Dweller|Kustbewoner
+Aquatic Creature|Waterdier
+Yarn|Garen
+Tree Fruit|Boomfruit
+Study Supplies|Studiespullen
+Fertilizer|Mest
+Luminite Planette|Luminietplanette
+Crimsoncloud Planette|Karmijnwolkplanette
+Cherry Blossom Planette|Kersenbloesemplanette
+Mountainlush Planette|Berggroenplanette
+Wanderleaf Planette|Zwerfbladplanette
+Heyu's Planet|Heyu's planeet
+Manna's Planet|Manna's planeet
+Msafiri's Planet|Msafiri's planeet
+Tika's Planet|Tika's planeet
+Harpeno's Planet|Harpeno's planeet
+Blushberry|Blosbes
+Rebel-Pebble|Rebelse Kiezel
+Fluffball|Pluizenbol
+Floofie|Pluisje
+Radar Ears|Radaroren
+Kokoro|Kokoro
+Mannie|Mannie
+Lang|Lang
+He|He
+Harps|Harps
