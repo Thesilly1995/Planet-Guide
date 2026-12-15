@@ -1,0 +1,18 @@
+Stunted|Verschrompeld|Raquítico|Mirrado|Rabougri|Verkümmert
+Plain|Gewoon|Normal|Comum|Ordinaire|Gewöhnlich
+Strange|Vreemd|Extraño|Estranho|Étrange|Seltsam
+Plump|Mollig|Rollizo|Rechonchudo|Dodu|Prall
+Dreamcrown|Dreamcrown|Dreamcrown|Dreamcrown|Dreamcrown|Dreamcrown
+Amber Crown|Amberkroon|Corona ámbar|Coroa âmbar|Couronne ambre|Bernsteinkrone
+Aqua Crown|Aquakroon|Corona aqua|Coroa aqua|Couronne aqua|Aquakrone
+Azure Crown|Azuurkroon|Corona azur|Coroa azul-celeste|Couronne azur|Azurkrone
+Cerulean Crown|Hemelsblauwe kroon|Corona cerúlea|Coroa cerúlea|Couronne céruléenne|Himmelblaue Krone
+Frost Crown|IJskroon|Corona de escarcha|Coroa de geada|Couronne de givre|Frostkrone
+Honeyhaze Crown|Honingwaaskroon|Corona de bruma de miel|Coroa névoa de mel|Couronne brume de miel|Honigdunstkrone
+Jade Crown|Jadekroon|Corona de jade|Coroa de jade|Couronne de jade|Jadekrone
+Lilac Crown|Lilakroon|Corona lila|Coroa lilás|Couronne lilas|Fliederkrone
+Nebula Crown|Nevelkroon|Corona nebulosa|Coroa nebulosa|Couronne nébuleuse|Nebelkrone
+Peridot Crown|Peridootkroon|Corona de peridoto|Coroa de peridoto|Couronne de péridot|Peridotkrone
+Roseate Crown|Rozenkroon|Corona rosada|Coroa rosada|Couronne rosée|Rosenkrone
+Sunflare Crown|Zonnevlamkroon|Corona de destello solar|Coroa clarão solar|Couronne éclat solaire|Sonnenglutkrone
+Stock|Violier|Alhelí|Goivo|Giroflée|Levkoje

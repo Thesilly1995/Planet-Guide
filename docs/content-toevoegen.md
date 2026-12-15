@@ -75,6 +75,16 @@ kleurnamen van de bloemvarianten). Het script maakt ook `src/data/flower-breedin
 (kweekbomen van gameta.gg/petit-planet/flowers/breeding/) voor het scherm `/kweken`, en zet
 bij elke gekweekte kleur een detailregel "Kweken: A + B".
 
+**Gewassen** (sinds 2026-12-15): elk gewas is een uitklapbare groep (`key` = gameta-slug) met
+de 9 oogstvarianten als items: Verschrompeld, Gewoon, Vreemd, Mollig, Dreamcrown en 4 Radiant
+Crowns. Id's: gewone variant = slug (bv. `tomato`, zo bleef oude voortgang behouden), de rest
+`<slug>-stunted|-strange|-plump|-dreamcrown|-<kroon>-crown`. `price` = verkoopprijs, `market`
+= marktprijs `[laag, hoog]` (ontbreekt bij Islet-gewassen zonder markt). Kronen krijgen
+kleurstipjes en een tip welke planten eromheen de kans vergroten. Vertalingen van kwaliteiten
+en kroonnamen: `translations/crop-variants.txt`.
+Let op: gameta's bomenpagina heeft sinds 2026-12-15 geen categorieën/prijzen meer; het script
+neemt bomen, struiken en wilde ingrediënten daarom ongewijzigd over uit het huidige `crops.ts`.
+
 ## Recepten verversen
 
 ```bash

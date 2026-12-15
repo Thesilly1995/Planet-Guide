@@ -29,6 +29,8 @@ export interface CollectionItem {
   time?: TimeOfDay;
   /** Verkoopprijs in munten. */
   price?: number;
+  /** Marktprijs in munten: [laagste, hoogste] (bv. bij gewassen). */
+  market?: [number, number];
   /** Sleutel van de groep (zie `CollectionDef.groups`), bv. de bloemsoort bij een kleurvariant. */
   group?: string;
   /** Kleurstipjes (hex) op de kaart, bv. de kleuren van een bloemvariant. */
