@@ -2,9 +2,10 @@
 
 Gebruik:  python3 scripts/gameta/import_vignettes.py
 - Downloadt de lijst en per vignette de detailpagina in en/de/es/fr/pt (officiële namen uit
-  de game). Nederlands zit niet in de game: vignette- en meubelnamen blijven in het NL Engels
-  (net als bij Meubels); algemene onderdelen ("Tafel", "Elke bloem"), voorwaarden en labels
-  zijn wel vertaald (zie TAG_NL / REQ_NL hieronder). Ontbreekt een vertaling, dan meldt het script dat.
+  de game). Nederlands zit niet in de game; alles is in het NL vertaald (besluit Silvana
+  2026-12-15): vignettenamen uit translations/vignettes-nl.txt, meubelnamen uit
+  translations/furniture-nl.txt, algemene onderdelen en voorwaarden via TAG_NL / REQ_NL hieronder.
+  Ontbreekt een vertaling, dan meldt het script dat.
 - Per vignette: sterren (= de groep, staat ook boven de naam in het detailvenster), grootte, wat je neerzet, beloning (voetstappen), welk dier
   het lokt (naam uit onze eigen collecties) en de voorwaarden (notitie).
 """
@@ -37,7 +38,6 @@ REQ_NL = {
     'The setup must be aligned with the water': 'De opstelling moet langs het water staan',
     'The setup must be on the beach': 'De opstelling moet op het strand staan',
 }
-REQ_NL_RE = [(r'^(.+) is adjacent to (.+)$', r'\1 staat naast \2')]
 L = {
     'size': {'en': 'Size', 'nl': 'Grootte', 'es': 'Tamaño', 'pt': 'Tamanho', 'fr': 'Taille', 'de': 'Größe'},
     'check': {'en': 'Place', 'nl': 'Neerzetten', 'es': 'Colocar', 'pt': 'Colocar', 'fr': 'À placer', 'de': 'Aufstellen'},
@@ -52,6 +52,9 @@ STAR_GROUP = {
     3: {'en': '3 stars', 'nl': '3 sterren', 'es': '3 estrellas', 'pt': '3 estrelas', 'fr': '3 étoiles', 'de': '3 Sterne'},
 }
 missing = set()
+TR = pathlib.Path(__file__).resolve().parent / 'translations'
+VIG_NL = dict(l.rstrip('\n').split('|', 1) for l in open(TR / 'vignettes-nl.txt', encoding='utf-8') if l.strip())
+FURN_NL = dict(l.rstrip('\n').split('|', 1) for l in open(TR / 'furniture-nl.txt', encoding='utf-8') if l.strip())
 
 
 def fetch(url, dest):
@@ -105,16 +108,20 @@ def nl_check(name, tag):
         if name not in TAG_NL:
             missing.add(name)
         return TAG_NL.get(name, name)
+    if name in FURN_NL:
+        return FURN_NL[name]
     slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
-    return APP.get(slug, {}).get('nl', name)  # bv. Hexian Flower Tree; anders Engelse meubelnaam
+    if slug not in APP:  # bv. Hexian Flower Tree staat bij de bomen
+        missing.add(name)
+    return APP.get(slug, {}).get('nl', name)
 
 
 def nl_req(r):
     if r in REQ_NL:
         return REQ_NL[r]
-    for pat, rep in REQ_NL_RE:
-        if re.match(pat, r):
-            return re.sub(pat, rep, r)
+    m = re.match(r'^(.+) is adjacent to (.+)$', r)
+    if m:
+        return f'{FURN_NL.get(m.group(1), m.group(1))} staat naast {FURN_NL.get(m.group(2), m.group(2))}'
     missing.add(r)
     return r
 
@@ -124,7 +131,9 @@ for slug in slugs:
     v = {l: pages[(slug, l)] for l in SRC}
     en = v['en']
     used_stars.add(en['stars'])
-    name = {l: v[l]['name'] for l in SRC} | {'nl': en['name']}
+    if en['name'] not in VIG_NL:
+        missing.add(en['name'])
+    name = {l: v[l]['name'] for l in SRC} | {'nl': VIG_NL.get(en['name'], en['name'])}
     size = {l: v[l]['size'] for l in SRC} | {'nl': re.sub(r'^Up to', 'Tot', en['size'])}
     check = {l: '\n'.join(f'{n} ×{x}' for n, _, x in v[l]['check']) for l in SRC}
     check['nl'] = '\n'.join(f'{nl_check(n, tg)} ×{x}' for n, tg, x in en['check'])
@@ -159,8 +168,8 @@ out = f"""import type {{ CollectionDef }} from '@/data/types';
  * Gegenereerd door scripts/gameta/import_vignettes.py — niet met de hand bewerken.
  * {len(items)} vignettes van gameta.gg/petit-planet/vignettes/ (december 2026): sterren, grootte,
  * wat je neerzet, beloning (voetstappen), welk dier het ontgrendelt en de voorwaarden.
- * en/de/es/fr/pt: officiële teksten uit de game (via gameta); nl: vignette- en meubelnamen Engels,
- * de rest eigen vertaling. 🐾 = lokt een nieuw dier naar je planeet.
+ * en/de/es/fr/pt: officiële teksten uit de game (via gameta); nl: eigen vertaling
+ * (scripts/gameta/translations/vignettes-nl.txt en furniture-nl.txt). 🐾 = lokt een nieuw dier naar je planeet.
  * Let op: `id` nooit meer wijzigen na release (voortgang hangt eraan).
  */
 export const vignettesCollection: CollectionDef = {{

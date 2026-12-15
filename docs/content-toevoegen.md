@@ -93,8 +93,10 @@ python3 scripts/gameta/import_furniture.py
 
 Genereert `src/data/collections/furniture.ts` (1.055 meubels, alleen naam + afvinkbaar) uit
 gameta.gg/petit-planet/furniture/ — per meubelsoort de pagina, in en/de/es/fr/pt (officiële
-namen uit de game). Nederlands zit niet in de game: nl = Engelse naam. Nieuwe hoofdgroep of
-soort op gameta? Voeg de NL-naam + emoji toe aan `SECTION_NL` / `KIND_NL` in het script.
+namen uit de game). Nederlands zit niet in de game: NL-namen zijn eigen vertalingen in
+`scripts/gameta/translations/furniture-nl.txt` (`Engels|Nederlands`; setnamen tussen haakjes, bv.
+"Bloemenbed (Nieuw Begin)"). Het script meldt nieuwe meubels zonder vertaling. Nieuwe hoofdgroep
+of soort op gameta? Voeg de NL-naam + emoji toe aan `SECTION_NL` / `KIND_NL` in het script.
 
 ## Vignettes verversen
 
@@ -105,8 +107,9 @@ python3 scripts/gameta/import_vignettes.py
 Genereert `src/data/collections/vignettes.ts` (42 vignettes) uit gameta.gg/petit-planet/vignettes/:
 groep = aantal sterren; details = grootte, wat je neerzet, beloning (👣 voetstappen), welk dier het
 ontgrendelt (🐾, naam uit onze eigen collecties); notitie = voorwaarden. en/de/es/fr/pt = officiële
-teksten; nl: vignette- en meubelnamen Engels, algemene onderdelen en voorwaarden vertaald via
-`TAG_NL` / `REQ_NL` in het script (ontbrekende worden gemeld).
+teksten; nl: alles vertaald — vignettenamen in `translations/vignettes-nl.txt`, meubelnamen uit
+`furniture-nl.txt`, algemene onderdelen en voorwaarden via `TAG_NL` / `REQ_NL` in het script
+(ontbrekende worden gemeld).
 
 ## Recepten verversen
 

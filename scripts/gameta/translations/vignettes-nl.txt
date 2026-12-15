@@ -1,0 +1,42 @@
+Seating Nook|Zithoekje
+Picnic Meadow|Picknickweide
+Vase Table|Vazentafel
+Fenced Patch|Omheind veldje
+Breezy Flowerbed|Bloemperk in de wind
+Riverside Thicket|Struikgewas aan de rivier
+Shaded Shrubs|Struiken in de schaduw
+Waterside Blooms|Bloemen aan het water
+Bonfire Party Spot|Kampvuurfeestje
+Harvest Display|Oogstuitstalling
+Dreamcrop Garden|Droomgewassentuin
+Outdoor Bistro|Buitenbistro
+Stargazing Campsite|Sterrenkijkkamp
+Beach Cinema|Strandbioscoop
+Creekside Cookout|Barbecue aan de beek
+Lantern-lit Sands|Strand bij lantaarnlicht
+Fieldside Retreat|Rustplek bij het veld
+Daikabutomaru Funland|Daikabutomaru-pretpark
+Explorer's Camp|Ontdekkerskamp
+Sunset Ocean Overlook|Zeezicht bij zonsondergang
+Scenic Lookout|Uitkijkpunt
+Master's Rest|Rustplek van de meester
+Hybrid Patch|Kruisingsveldje
+Reflective Nook|Bezinningshoekje
+Plushie Inspiration Spot|Knuffelinspiratieplek
+Stone Appraisal Yard|Stenen-taxatieplaats
+Sunny-Day Special|Zonnige-dag-special
+Town Corner|Stadshoekje
+Musical Steps|Muzikale stapjes
+Omni Garden|Omnituin
+Foamy Spot|Schuimplekje
+Workstation|Werkplek
+Lotus Court|Lotushof
+Breezy Haven|Windstil plekje
+Stargazing Site|Sterrenkijkplek
+Transit Stop|Bushalte
+Autumn Barnyard|Herfstboerenerf
+Construction Site|Bouwplaats
+Anchor Day Retreat|Ankerdag-uitje
+Supermarket|Supermarkt
+Birthday Party Spot|Verjaardagsfeestje
+Blossom Patch|Bloesemveldje
