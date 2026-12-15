@@ -24,6 +24,28 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 5. RevenueCat-producten (€ 3/maand, € 30/jaar) en AdMob-ID's koppelen (zie setup-docs).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Gewassen per soort met varianten en marktprijs (sessie 2, deel 2)
+
+**Wens van Silvana:** bij gewassen per gewas (bv. tomaat) de verschillende soorten eronder/naast
+elkaar, afvinkbaar, met verkoopprijs en marktprijs (bron: gameta.gg/petit-planet/crops/<gewas>/).
+
+**Gedaan:**
+- Sub-tab Gewassen: 17 uitklapbare groepen (graan → groenten → fruit), elk met 9 varianten:
+  Verschrompeld, Gewoon, Vreemd, Mollig, Dreamcrown en 4 Radiant Crowns (bv. Rozenkroon,
+  Nevelkroon). Elke variant afvinkbaar; kaart toont 🪙 verkoopprijs en 📈 marktprijs (laag–hoog).
+- Nieuw optioneel itemveld `market: [laag, hoog]` (types + kaart + detail "Marktprijs", 6 talen).
+- Radiant Crowns: kleurstipjes + tip "Grotere kans met N of meer van deze planten in de 8 vakjes
+  eromheen: …" (plantnamen vertaald). Knoflook, drakenvrucht en bosbes hebben geen marktprijs.
+- Oogsten/landbouwniveau/zaden staan nu op de "Gewoon"-variant. Gewoon-id = oude gewas-id,
+  dus eerder afgevinkte gewassen blijven afgevinkt.
+- `scripts/gameta/import_plants.py` aangepast: gameta heeft vandaag de crops-lijst (per gewas) en
+  de bomenpagina (geen categorieën/prijzen meer) omgegooid. Gewassen komen nu uit de
+  detailpagina's; bomen/struiken/wilde ingrediënten worden ongewijzigd overgenomen.
+- Nieuwe vertaallijst `scripts/gameta/translations/crop-variants.txt` (kwaliteiten, kroonnamen, Stock).
+- Gecontroleerd: tsc, web-export, Playwright (groep Tomaat open, detail Nevelkroon).
+
+**Open:** nog steeds de vraag of alle meldingen Premium blijven (nu wel).
+
 ## 2026-12-15 — Premium-blok op Home (sessie 2, deel 1)
 
 **Wensen van Silvana:**

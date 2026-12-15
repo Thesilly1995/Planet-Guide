@@ -224,6 +224,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
           </View>
         )}
         {item.price !== undefined && <Text style={styles.meta}>{`🪙 ${item.price}`}</Text>}
+        {item.market && <Text style={styles.meta}>{`📈 ${item.market[0]}–${item.market[1]}`}</Text>}
         {collection.stars && <StarRow rating={starRating(item.id)} onToggle={(star) => toggleStar(item.id, star)} styles={styles} />}
         {s > 0 && (
           <View style={[styles.badge, isDone ? styles.badgeDone : styles.badgeStarted]}>
@@ -424,6 +425,12 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
                   <View style={styles.detailRow}>
                     <Text style={styles.detailLabel}>{t.collections.price}</Text>
                     <Text style={styles.detailValue}>{`🪙 ${t.collections.coins(detail.price)}`}</Text>
+                  </View>
+                ) : null}
+                {detail.market ? (
+                  <View style={styles.detailRow}>
+                    <Text style={styles.detailLabel}>{t.collections.marketPrice}</Text>
+                    <Text style={styles.detailValue}>{`📈 ${detail.market[0]} – ${t.collections.coins(detail.market[1])}`}</Text>
                   </View>
                 ) : null}
                 {detail.note ? <Text style={styles.note}>{tr(detail.note, language)}</Text> : null}

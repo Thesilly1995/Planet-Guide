@@ -37,7 +37,7 @@ def table(name):
     return t
 
 
-T = {**table('plants.txt'), **table('flowers.txt')}
+T = {**table('plants.txt'), **table('flowers.txt'), **table('crop-variants.txt')}
 missing = set()
 
 
@@ -109,68 +109,150 @@ EMOJI = {
 GROUP_EMOJI = {'Other trees': '🌳', 'Bushes': '🌿'}
 
 groups, items = [], []
+seen = set()
+
+
+def slug(name):
+    return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
 
 
 def add_group(key, sub, label, collapsed=False):
     groups.append(f"    {{ key: '{key}', sub: '{sub}', label: {js_loc(label)}{', collapsed: true' if collapsed else ''} }},")
 
 
-def item_line(id_, name, sub, group, emoji=None, price=None, details=(), colors=None):
+def item_line(id_, name, sub, group, emoji=None, price=None, details=(), colors=None, market=None, note=None):
     parts = [f"id: '{id_}'", f'name: {js_loc(name)}', f"sub: '{sub}'", f"group: '{group}'"]
     if emoji:
         parts.append(f"emoji: '{emoji}'")
     if price is not None:
         parts.append(f'price: {price}')
+    if market:
+        parts.append(f'market: [{market[0]}, {market[1]}]')
     if colors:
         parts.append('colors: [' + ', '.join(f"'{c}'" for c in colors) + ']')
     if details:
         parts.append('details: [' + ', '.join(f'{{ label: {js_loc(l)}, value: {v} }}' for l, v in details) + ']')
+    if note:
+        parts.append(f'note: {js_loc(note)}')
     return '    { ' + ', '.join(parts) + ' },'
 
 
-# --- Gewassen ---------------------------------------------------------------
-seen = set()
-for c in tiles('crops'):
-    gkey, sub, glabel = GROUPS[c['sec']]
-    if gkey not in seen:
-        seen.add(gkey); add_group(gkey, sub, glabel)
-    lo, hi = [int(x) for x in re.findall(r'\d+', c['price'])]
-    det = fetch(f"{BASE}/crops/{c['slug']}/", TMP / f"crop-{c['slug']}.html")
-    det = re.sub(r'(?s)<script.*?</script>|<style.*?</style>', '', det)
-    lines = [x.strip() for x in H.unescape(re.sub(r'<[^>]+>', '\n', det)).split('\n') if x.strip()]
+# --- Gewassen: elk gewas = uitklapbare groep, varianten (oogstkwaliteit) = items ---
+# Bloemnamen ("Pink Stock") -> (kleur, soort) en kleurnaam -> hex, voor de Radiant Crown-tips.
+FLOWER_PARTS, COLOR_HEX = {}, {}
+for c in tiles('flowers'):
+    species = re.sub(r'\s*·.*$', '', c['sec'])
+    suffix = species if c['name'].endswith(' ' + species) else species.split()[-1]
+    FLOWER_PARTS[c['name']] = (c['name'][: -len(suffix)].strip(), suffix if suffix != species else species)
+    for hx, nm in c['colors']:
+        COLOR_HEX.setdefault(nm.strip(), hx)
+TIERS = {'Stunted': 'stunted', 'Plain': None, 'Strange': 'strange', 'Plump': 'plump', 'Dreamcrown': 'dreamcrown', 'Radiant Crown': 'crown'}
+TIER_EMOJI = {'Dreamcrown': '💫', 'Radiant Crown': '👑'}
+L['market'] = {'en': 'Market price', 'nl': 'Marktprijs', 'es': 'Precio de mercado', 'pt': 'Preço de mercado', 'fr': 'Prix du marché', 'de': 'Marktpreis'}
+HINT = {
+    'en': 'More likely with {n} or more of these plants in the 8 squares around it: {p}.',
+    'nl': 'Grotere kans met {n} of meer van deze planten in de 8 vakjes eromheen: {p}.',
+    'es': 'Más probable con {n} o más de estas plantas en las 8 casillas de alrededor: {p}.',
+    'pt': 'Mais provável com {n} ou mais destas plantas nos 8 quadrados em volta: {p}.',
+    'fr': 'Plus probable avec {n} de ces plantes ou plus dans les 8 cases autour : {p}.',
+    'de': 'Wahrscheinlicher mit {n} oder mehr dieser Pflanzen auf den 8 Feldern drumherum: {p}.',
+}
+
+
+def plant_loc(name):
+    if name in FLOWER_PARTS:
+        col, sp = FLOWER_PARTS[name]
+        a, b = loc(sp), loc(col)
+        return {k: f'{a[k]} ({b[k].lower()})' for k in LANGS}
+    return loc(name)
+
+
+def num(x):
+    return int(x.replace(',', ''))
+
+
+def crop_pages():
+    """Lijstpagina (per gewas een kop + varianten) -> detailpagina's, gesorteerd graan/groente/fruit."""
+    s = fetch(f'{BASE}/crops/', TMP / 'crops.html')
+    out = []
+    for m in re.finditer(r'<h2><!--\[-->([^<]+)<!--\]--></h2>.*?href="/petit-planet/crops/([a-z0-9-]+)/"', s, re.S):
+        det = fetch(f'{BASE}/crops/{m.group(2)}/', TMP / f'crop-{m.group(2)}.html')
+        det = re.sub(r'(?s)<script.*?</script>|<style.*?</style>', '', det)
+        lines = [x.strip() for x in H.unescape(re.sub(r'<[^>]+>', '\n', det)).split('\n') if x.strip()]
+        kind = re.search(r'is an? (grain|vegetable|fruit) crop', ' '.join(lines)).group(1)
+        out.append((dict(slug=m.group(2), name=H.unescape(m.group(1)).strip(), sec=kind.capitalize() + ' crops'), lines))
+    order = ['Grain crops', 'Vegetable crops', 'Fruit crops']
+    return sorted(out, key=lambda x: order.index(x[0]['sec']))
+
+
+for c, lines in crop_pages():
+    gkey, sub, _ = GROUPS[c['sec']]
+    name = loc(c['name'])
+    emoji = EMOJI.get(c['slug'])
+    add_group(c['slug'], sub, {k: f'{emoji} {name[k]}' for k in LANGS}, collapsed=True)
     after = lambda k: lines[lines.index(k) + 1] if k in lines else None
+    # Algemene info over het gewas (op de gewone variant)
     harvests = after('Harvests') or ''
-    d = [(L['harvests'], js_loc(L['withers']) if harvests.startswith('3') else "'1'")]
-    lv = re.search(r'Farming Lv (\d+)', c['info'])
-    if lv:
-        d.append((L['level'], f"'{lv.group(1)}'"))
-    d.append((L['dream'], f"'🪙 {hi}'"))
+    info = [(L['harvests'], js_loc(L['withers']) if harvests.startswith('3') else "'1'")]
+    if after('Farming level'):
+        info.append((L['level'], f"'{after('Farming level')}'"))
     src = after('Where to get seeds')
     if src:
         seed = loc(src)
         if after('Seed price'):
             p = re.search(r'\d+', after('Seed price')).group(0)
             seed = {k: f'{v} (🪙 {p})' for k, v in seed.items()}
-        d.append((L['seeds'], js_loc(seed)))
-    items.append(item_line(c['slug'], loc(c['name']), sub, gkey, EMOJI.get(c['slug']), lo, d))
+        info.append((L['seeds'], js_loc(seed)))
+    # Radiant Crown-tips: welke planten eromheen de kans op die kroon vergroten
+    hints = {}
+    if f"How to get {c['name']} Radiant Crowns" in lines:
+        i = lines.index(f"How to get {c['name']} Radiant Crowns") + 2
+        while i < len(lines) and lines[i].endswith(' Crown ' + c['name']) and lines[i + 1].startswith('More likely'):
+            crown, n = lines[i], re.search(r'(\d+) or more', lines[i + 1]).group(1)
+            i += 2
+            cols, plants = [], []
+            while i < len(lines) and not lines[i].endswith(' Crown ' + c['name']):
+                if lines[i] in COLOR_HEX and not plants:
+                    cols.append(lines[i])
+                elif lines[i] in FLOWER_PARTS or lines[i] in T:
+                    plants.append(lines[i])
+                else:
+                    break
+                i += 1
+            hints[crown] = (n, cols, plants)
+    # Oogsttabel: naam, kwaliteit, verkoopprijs, (marktprijs "x to y")
+    i = lines.index('Market price') + 1
+    while i + 2 < len(lines) and lines[i + 1] in TIERS:
+        vname, tier, sell = lines[i], lines[i + 1], num(lines[i + 2])
+        i += 3
+        market = None
+        m = re.fullmatch(r'([\d,]+) to ([\d,]+)', lines[i]) if i < len(lines) else None
+        if m:
+            market, i = (num(m.group(1)), num(m.group(2))), i + 1
+        if tier == 'Radiant Crown':
+            label = vname[: -len(c['name'])].strip()
+            id_ = f"{c['slug']}-{slug(label)}"
+        else:
+            label = tier
+            id_ = c['slug'] if TIERS[tier] is None else f"{c['slug']}-{TIERS[tier]}"
+        cols, note = None, None
+        if vname in hints:
+            n, cl, pl = hints[vname]
+            cols = [COLOR_HEX[x] for x in cl]
+            pls = [plant_loc(x) for x in pl]
+            note = {k: HINT[k].format(n=n, p=', '.join(x[k] for x in pls)) for k in LANGS}
+        items.append(item_line(id_, loc(label), sub, c['slug'], TIER_EMOJI.get(tier, emoji), sell,
+                               info if tier == 'Plain' else (), cols, market, note))
 
 # --- Bomen, struiken en wilde ingrediënten ----------------------------------
-for c in tiles('trees'):
-    gkey, sub, glabel = GROUPS[c['sec']]
-    if gkey not in seen:
-        seen.add(gkey); add_group(gkey, sub, glabel)
-    bits = [b.strip() for b in c['info'].split('·')]
-    d = []
-    if c['sec'] in ('Fruit trees', 'Other trees'):
-        d.append((L['yields'], js_loc(loc(bits[0]))))
-        bits = bits[1:]
-    d.append((L['grows'], js_loc(join_loc([loc(b) for b in bits]))))
-    price = int(re.search(r'\d+', c['price']).group(0))
-    items.append(item_line(c['slug'], loc(c['name']), sub, gkey, EMOJI.get(c['slug'], GROUP_EMOJI.get(c['sec'])), price, d))
+# gameta.gg heeft de bomenpagina op 2026-12-15 omgegooid (één lijst zonder categorieën en
+# prijzen). De bomen/struiken/wilde ingrediënten worden daarom ongewijzigd overgenomen uit
+# het huidige crops.ts, zodat ids en indeling gelijk blijven.
+_old = (ROOT / 'src/data/collections/crops.ts').read_text(encoding='utf-8').split('\n')
+groups += [l for l in _old if l.startswith('    { key: ') and re.search(r"sub: '(wild|bomen)'", l)]
+items += [l for l in _old if l.startswith("    { id: ") and re.search(r"sub: '(wild|bomen)'", l)]
 
 # --- Kweekbomen (flowers/breeding) ------------------------------------------
-def slug(name):
-    return re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
 
 
 def breeding():
