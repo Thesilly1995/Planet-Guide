@@ -28,6 +28,12 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Verkoopprijs bij materialen (sessie 2, deel 7)
+
+- Silvana: verkoopprijs mag toch ook bij Materialen. Toegevoegd (`price`, 🪙 op kaart + detail) voor
+  alle 16, van gameta (getal bij het munt-icoon): o.a. Gebroken hout 2, hout-soorten 5, Steen 3,
+  Kwarts 20, IJzererts 20, Goudvloederts 150, Schelp/Koraaltak 4, Boomhars 20.
+
 ## 2026-12-15 — Codes aangevuld vanaf gameta (sessie 2, deel 6)
 
 - Silvana vroeg of gameta.gg/petit-planet/codes/ codes heeft die nog niet in de app staan.
