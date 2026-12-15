@@ -28,6 +28,23 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Meubels en vignettes ook in het Nederlands (sessie 2, deel 11)
+
+**Besluit Silvana:** als iemand een taal kiest, moet álles in die taal zijn → meubels en vignettes
+ook in het Nederlands vertalen (open vraag van deel 10 beantwoord). Vuistregel voor de toekomst:
+nooit Engelse namen laten staan in een andere taal.
+
+**Gedaan:**
+- `scripts/gameta/translations/furniture-nl.txt`: alle 1.055 meubelnamen vertaald. Setnamen als vaste
+  Nederlandse naam tussen haakjes, bv. Fresh Start → "(Nieuw Begin)", Maizeglow → "(Maïsgloed)",
+  General Store → "(Buurtwinkel)", Grainharvester's → "(Graanoogster)". Verzonnen eigennamen
+  (Baridi, Nelumbra, Floradise, Avocuddle, Florium, Daikabutomaru …) blijven zo. Bloem- en
+  insectennamen zoals in onze eigen collecties.
+- `scripts/gameta/translations/vignettes-nl.txt`: 42 vignettenamen (bv. Outdoor Bistro → Buitenbistro).
+- Beide scripts lezen die bestanden; ook de meubels in "Neerzetten" en in voorwaarden zijn nu NL.
+- de/es/fr/pt waren al de officiële game-namen.
+- tsc + web-export + Playwright (Meubels → Bedden in het NL) OK.
+
 ## 2026-12-15 — Vignettes gevuld: 42 stuks (sessie 2, deel 10)
 
 **Wens Silvana:** vignettes van gameta.gg/petit-planet/vignettes/ met naam, wat je moet plaatsen,
@@ -42,7 +59,7 @@ grootte, sterren en wat het eventueel ontgrendelt.
 - en/de/es/fr/pt = officiële teksten via gameta; nl: vignette- en meubelnamen Engels (zoals bij Meubels),
   algemene onderdelen/voorwaarden/labels vertaald. Diernamen uit onze eigen collecties.
 - Geen enkele collectie is nu nog leeg.
-- **Open vraag** (nog geen antwoord): meubel-/vignettenamen in het NL Engels laten of vertalen? Nu Engels.
+- ~~Open vraag: NL-namen Engels laten of vertalen?~~ → vertalen (deel 11).
 - tsc + web-export + Playwright (lijst + detail Outdoor Bistro) OK.
 
 ## 2026-12-15 — Meubels gevuld: 1.055 stuks (sessie 2, deel 9)

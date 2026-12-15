@@ -3,8 +3,10 @@
 Gebruik:  python3 scripts/gameta/import_furniture.py
 - Downloadt de meubellijst en per meubelsoort de pagina, in het Engels, Duits, Spaans, Frans
   en Portugees (gameta toont daar de officiële namen uit de game).
-- Nederlands zit niet in de game: in het Nederlands tonen we de Engelse naam (die zien
-  Nederlandse spelers ook in de game). Alleen de categorieën hebben een eigen NL-vertaling.
+- Nederlands zit niet in de game: de NL-namen zijn eigen vertalingen uit
+  scripts/gameta/translations/furniture-nl.txt (regel: Engels|Nederlands; besluit Silvana
+  2026-12-15: in elke taal alles vertaald). Setnamen staan tussen haakjes, bv.
+  "Bloemenbed (Nieuw Begin)". Ontbrekende vertalingen worden gemeld (tot dan Engels).
 - Alleen naam + afvinkbaar (wens Silvana, 2026-12-15). Sub-tabs = hoofdgroepen van gameta,
   uitklapbare groepen = meubelsoort. id = gameta-slug (nooit wijzigen na release).
 """
@@ -35,6 +37,10 @@ KIND_NL = {
     'building-elements': ('Bouwelementen', '🏗️'), 'rock-features': ('Rotspartijen', '🪨'), 'water-features': ('Waterpartijen', '⛲'),
     'water-decor': ('Waterdecoratie', '🦆'), 'other-furniture': ('Overige meubels', '✨'),
 }
+
+
+NL = dict(l.rstrip('\n').split('|', 1) for l in open(pathlib.Path(__file__).resolve().parent / 'translations' / 'furniture-nl.txt', encoding='utf-8') if l.strip())
+missing = []
 
 
 def fetch(url, dest):
@@ -90,7 +96,9 @@ for si, sec in enumerate(side['en']):
             if slug in seen:
                 continue
             seen.add(slug)
-            n = {l: n.get(l, n['en']) for l in SRC} | {'nl': n['en']}
+            if n['en'] not in NL:
+                missing.append(n['en'])
+            n = {l: n.get(l, n['en']) for l in SRC} | {'nl': NL.get(n['en'], n['en'])}
             items.append(f"    {{ id: '{slug}', name: {js_loc(n)}, sub: '{skey}', group: '{k}', emoji: '{emoji}' }},")
 
 out = f"""import type {{ CollectionDef }} from '@/data/types';
@@ -99,7 +107,7 @@ out = f"""import type {{ CollectionDef }} from '@/data/types';
  * Gegenereerd door scripts/gameta/import_furniture.py — niet met de hand bewerken.
  * {len(items)} meubels van gameta.gg/petit-planet/furniture/ (december 2026), alleen naam en afvinkbaar.
  * Namen in en/de/es/fr/pt zijn de officiële namen uit de game (via gameta); Nederlands zit niet
- * in de game, dus nl = de Engelse naam. Categorieën: NL eigen vertaling.
+ * in de game: nl = eigen vertaling (scripts/gameta/translations/furniture-nl.txt).
  * Let op: `id` nooit meer wijzigen na release (voortgang hangt eraan).
  */
 export const furnitureCollection: CollectionDef = {{
@@ -121,3 +129,5 @@ export const furnitureCollection: CollectionDef = {{
 """
 (ROOT / 'src/data/collections/furniture.ts').write_text(out, encoding='utf-8')
 print(f'furniture.ts: {len(items)} meubels, {len(groups)} soorten, {len(subs)} sub-tabs')
+if missing:
+    print(f'Geen NL-vertaling voor {len(missing)} meubels (toevoegen aan translations/furniture-nl.txt):', missing)
