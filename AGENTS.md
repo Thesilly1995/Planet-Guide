@@ -32,7 +32,7 @@ Expo/React Native-API's gebruikt. Native tabs komen op SDK 57 nog uit
 ## Structuur
 
 - `src/app/` — routes. `(tabs)/`: Home, Collecties, Vignettes, Recepten, Profiel (Android: max 5 tabs).
-  `collectie/[id]` (generiek collectiescherm), `kweken` (kweekbomen bloemen), `codes` (alle codes), `feedback` (openbare feedback, SQL in `supabase/feedback.sql`), `account` (Cloud Save), `premium`, `privacy`.
+  `collectie/[id]` (generiek collectiescherm), `kweken` (kweekbomen bloemen), `codes` (alle codes), `meldingen` (meldingsinstellingen, Premium), `feedback` (openbare feedback, SQL in `supabase/feedback.sql`), `account` (Cloud Save), `premium`, `privacy`.
 - `src/data/collections/` — één bestand per collectie; registry in `index.ts`.
 - `src/hooks/use-progress.tsx` — alle voortgang (één AsyncStorage-sleutel) + automatische sync.
 - `src/lib/progress-data.ts` — datamodel + merge (per item wint nieuwste wijziging).

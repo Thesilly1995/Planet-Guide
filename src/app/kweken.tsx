@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 
 import { Card } from '@/components/card';
 import { DisclaimerBox } from '@/components/disclaimer-box';
+import { PremiumLock } from '@/components/premium-lock';
 import { ScreenHeader } from '@/components/screen-header';
 import { Segmented } from '@/components/segmented';
 import { type ThemeColors, useColors } from '@/constants/colors';
@@ -10,6 +11,7 @@ import { cropsCollection } from '@/data/collections/crops';
 import { type BreedNode, FLOWER_BREEDING, type Rarity } from '@/data/flower-breeding';
 import { useBottomSpace } from '@/hooks/use-bottom-space';
 import { useLanguage } from '@/hooks/use-language';
+import { usePremium } from '@/hooks/use-premium';
 import { useProgress } from '@/hooks/use-progress';
 import { tr } from '@/lib/localize';
 
@@ -90,6 +92,20 @@ export default function BreedingScreen() {
       }),
     [current, available]
   );
+
+  const { premium } = usePremium();
+
+  // Bloemen kweken is een Premium-functie.
+  if (!premium) {
+    return (
+      <View style={styles.screen}>
+        <ScreenHeader gradient={cropsCollection.gradient} icon="🌸" title={t.breeding.title} subtitle={t.breeding.subtitle} showBack />
+        <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottomSpace }]}>
+          <PremiumLock title={`🌸 ${t.breeding.title}`} text={t.premium.lockedBreeding} />
+        </ScrollView>
+      </View>
+    );
+  }
 
   const collected = (id: string) => getStatus(cropsCollection.id, id) > 0;
   const toggle = (id: string) => setStatus(cropsCollection.id, id, collected(id) ? 0 : cropsCollection.statuses.length);

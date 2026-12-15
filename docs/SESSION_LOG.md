@@ -24,6 +24,29 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 5. RevenueCat-producten (€ 3/maand, € 30/jaar) en AdMob-ID's koppelen (zie setup-docs).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Premium-blok op Home (sessie 2, deel 1)
+
+**Wensen van Silvana:**
+- Home van boven naar beneden: Mededeling, Events, Codes, en een kopje **Premium** met daaronder
+  Bloemen kweken, Cloud Save, Meldingen en Voortgangsdashboard.
+- **Bloemen kweken wordt Premium.**
+- Vissen, insecten en zeekust (de collectierijen) weg van Home.
+
+**Gedaan:**
+- Home: blok "✨ Premium" met 4 rijen (icoon, titel, korte uitleg). Met Premium: › naar
+  `/kweken`, `/account`, `/meldingen` en `/collecties`; het dashboard toont "x / y · z%" met een
+  voortgangsbalk. Zonder Premium: 🔒 en elke rij leidt naar `/premium`. Collectierijen en de
+  oude voortgangskaart zijn van Home verwijderd.
+- `/kweken`: zonder Premium alleen een PremiumLock-kaart.
+- **Meldingen nu helemaal Premium** (stond ook onder het Premium-kopje; voorheen was alleen de
+  Cloud Save-herinnering Premium). Nieuw scherm `src/app/meldingen.tsx` met de 4 schakelaars;
+  Profiel heeft nu een link-kaart. In `notifications.ts` staat zonder Premium alles uit
+  (instellingen blijven bewaard en werken weer zodra Premium actief is).
+- Premium-voordelenlijst in 6 talen: + "🌸 Bloemen kweken", "🔔 Meldingen bij nieuwe codes,
+  events en updates"; docs (revenuecat-setup, remote-content) bijgewerkt.
+- Let op: de detailregel "Kweken: A + B" bij bloemen in de collectie Gewassen is nog gratis zichtbaar.
+- Getest in de browser met en zonder (test-)Premium.
+
 ## 2026-12-14 — Afsluiting sessie 1 (deel 25)
 
 - Silvana: `git stash` + `git pull` + `npm install` gelukt, alles klopt. Morgen verder.

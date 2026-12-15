@@ -23,5 +23,7 @@ test-schakelaar (alleen `__DEV__`).
 Premium doet nu (`usePremium().premium`):
 - advertenties uit;
 - **Cloud Save** (inloggen + synchroniseren; zonder Premium pauzeert de sync, lokaal werkt alles);
-- **Totale voortgang** (Home "Jouw voortgang" en Profiel "Totale voortgang");
-- de **wekelijkse Cloud Save-herinnering** (meldingen).
+- **Bloemen kweken** (scherm `/kweken`);
+- **Meldingen** (scherm `/meldingen`: nieuwe codes, events, app-updates, wekelijkse Cloud Save-herinnering);
+- **Voortgangsdashboard** (totale voortgang; Profiel "Totale voortgang").
+Op Home staan deze vier onder het kopje "✨ Premium"; zonder Premium leidt elke rij naar `/premium`.
