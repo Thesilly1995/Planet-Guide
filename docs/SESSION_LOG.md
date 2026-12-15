@@ -43,6 +43,7 @@ onderaan. Plus een soort agenda met de verjaardagen en een Premium-melding als e
 - Zonder vriendschap ("trekken nooit bij je in", onderaan): Elsasani, Mobai, Trixie, Glenn, Mors.
   **Nerina** heeft op gameta wél vriendschapslevels, alleen is nog niet bekend waar ze van houdt → zij
   staat gewoon bij de buren met "Nog niet bekend wat deze buur het liefst krijgt."
+  **Besluit Silvana:** Nerina blijft bij de buren met vriendschap (niet onderaan).
 - Nieuw scherm `src/app/buren.tsx` met tabs **Buren** (kaarten + level −/+ van 0 t/m 20, max is niet
   bekend) en **Agenda** (binnenkort jarig met "over N dagen", maandkalender ma–zo met ‹ › en jarigen
   gemarkeerd, lijst "Jarig in deze maand"). Levels worden opgeslagen als voortgang (collectie-id `buren`),
