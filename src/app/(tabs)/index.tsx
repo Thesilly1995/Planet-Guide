@@ -14,7 +14,7 @@ import { useCollectionStats } from '@/hooks/use-collection-stats';
 import { useLanguage } from '@/hooks/use-language';
 import { usePremium } from '@/hooks/use-premium';
 import { tr } from '@/lib/localize';
-import { isEventActive, isNewerVersion, useRemoteContent } from '@/lib/remote-content';
+import { isNewerVersion, useRemoteContent } from '@/lib/remote-content';
 
 const HEADER_PLANET = require('@/assets/images/header-planet.png');
 
@@ -29,9 +29,6 @@ export default function HomeTab() {
   const { premium } = usePremium();
   const appVersion = Constants.expoConfig?.version ?? '1.0.0';
   const updateAvailable = isNewerVersion(remote.latestVersion, appVersion);
-
-  const events = remote.events.filter((e) => isEventActive(e));
-  const formatDate = (iso: string) => new Date(iso).toLocaleDateString(language, { day: 'numeric', month: 'long' });
 
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
   // Premium-blok: zonder Premium leidt elke rij naar het Premium-scherm.
@@ -63,21 +60,9 @@ export default function HomeTab() {
           </Card>
         ) : null}
 
-        <Card title={`🎉 ${t.home.events}`}>
-          {events.length === 0 ? (
-            <Text style={styles.muted}>{t.home.noEvents}</Text>
-          ) : (
-            events.map((e) => (
-              <View key={e.id} style={styles.listItem}>
-                <Text style={styles.itemTitle}>
-                  {e.emoji ? `${e.emoji} ` : ''}
-                  {tr(e.title, language)}
-                  {e.end ? <Text style={styles.muted}>{`  ·  ${t.home.until(formatDate(e.end))}`}</Text> : null}
-                </Text>
-                {e.description ? <Text style={styles.body}>{tr(e.description, language)}</Text> : null}
-              </View>
-            ))
-          )}
+        {/* Events-kaart weggehaald (besluit Silvana 2026-12-15); remote-content kan nog wel events bevatten. */}
+        <Card title={`🏡 ${t.home.neighbours}`}>
+          <Text style={styles.muted}>{t.home.neighboursSoon}</Text>
         </Card>
 
         <Pressable onPress={() => router.push('/codes')} accessibilityRole="button" accessibilityLabel={t.codes.open}>
