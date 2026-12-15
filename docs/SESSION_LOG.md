@@ -41,7 +41,9 @@ De builds van 14-12-2026 zijn testbuilds; niet insturen.
   afgesproken): PTPL1204PLANET, PTPL1204LIFE3, 8BPTGJZNWM8Z, PTPL1204GA (alle: geen einddatum bekend).
   Komt via remote-content in de app, geen app-update nodig.
 - Verschil gemeld, niet aangepast: in de app hebben PTPL1204MUFFIN, PTPL1204CHIITAN, PTPL1204LIFESIM
-  en PTPL1204LOOPY einddatum 24-02-2027; gameta zegt "geen einddatum bekend". Silvana beslist.
+  en PTPL1204LOOPY einddatum 24-02-2027; gameta zegt "geen einddatum bekend".
+  **Besluit Silvana:** einddatums van codes die zij zelf heeft gestuurd laten staan (haar
+  screenshots gaan voor gameta).
 
 ## 2026-12-15 — "Hout & steen" wordt "Materialen" (sessie 2, deel 5)
 
