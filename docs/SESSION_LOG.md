@@ -28,6 +28,12 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Materialen: tabs Mijnen en Verzamelen (sessie 2, deel 8)
+
+- Silvana: sub-tab "Mijnbouw" heet nu **Mijnen** (nl; ook de vindplaats van Steen), en Strand + Overig
+  zijn samengevoegd tot één tab **Verzamelen** (Gebroken schelp, Koraaltak, Boomhars).
+  Sub-key `verzamelen`; item-id's ongewijzigd. Materialen heeft nu 3 tabs: Hout hakken, Mijnen, Verzamelen.
+
 ## 2026-12-15 — Verkoopprijs bij materialen (sessie 2, deel 7)
 
 - Silvana: verkoopprijs mag toch ook bij Materialen. Toegevoegd (`price`, 🪙 op kaart + detail) voor
