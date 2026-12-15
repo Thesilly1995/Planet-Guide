@@ -28,6 +28,15 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Codes aangevuld vanaf gameta (sessie 2, deel 6)
+
+- Silvana vroeg of gameta.gg/petit-planet/codes/ codes heeft die nog niet in de app staan.
+- 4 nieuwe codes toegevoegd aan `remote-content.json` (bovenaan, alleen code + einddatum, zoals
+  afgesproken): PTPL1204PLANET, PTPL1204LIFE3, 8BPTGJZNWM8Z, PTPL1204GA (alle: geen einddatum bekend).
+  Komt via remote-content in de app, geen app-update nodig.
+- Verschil gemeld, niet aangepast: in de app hebben PTPL1204MUFFIN, PTPL1204CHIITAN, PTPL1204LIFESIM
+  en PTPL1204LOOPY einddatum 24-02-2027; gameta zegt "geen einddatum bekend". Silvana beslist.
+
 ## 2026-12-15 — "Hout & steen" wordt "Materialen" (sessie 2, deel 5)
 
 **Wens Silvana:** catalogus Hout & steen aanpassen naar **Materialen**, met alles van
