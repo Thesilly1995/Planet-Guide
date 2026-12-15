@@ -55,5 +55,14 @@ Teksten zijn "Localized": `en` is verplicht, `nl`/`es`/`pt`/`fr`/`de` optioneel
 - `reward` is optioneel (weglaten als de beloning onbekend is). Plak codes zonder onzichtbare
   tekens (kopiëren uit Discord/sites voegt soms een onzichtbaar teken toe).
 
+## Automatische codecheck (elke dag)
+
+`python3 scripts/gameta/check_codes.py` vergelijkt https://gameta.gg/petit-planet/codes/ met
+`remote-content.json` (`--dry-run` = alleen tonen). Nieuwe codes komen bovenaan met de einddatum van
+gameta (of `null`); bestaande codes en einddatums blijven staan, alleen een ontbrekende einddatum wordt
+aangevuld; verdwenen codes worden alleen gemeld. Een geplande taak (Claude, elke dag om 11:41
+Nederlandse tijd, id `trig_01UPH22NKA5UFwtNFc99pkGF`) draait dit script en zet nieuwe codes via een
+PR op `main`. Codes met de hand toevoegen kan nog steeds.
+
 Komen er later andere terugkerende dingen bij (bv. wekelijks wisselende
 locaties), dan breiden we het schema uit in `src/lib/remote-content.ts`.
