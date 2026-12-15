@@ -28,6 +28,23 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Vignettes gevuld: 42 stuks (sessie 2, deel 10)
+
+**Wens Silvana:** vignettes van gameta.gg/petit-planet/vignettes/ met naam, wat je moet plaatsen,
+grootte, sterren en wat het eventueel ontgrendelt.
+
+**Gedaan:**
+- Nieuw script `scripts/gameta/import_vignettes.py` → `src/data/collections/vignettes.ts`: 42 vignettes
+  in groepen ⭐ 1 ster (10), ⭐⭐ 2 sterren (23), ⭐⭐⭐ 3 sterren (9). Status Geplaatst → Voltooid (bestond al).
+- Detailvenster: Grootte ("Tot 3 × 3"), Neerzetten (lijst, bv. "Tafel ×2 / Zitplaats ×4"), Beloning
+  (👣 voetstappen), Ontgrendelt (dier, 5 vignettes; kaart krijgt 🐾) en notitie "Voorwaarden" (bv.
+  "Alle planten grenzen aan elkaar"; de grootte-voorwaarde niet dubbel).
+- en/de/es/fr/pt = officiële teksten via gameta; nl: vignette- en meubelnamen Engels (zoals bij Meubels),
+  algemene onderdelen/voorwaarden/labels vertaald. Diernamen uit onze eigen collecties.
+- Geen enkele collectie is nu nog leeg.
+- **Open vraag** (nog geen antwoord): meubel-/vignettenamen in het NL Engels laten of vertalen? Nu Engels.
+- tsc + web-export + Playwright (lijst + detail Outdoor Bistro) OK.
+
 ## 2026-12-15 — Meubels gevuld: 1.055 stuks (sessie 2, deel 9)
 
 **Wens Silvana:** meubels van gameta.gg/petit-planet/furniture/, alleen namen en afvinkbaar.
@@ -43,7 +60,7 @@ De builds van 14-12-2026 zijn testbuilds; niet insturen.
 - gameta's lijstpagina toont maar 100 meubels (`?page=` werkt niet server-side); het script haalt
   daarom elke soortpagina op (33 × 5 talen).
 - tsc + web-export + Playwright (Basismeubels → Bedden) OK.
-- Nog leeg: alleen Vignettes.
+- Nog leeg: alleen Vignettes (gevuld in deel 10).
 
 ## 2026-12-15 — Materialen: tabs Mijnen en Verzamelen (sessie 2, deel 8)
 

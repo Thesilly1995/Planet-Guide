@@ -10,7 +10,7 @@ Elke collectie staat in `src/data/collections/<naam>.ts`:
 | Gewassen, bloemen & bomen | `crops.ts` (gegenereerd) | `gewassen` (sub-tabs `gewassen`, `wild`, `bloemen`, `bomen`; met groepen) | Verzameld |
 | Materialen (tot 2026-12-15 "Hout & steen") | `materials.ts` | `materialen` (sub-tabs `hout`, `mijnbouw` ("Mijnen"), `verzamelen`) | Verzameld |
 | Meubels | `furniture.ts` (gegenereerd) | `meubels` (7 sub-tabs per hoofdgroep, 33 uitklapbare soorten) | In bezit |
-| Vignettes | `vignettes.ts` | `vignettes` | Geplaatst → Voltooid |
+| Vignettes | `vignettes.ts` (gegenereerd) | `vignettes` (groepen per aantal sterren) | Geplaatst → Voltooid |
 | Recepten | `recipes.ts` | `recepten` | Gekookt |
 
 Een item ziet er zo uit:
@@ -95,6 +95,18 @@ Genereert `src/data/collections/furniture.ts` (1.055 meubels, alleen naam + afvi
 gameta.gg/petit-planet/furniture/ — per meubelsoort de pagina, in en/de/es/fr/pt (officiële
 namen uit de game). Nederlands zit niet in de game: nl = Engelse naam. Nieuwe hoofdgroep of
 soort op gameta? Voeg de NL-naam + emoji toe aan `SECTION_NL` / `KIND_NL` in het script.
+
+## Vignettes verversen
+
+```bash
+python3 scripts/gameta/import_vignettes.py
+```
+
+Genereert `src/data/collections/vignettes.ts` (42 vignettes) uit gameta.gg/petit-planet/vignettes/:
+groep = aantal sterren; details = grootte, wat je neerzet, beloning (👣 voetstappen), welk dier het
+ontgrendelt (🐾, naam uit onze eigen collecties); notitie = voorwaarden. en/de/es/fr/pt = officiële
+teksten; nl: vignette- en meubelnamen Engels, algemene onderdelen en voorwaarden vertaald via
+`TAG_NL` / `REQ_NL` in het script (ontbrekende worden gemeld).
 
 ## Recepten verversen
 
