@@ -5,6 +5,10 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
 ## 📌 Onthouden voor later (vaste lijst — bijwerken als iets klaar is)
 
+**Afbeeldingen importeren** — volgende stap, deze week (besluit Silvana, 2026-12-15). Silvana maakt de
+afbeeldingen zelf: **geen afbeeldingen uit het spel of van gameta** (copyright). Als ze ze aanlevert: vraag
+formaat/naamgeving af, koppel per item-id (collecties, buren, etc.) en houd het app-formaat licht.
+
 **Supabase opzetten** — pas als de app qua layout klaar is (besluit Silvana, 2026-12-14). Dan samen doorlopen:
 1. Apart Supabase-project aanmaken (niet het Heartopedia-project), zie `docs/supabase-setup.md`.
 2. Cloud Save: tabel + beveiliging + `delete_own_account` (stap 3–4).
@@ -27,6 +31,13 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 7. Bij elke nieuwe store-versie: `version` in `app.json` ophogen, en pas als hij in beide stores
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
+
+## 2026-12-15 — Invulling compleet; volgende stap afbeeldingen (sessie 2, deel 19)
+
+Silvana: qua invulling is de app nu compleet. Deze week verder met **afbeeldingen importeren**; die maakt ze
+zelf, want afbeeldingen uit het spel mogen niet (copyright). Toegevoegd aan de vaste lijst bovenaan.
+Uitleg gegeven over de verjaardagsmelding (Premium + schakelaar aan + toestemming → 9:00 op de dag,
+alle 16 buren, lokaal ingepland, jaarlijks). Nog op een toestel testen na de nieuwe `eas build`.
 
 ## 2026-12-15 — Verjaardagskalender ook op Home (sessie 2, deel 18)
 
