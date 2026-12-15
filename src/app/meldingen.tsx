@@ -10,7 +10,7 @@ import { useLanguage } from '@/hooks/use-language';
 import { useNotifications } from '@/hooks/use-notifications';
 import { usePremium } from '@/hooks/use-premium';
 
-/** Meldingsinstellingen (Premium). Alleen iOS/Android; op web een uitleg. */
+/** Meldingsinstellingen. Updatemelding gratis en altijd aan; de rest Premium. Alleen iOS/Android; op web een uitleg. */
 export default function NotificationsScreen() {
   const colors = useColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
@@ -21,31 +21,45 @@ export default function NotificationsScreen() {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader gradient={['#8C7BFF', '#7ED9A6']} icon="🔔" title={t.notifications.title} subtitle={t.premium.featNotifications} showBack />
+      <ScreenHeader
+        gradient={['#8C7BFF', '#7ED9A6']}
+        icon="🔔"
+        title={t.notifications.title}
+        subtitle={t.premium.featNotifications}
+        showBack
+      />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottomSpace }]}>
-        {!premium ? (
-          <PremiumLock title={`🔔 ${t.notifications.title}`} text={t.premium.lockedNotifications} />
-        ) : !notifications.supported ? (
+        {!notifications.supported ? (
           <Card>
             <Text style={styles.body}>{t.premium.webOnly}</Text>
           </Card>
         ) : (
-          <Card>
-            <Text style={styles.muted}>{t.notifications.intro}</Text>
-            {(['codes', 'events', 'updates', 'cloudReminder'] as const).map((key) => (
-              <View key={key} style={styles.switchRow}>
-                <Text style={[styles.body, styles.switchLabel]}>{t.notifications[key]}</Text>
-                <Switch
-                  value={notifications.settings[key]}
-                  onValueChange={async (value) => {
-                    const ok = await notifications.setSetting(key, value);
-                    if (!ok) Alert.alert(t.notifications.title, t.notifications.denied);
-                  }}
-                />
-              </View>
-            ))}
-            <Text style={styles.note}>{t.notifications.note}</Text>
-          </Card>
+          <>
+            {/* Gratis voor iedereen en niet uit te zetten: iedereen moet de juiste versie hebben. */}
+            <Card>
+              <Text style={styles.body}>{t.notifications.updatesAlways}</Text>
+            </Card>
+            {!premium ? (
+              <PremiumLock title={`🔔 ${t.notifications.title}`} text={t.notifications.lockedRest} />
+            ) : (
+              <Card>
+                <Text style={styles.muted}>{t.notifications.intro}</Text>
+                {(['codes', 'events', 'cloudReminder'] as const).map((key) => (
+                  <View key={key} style={styles.switchRow}>
+                    <Text style={[styles.body, styles.switchLabel]}>{t.notifications[key]}</Text>
+                    <Switch
+                      value={notifications.settings[key]}
+                      onValueChange={async (value) => {
+                        const ok = await notifications.setSetting(key, value);
+                        if (!ok) Alert.alert(t.notifications.title, t.notifications.denied);
+                      }}
+                    />
+                  </View>
+                ))}
+                <Text style={styles.note}>{t.notifications.note}</Text>
+              </Card>
+            )}
+          </>
         )}
       </ScrollView>
     </View>

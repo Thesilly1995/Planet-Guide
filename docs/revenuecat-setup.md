@@ -24,6 +24,6 @@ Premium doet nu (`usePremium().premium`):
 - advertenties uit;
 - **Cloud Save** (inloggen + synchroniseren; zonder Premium pauzeert de sync, lokaal werkt alles);
 - **Bloemen kweken** (scherm `/kweken`);
-- **Meldingen** (scherm `/meldingen`: nieuwe codes, events, app-updates, wekelijkse Cloud Save-herinnering);
+- **Meldingen** (scherm `/meldingen`: nieuwe codes, events, wekelijkse Cloud Save-herinnering; de updatemelding is gratis en altijd aan);
 - **Voortgangsdashboard** (totale voortgang; Profiel "Totale voortgang").
 Op Home staan deze vier onder het kopje "✨ Premium"; zonder Premium leidt elke rij naar `/premium`.

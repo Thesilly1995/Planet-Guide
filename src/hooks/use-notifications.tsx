@@ -4,6 +4,7 @@ import { useLanguage } from '@/hooks/use-language';
 import { usePremium } from '@/hooks/use-premium';
 import {
   applyNotifications,
+  askNotifyPermissionOnce,
   DEFAULT_NOTIFY,
   loadNotifySettings,
   notificationsSupported,
@@ -42,10 +43,19 @@ export function NotificationsProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  // Eerste start: één keer om toestemming vragen (voor de gratis updatemelding), daarna alles inplannen.
+  const [asked, setAsked] = useState(false);
   useEffect(() => {
-    if (!notificationsSupported || !loaded) return;
+    if (!notificationsSupported) return;
+    askNotifyPermissionOnce()
+      .catch(() => {})
+      .finally(() => setAsked(true));
+  }, []);
+
+  useEffect(() => {
+    if (!notificationsSupported || !loaded || !asked) return;
     applyNotifications({ settings, premium, language, remote: remote.updatedAt ? remote : null }).catch(() => {});
-  }, [settings, premium, language, remote, loaded]);
+  }, [settings, premium, language, remote, loaded, asked]);
 
   const setSetting = useCallback(async (key: keyof NotifySettings, value: boolean) => {
     if (value && !(await requestNotifyPermission())) return false;

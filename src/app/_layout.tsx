@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import 'react-native-url-polyfill/auto';
 
 import { AdBanner } from '@/components/ad-banner';
+import { UpdatePrompt } from '@/components/update-prompt';
 import { initializeAdsIfNeeded } from '@/constants/ads';
 import { AD_BANNER_HEIGHT, useColors } from '@/constants/colors';
 import { initializePurchasesIfNeeded } from '@/constants/purchases';
@@ -82,6 +83,7 @@ function AppContent() {
           <Stack.Screen name="meldingen" />
         </Stack>
         <AdBanner />
+        <UpdatePrompt />
       </View>
     </ThemeProvider>
   );

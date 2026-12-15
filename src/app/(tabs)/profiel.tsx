@@ -1,7 +1,8 @@
 import Constants from 'expo-constants';
 import { Link } from 'expo-router';
+import * as Updates from 'expo-updates';
 import { useMemo } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Card } from '@/components/card';
 import { CollectionRow } from '@/components/collection-row';
@@ -109,8 +110,14 @@ export default function ProfileTab() {
           <Link href="/privacy" style={styles.link}>
             {t.profile.privacy}
           </Link>
-          <Text style={styles.muted}>{t.profile.version(Constants.expoConfig?.version ?? '1.0.0')}</Text>
         </Card>
+
+        {/* Versie altijd onderaan, zodat bij problemen duidelijk is welke versie iemand heeft. */}
+        <Text style={styles.version} selectable>
+          {`${t.appName} · ${t.profile.version(Constants.expoConfig?.version ?? '1.0.0')} · ${Platform.OS} · ${
+            Updates.updateId && !Updates.isEmbeddedLaunch ? `update ${Updates.updateId.slice(0, 8)}` : t.notifications.builtin
+          }`}
+        </Text>
       </ScrollView>
     </View>
   );
@@ -127,5 +134,6 @@ function makeStyles(c: ThemeColors) {
     muted: { fontSize: 13, color: c.inkSoft },
     label: { fontSize: 12, fontWeight: '700', color: c.inkSoft },
     link: { color: c.accentDark, fontWeight: '700', fontSize: 14 },
+    version: { fontSize: 12, color: c.inkSoft, textAlign: 'center', marginTop: 4 },
   });
 }

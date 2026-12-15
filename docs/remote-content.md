@@ -43,8 +43,12 @@ Teksten zijn "Localized": `en` is verplicht, `nl`/`es`/`pt`/`fr`/`de` optioneel
 - Events worden alleen getoond tussen `start` en `end` (beide optioneel).
 - Codes verdwijnen automatisch na de dag van `expires` (`null` = geen einddatum bekend).
 - `latestVersion`: de nieuwste app-versie in de stores (bv. `"1.1.0"`). Zet deze pas hoger
-  nadat een nieuwe versie écht in de App Store/Google Play staat: oudere apps tonen dan op Home
-  "Nieuwe versie" en sturen (als de gebruiker dat aan heeft) een melding.
+  nadat een nieuwe versie écht in de App Store én Google Play staat: oudere apps tonen dan bij
+  elke start een **popup** ("Bijwerken" opent de store / "Later"), een kaart op Home, en één keer
+  een melding. Dit is gratis en staat altijd aan, voor iedereen (besluit 2026-12-15).
+  Een `eas update` (zonder nieuwe store-versie) wordt automatisch gedownload; daarna verschijnt een
+  popup "Nu herstarten". Voor de iOS-knop "Bijwerken" moet `IOS_APP_STORE_ID` in
+  `src/constants/store.ts` ingevuld zijn.
 - Nieuwe codes en events worden (met Premium, als de gebruiker dat aan heeft) automatisch gemeld: de app
   kijkt een paar keer per dag op de achtergrond. Een event met een `start` in de toekomst wordt
   vooraf ingepland en gemeld op de starttijd.
