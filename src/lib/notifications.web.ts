@@ -16,6 +16,7 @@ export async function loadNotifySettings(): Promise<NotifySettings> {
   return DEFAULT_NOTIFY;
 }
 export async function saveNotifySettings(_s: NotifySettings) {}
+export async function askNotifyPermissionOnce() {}
 export async function requestNotifyPermission(): Promise<boolean> {
   return false;
 }

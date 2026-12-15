@@ -5,7 +5,7 @@ import * as Notifications from 'expo-notifications';
 import * as TaskManager from 'expo-task-manager';
 import { Platform } from 'react-native';
 
-import { NOTIFY_SETTINGS_KEY, NOTIFY_STATE_KEY } from '@/constants/storage';
+import { NOTIFY_ASKED_KEY, NOTIFY_SETTINGS_KEY, NOTIFY_STATE_KEY } from '@/constants/storage';
 import { type Language, STRINGS } from '@/i18n/strings';
 import { tr } from '@/lib/localize';
 import { fetchRemote, isCodeActive, isNewerVersion, type RemoteContent } from '@/lib/remote-content';
@@ -16,10 +16,13 @@ import { fetchRemote, isCodeActive, isNewerVersion, type RemoteContent } from '@
  *   nieuwe codes, een nieuwe app-versie (`latestVersion`) en events die net begonnen zijn.
  * - De start van bekende, toekomstige events wordt vooraf ingepland (op de starttijd).
  * - De wekelijkse Cloud Save-herinnering is een herhalende lokale melding (Premium).
+ * De melding voor een nieuwe app-versie is gratis en staat altijd aan (besluit Silvana,
+ * 2026-12-15); codes, events en de Cloud Save-herinnering zijn Premium.
  */
 export const notificationsSupported = true;
 
 export interface NotifySettings {
+  /** Wordt genegeerd: updatemeldingen staan altijd aan (gratis). Bewaard voor oude instellingen. */
   updates: boolean;
   codes: boolean;
   events: boolean;
@@ -61,6 +64,17 @@ export const loadNotifySettings = () => readJson(NOTIFY_SETTINGS_KEY, DEFAULT_NO
 export const saveNotifySettings = (s: NotifySettings) => AsyncStorage.setItem(NOTIFY_SETTINGS_KEY, JSON.stringify(s)).catch(() => {});
 const loadState = () => readJson(NOTIFY_STATE_KEY, DEFAULT_STATE);
 const saveState = (s: NotifyState) => AsyncStorage.setItem(NOTIFY_STATE_KEY, JSON.stringify(s)).catch(() => {});
+
+/**
+ * Vraagt bij de eerste start één keer om toestemming voor meldingen, zodat ook gratis
+ * gebruikers de updatemelding krijgen. Daarna niet meer opdringen (de gebruiker kan het
+ * later via de meldingspagina of de telefooninstellingen alsnog aanzetten).
+ */
+export async function askNotifyPermissionOnce() {
+  if (await AsyncStorage.getItem(NOTIFY_ASKED_KEY)) return;
+  await AsyncStorage.setItem(NOTIFY_ASKED_KEY, '1');
+  await requestNotifyPermission();
+}
 
 /** Vraagt (zo nodig) toestemming. False = de gebruiker heeft meldingen voor de app uitgezet. */
 export async function requestNotifyPermission(): Promise<boolean> {
@@ -125,7 +139,7 @@ async function scheduleEventStarts(remote: RemoteContent, enabled: boolean, lang
  */
 async function checkRemote(remote: RemoteContent, notify: boolean) {
   const state = await loadState();
-  // Meldingen zijn een Premium-functie: zonder Premium alleen als gezien markeren.
+  // Codes/events zijn Premium: zonder Premium alleen als gezien markeren. Updates altijd.
   const settings = state.premium ? await loadNotifySettings() : DEFAULT_NOTIFY;
   const lang = state.language;
   const t = STRINGS[lang].notifications;
@@ -154,7 +168,8 @@ async function checkRemote(remote: RemoteContent, notify: boolean) {
 
   const current = Constants.expoConfig?.version ?? '1.0.0';
   if (isNewerVersion(remote.latestVersion, current) && state.notifiedVersion !== remote.latestVersion) {
-    if (canNotify && settings.updates) await present(t.updateTitle, t.updateBody(remote.latestVersion!));
+    // Altijd (ook zonder Premium): iedereen moet de juiste versie hebben.
+    if (canNotify) await present(t.updateTitle, t.updateBody(remote.latestVersion!));
     if (notify) state.notifiedVersion = remote.latestVersion ?? null;
   }
 
@@ -182,13 +197,14 @@ export async function applyNotifications(opts: {
   remote: RemoteContent | null;
 }) {
   const { premium, language, remote } = opts;
-  // Meldingen zijn een Premium-functie: zonder Premium staat alles uit (instellingen blijven bewaard).
+  // Codes/events/herinnering zijn Premium: zonder Premium staan die uit (instellingen blijven bewaard).
   const settings = premium ? opts.settings : DEFAULT_NOTIFY;
   const state = await loadState();
   await saveState({ ...state, language, premium });
   const permitted = await hasPermission();
 
-  const needsTask = permitted && (settings.codes || settings.events || settings.updates);
+  // De achtergrondtaak draait altijd (met toestemming): updatemeldingen zijn gratis en altijd aan.
+  const needsTask = permitted;
   const registered = await TaskManager.isTaskRegisteredAsync(TASK);
   if (needsTask && !registered) await BackgroundTask.registerTaskAsync(TASK, { minimumInterval: 6 * 60 });
   if (!needsTask && registered) await BackgroundTask.unregisterTaskAsync(TASK);

@@ -22,7 +22,33 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 4. Store-teksten, screenshots, privacybeleid-URL, leeftijdsclassificatie, datavragenlijst
    (feedback is openbaar + Supabase, AdMob, RevenueCat).
 5. RevenueCat-producten (€ 3/maand, € 30/jaar) en AdMob-ID's koppelen (zie setup-docs).
+6. **App Store-id** (Apple ID, alleen cijfers) invullen in `src/constants/store.ts` (`IOS_APP_STORE_ID`),
+   anders heeft de update-popup op iOS geen knop "Bijwerken".
+7. Bij elke nieuwe store-versie: `version` in `app.json` ophogen, en pas als hij in beide stores
+   staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
+
+## 2026-12-15 — Updatemelding gratis + update-popup + versie op Profiel (sessie 2, deel 3)
+
+**Besluiten Silvana:**
+- Alleen de melding voor een **app-update** is gratis en staat **altijd aan** (niet uit te zetten).
+  Nieuwe codes, events en de Cloud Save-herinnering blijven Premium. (Open vraag van deel 1 beantwoord.)
+- Bij een update moet er altijd een **popup** komen, zodat iedereen de juiste versie heeft.
+- Versie onderaan het Profiel, zodat bij problemen duidelijk is welke versie iemand heeft.
+
+**Gedaan:**
+- `src/components/update-prompt.tsx` (in `_layout`): popup bij elke app-start zolang
+  `latestVersion` (remote-content) nieuwer is → "Bijwerken" (opent Play Store / App Store) of "Later".
+  Daarnaast: nieuwe `eas update` wordt gedownload → popup "Nu herstarten". Niet op web/dev.
+- `src/constants/store.ts`: Play Store-link (package), `IOS_APP_STORE_ID` nog leeg (zie 📌-lijst).
+- Meldingen: bij de eerste start wordt één keer om toestemming gevraagd (ook gratis gebruikers);
+  achtergrondtaak draait altijd (met toestemming); updatemelding zonder Premium.
+- Pagina Meldingen: bovenaan voor iedereen "🔄 updatemelding staat altijd aan (gratis)"; daaronder
+  met Premium aan/uit-schakelaars voor Nieuwe codes, Start van een nieuw event, Wekelijkse Cloud
+  Save-herinnering; zonder Premium een Premium-slot. Op web alleen uitleg (geen meldingen op web).
+- Profiel: onderaan gecentreerd "Petit Pocket · Versie 1.0.0 · android/ios/web · update xxxxxxxx"
+  (of "ingebouwd" als er nog geen eas update is binnengekomen); selecteerbaar om te kopiëren.
+- Teksten in 6 talen. tsc + web-export OK. Popup/meldingen niet op een toestel getest (alleen native).
 
 ## 2026-12-15 — Gewassen per soort met varianten en marktprijs (sessie 2, deel 2)
 
@@ -44,7 +70,7 @@ elkaar, afvinkbaar, met verkoopprijs en marktprijs (bron: gameta.gg/petit-planet
 - Nieuwe vertaallijst `scripts/gameta/translations/crop-variants.txt` (kwaliteiten, kroonnamen, Stock).
 - Gecontroleerd: tsc, web-export, Playwright (groep Tomaat open, detail Nevelkroon).
 
-**Open:** nog steeds de vraag of alle meldingen Premium blijven (nu wel).
+**Open:** ~~vraag of alle meldingen Premium blijven~~ — beantwoord in deel 3.
 
 ## 2026-12-15 — Premium-blok op Home (sessie 2, deel 1)
 
