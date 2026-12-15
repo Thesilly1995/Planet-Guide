@@ -4,10 +4,10 @@ import { cropsCollection } from './crops';
 import { fishCollection } from './fish';
 import { furnitureCollection } from './furniture';
 import { insectsCollection } from './insects';
+import { materialsCollection } from './materials';
 import { recipesCollection } from './recipes';
 import { seashoreCollection } from './seashore';
 import { vignettesCollection } from './vignettes';
-import { woodStoneCollection } from './wood-stone';
 
 /**
  * Alle collecties in weergavevolgorde. Vignettes en Recepten hebben een
@@ -18,7 +18,7 @@ export const COLLECTIONS: CollectionDef[] = [
   insectsCollection,
   seashoreCollection,
   cropsCollection,
-  woodStoneCollection,
+  materialsCollection,
   furnitureCollection,
   vignettesCollection,
   recipesCollection,
