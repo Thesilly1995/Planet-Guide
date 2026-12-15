@@ -20,6 +20,7 @@ Expo/React Native-API's gebruikt. Native tabs komen op SDK 57 nog uit
 - Communiceer met de gebruiker in het Nederlands.
 - Packages toevoegen: `npx expo install <pkg>`. Uitzonderingen (te nieuwe peer-deps):
   `react-native-purchases@^10`, `react-native-google-mobile-ads@16` — zelfde als Heartopedia.
+- Nieuwe native packages (bv. expo-image-picker) vragen een nieuwe `eas build`; meld dat aan Silvana.
 - Controleren voor je klaar bent: `npx tsc --noEmit` en `npx expo export -p web`.
 - Elke taal volledig vertaald (besluit 2026-12-15): ook namen van meubels/vignettes; geen Engels
   laten staan in nl/es/pt/fr/de. Officiële game-namen (via gameta) waar beschikbaar.

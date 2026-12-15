@@ -1,5 +1,5 @@
 {
-  "updated": { "nl": "14 december 2026", "en": "December 14, 2026" },
+  "updated": { "nl": "15 december 2026", "en": "December 15, 2026" },
   "intro": {
     "nl": "Petit Pocket is een onofficiële, door fans gemaakte gids voor de mobiele game Petit Planet. De app is niet gemaakt door, en niet verbonden aan, de officiële ontwikkelaars of uitgevers van Petit Planet.",
     "en": "Petit Pocket is an unofficial, fan-made guide for the mobile game Petit Planet. The app is not made by, and not affiliated with, the official developers or publishers of Petit Planet."
@@ -14,6 +14,7 @@
         "Advertenties (alleen zonder Premium): advertentie-ID en apparaatgegevens, verzameld door Google AdMob — om (gepersonaliseerde) advertenties te tonen. Op iOS wordt hier eerst toestemming voor gevraagd; weiger je, dan krijg je niet-gepersonaliseerde advertenties.",
         "Premium-abonnement: aankopen lopen via de App Store / Google Play; RevenueCat verwerkt een anonieme gebruikers-ID en je aankoopstatus om Premium te activeren. Wij zien geen betaalgegevens."
       ] },
+      { "title": "Spelerkaart op je profiel", "paragraphs": ["De spelerkaart op je profiel (foto van je personage, naam, planeetnaam en UID) wordt alleen op je toestel bewaard. Die wordt niet naar ons of naar Cloud Save verstuurd. De app vraagt alleen toegang tot je foto's als je zelf een foto kiest."] },
       { "title": "Meldingen", "paragraphs": ["Meldingen (nieuwe codes, nieuwe events, app-updates en de wekelijkse Cloud Save-herinnering) zijn optioneel en staan standaard uit. Ze worden volledig op je toestel aangemaakt: de app haalt daarvoor alleen het openbare bestand met codes en events op van GitHub. Er wordt geen push-token of ander gegeven naar ons verstuurd. Je zet ze aan en uit via Profiel → Meldingen of in de instellingen van je telefoon."] },
       { "title": "Wie heeft toegang tot deze gegevens", "bullets": [
         "Supabase (database/authenticatie) — host je account en je online voortgang. Zie supabase.com/privacy.",
@@ -34,6 +35,7 @@
         "Ads (non-Premium only): advertising ID and device data, collected by Google AdMob — to show (personalized) ads. On iOS you are asked for permission first; if you decline, you get non-personalized ads.",
         "Premium subscription: purchases go through the App Store / Google Play; RevenueCat processes an anonymous user ID and your purchase status to activate Premium. We never see payment details."
       ] },
+      { "title": "Player card on your profile", "paragraphs": ["The player card on your profile (photo of your character, name, planet name and UID) is only stored on your device. It is not sent to us or to Cloud Save. The app only asks for access to your photos when you choose a photo yourself."] },
       { "title": "Notifications", "paragraphs": ["Notifications (new codes, new events, app updates and the weekly Cloud Save reminder) are optional and off by default. They are created entirely on your device: for this the app only downloads the public file with codes and events from GitHub. No push token or other data is sent to us. You can turn them on and off via Profile → Notifications or in your phone settings."] },
       { "title": "Who has access to this data", "bullets": [
         "Supabase (database/authentication) — hosts your account and online progress. See supabase.com/privacy.",

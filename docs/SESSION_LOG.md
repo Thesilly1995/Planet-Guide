@@ -28,6 +28,26 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Spelerkaart op Profiel + event-melding weg (sessie 2, deel 13)
+
+**Wensen Silvana:**
+- Boven "Totale voortgang" op Profiel een stuk waar spelers een **foto van hun personage** uploaden,
+  plus hun **naam**, **planeetnaam** en **UID** (kopieerbaar).
+- De Premium-melding "Start van een nieuw event" mag ook weg (antwoord op vraag deel 12).
+
+**Gedaan:**
+- `src/components/player-card.tsx` ("🧑‍🌾 Mijn personage", bovenaan Profiel): ronde foto (tik = kiezen
+  uit galerij, vierkant bijsnijden; wordt verkleind tot 320 px JPEG en als data-URI bewaard), velden
+  Naam / Planeet / UID, knop 📋 kopieert de UID (✓ als gekopieerd), "Foto verwijderen".
+  Alles **alleen lokaal** (`PLAYER_PROFILE_KEY`), niet in Cloud Save. Teksten in 6 talen.
+- Nieuwe packages: `expo-image-picker`, `expo-image-manipulator` (+ plugin in `app.json` met
+  NL-uitleg voor fototoegang, camera/microfoon uit). → **Native wijziging: nieuwe `eas build` nodig**
+  (een `eas update` is niet genoeg); Silvana moet na `git pull` ook `npm install` doen.
+- Privacybeleid: nieuwe sectie "Spelerkaart op je profiel" (alleen lokaal), datum 15-12-2026, HTML herbouwd.
+- Meldingen: schakelaar "Start van een nieuw event" weg en event-meldingen altijd uit in de code;
+  Premium-teksten/perks zeggen nu "nieuwe codes en wekelijkse Cloud Save-herinnering" (6 talen).
+- Getest op web met Playwright: invullen, foto kiezen, UID kopiëren, blijft bewaard na herladen.
+
 ## 2026-12-15 — Home: Events weg, Buren erbij; "App-info" (sessie 2, deel 12)
 
 **Besluiten Silvana:**
@@ -38,7 +58,7 @@ De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
 **Let op / open:**
 - `remote-content.json` en de code voor events (en de Premium-melding "Start van een nieuw event")
-  zijn bewust blijven staan, zodat events later terug kunnen. Gevraagd of de event-melding ook weg moet.
+  zijn bewust blijven staan, zodat events later terug kunnen. Event-melding: weg (deel 13).
 - Volgorde Home nu: update-kaart, Mededeling, Buren, Codes, Premium.
 
 ## 2026-12-15 — Meubels en vignettes ook in het Nederlands (sessie 2, deel 11)
