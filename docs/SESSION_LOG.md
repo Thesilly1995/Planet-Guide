@@ -28,6 +28,17 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Verjaardagskalender ook op Home (sessie 2, deel 18)
+
+**Wens Silvana:** de verjaardagskalender ook onder "Buren" op het Homescherm; hij blijft ook in de tab
+Agenda staan (2 plekken).
+
+**Gedaan:** kalender verhuisd naar een eigen component `src/components/birthday-calendar.tsx`
+(`BirthdayCalendar`, + `birthdaysInMonth`), gebruikt in de Home-kaart Buren (onder "Volgende verjaardag",
+met ‹ › bladeren) en in `buren.tsx` (tab Agenda). De Home-kaart is niet meer als geheel aantikbaar; de link
+"Alle buren en verjaardagen ›" opent het burenscherm. Getest op web. `eas update` is genoeg (de foto-functie
+vraagt nog steeds één nieuwe `eas build`).
+
 ## 2026-12-15 — Buren, verjaardagsagenda en verjaardagsmelding (sessie 2, deel 17)
 
 **Wens Silvana:** alle buren van https://gameta.gg/petit-planet/neighbors/ in de app: naam, verjaardag,

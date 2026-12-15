@@ -3,6 +3,7 @@ import { type Href, Link, router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { BirthdayCalendar } from '@/components/birthday-calendar';
 import { Card } from '@/components/card';
 import { NEIGHBOURS } from '@/data/neighbours';
 import { formatBirthday, upcomingBirthdays } from '@/lib/birthdays';
@@ -67,21 +68,24 @@ export default function HomeTab() {
         ) : null}
 
         {/* Events-kaart weggehaald (besluit Silvana 2026-12-15); remote-content kan nog wel events bevatten. */}
-        <Pressable onPress={() => router.push('/buren')} accessibilityRole="button" accessibilityLabel={t.neighbours.open}>
-          <Card title={`🏡 ${t.home.neighbours}`}>
-            <Text style={styles.body}>
-              {birthdaysToday.length > 0
-                ? t.neighbours.todayBirthday(birthdaysToday.map((b) => b.neighbour.name).join(', '))
-                : t.neighbours.nextBirthday(
-                    nextBirthday.neighbour.name,
-                    `${formatBirthday(language, nextBirthday.neighbour.birthday)} · ${
-                      nextBirthday.days === 1 ? t.neighbours.tomorrow : t.neighbours.inDays(nextBirthday.days)
-                    }`
-                  )}
-            </Text>
+        <Card title={`🏡 ${t.home.neighbours}`}>
+          <Text style={styles.body}>
+            {birthdaysToday.length > 0
+              ? t.neighbours.todayBirthday(birthdaysToday.map((b) => b.neighbour.name).join(', '))
+              : t.neighbours.nextBirthday(
+                  nextBirthday.neighbour.name,
+                  `${formatBirthday(language, nextBirthday.neighbour.birthday)} · ${
+                    nextBirthday.days === 1 ? t.neighbours.tomorrow : t.neighbours.inDays(nextBirthday.days)
+                  }`
+                )}
+          </Text>
+          <View style={styles.calendar}>
+            <BirthdayCalendar />
+          </View>
+          <Pressable onPress={() => router.push('/buren')} accessibilityRole="button" hitSlop={6}>
             <Text style={styles.link}>{t.neighbours.open}</Text>
-          </Card>
-        </Pressable>
+          </Pressable>
+        </Card>
 
         <Pressable onPress={() => router.push('/codes')} accessibilityRole="button" accessibilityLabel={t.codes.open}>
           <Card title={`🎁 ${t.home.codes}`}>
@@ -146,6 +150,7 @@ function makeStyles(c: ThemeColors) {
     chevron: { fontSize: 22, color: c.inkSoft, fontWeight: '600' },
     lock: { fontSize: 15, opacity: 0.7 },
     unlock: { paddingTop: 4, paddingBottom: 10 },
+    calendar: { marginTop: 12 },
     link: { color: c.accentDark, fontWeight: '700', fontSize: 13 },
   });
 }
