@@ -28,6 +28,13 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — npm audit-meldingen (sessie 2, deel 16)
+
+Na `npm install` meldt npm "6 vulnerabilities (3 moderate, 3 high)". Gecontroleerd: het gaat om
+`decode-uri-component` (via expo-router → query-string) en `minimatch` (via expo → @expo/fingerprint),
+diep in Expo zelf. **Niet `npm audit fix --force` draaien**: dat zet Expo-pakketten op verkeerde versies
+en breekt de app. Negeren; het lost zich op met Expo-updates.
+
 ## 2026-12-15 — Niveaus op de spelerkaart (sessie 2, deel 15)
 
 **Wens Silvana:** onder naam/planeet/UID op Profiel de levels van de 3 hobby's en de boom invullen:
