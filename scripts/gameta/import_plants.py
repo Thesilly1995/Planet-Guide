@@ -159,6 +159,16 @@ HINT = {
 }
 
 
+CROWN_TIP = {
+    'en': '👑 Coloured dots = put plants in those colours around the crop for a better chance of that crown (long-press for details).',
+    'nl': '👑 Gekleurde stipjes = zet planten in die kleuren eromheen voor meer kans op die kroon (houd ingedrukt voor details).',
+    'es': '👑 Puntos de color = pon plantas de esos colores alrededor del cultivo para tener más probabilidad de esa corona (mantén pulsado para ver detalles).',
+    'pt': '👑 Pontos coloridos = coloque plantas dessas cores em volta da plantação para ter mais chance dessa coroa (toque e segure para ver detalhes).',
+    'fr': '👑 Points de couleur = place des plantes de ces couleurs autour de la culture pour avoir plus de chances d’obtenir cette couronne (appui long pour les détails).',
+    'de': '👑 Farbige Punkte = setze Pflanzen in diesen Farben um die Feldfrucht, um die Chance auf diese Krone zu erhöhen (lange drücken für Details).',
+}
+
+
 def plant_loc(name):
     if name in FLOWER_PARTS:
         col, sp = FLOWER_PARTS[name]
@@ -349,6 +359,9 @@ export const cropsCollection: CollectionDef = {{
   ],
   groups: [
 {chr(10).join(groups)}
+  ],
+  tips: [
+    {{ subs: ['gewassen'], text: {js_loc(CROWN_TIP)} }},
   ],
   links: [
     {{ href: '/kweken', icon: '🧬', subs: ['bloemen'], label: {{ en: 'Flower breeding', nl: 'Bloemen kweken', es: 'Cruzar flores', pt: 'Cruzar flores', fr: 'Croiser des fleurs', de: 'Blumen kreuzen' }} }},

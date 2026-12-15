@@ -240,6 +240,13 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
       <View style={styles.listHeader}>
         <ProgressBar value={done} total={subItems.length} color={collection.gradient[1]} />
         <Text style={styles.hint}>{t.collections.hint}</Text>
+        {collection.tips
+          ?.filter((tip) => !tip.subs || sub === ALL_SUBS || tip.subs.includes(sub))
+          .map((tip, i) => (
+            <View key={i} style={styles.tipCard}>
+              <Text style={styles.tipText}>{tr(tip.text, language)}</Text>
+            </View>
+          ))}
         {collection.links
           ?.filter((l) => !l.subs || sub === ALL_SUBS || l.subs.includes(sub))
           .map((l) => (
@@ -554,6 +561,15 @@ function makeStyles(c: ThemeColors) {
     list: { padding: 16, gap: 10 },
     listHeader: { gap: 6, marginBottom: 4 },
     hint: { fontSize: 11, color: c.inkSoft, textAlign: 'center' },
+    tipCard: {
+      backgroundColor: c.noteBg,
+      borderRadius: 12,
+      paddingVertical: 8,
+      paddingHorizontal: 12,
+      borderWidth: 1,
+      borderColor: c.noteBorder,
+    },
+    tipText: { fontSize: 12, color: c.noteText, lineHeight: 17 },
     row: { gap: 10 },
     groupRow: { flexDirection: 'row', gap: 10 },
     card: {
