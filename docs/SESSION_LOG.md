@@ -24,6 +24,12 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 5. RevenueCat-producten (€ 3/maand, € 30/jaar) en AdMob-ID's koppelen (zie setup-docs).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-14 — Afsluiting sessie 1 (deel 25)
+
+- Silvana: `git stash` + `git pull` + `npm install` gelukt, alles klopt. Morgen verder.
+- Volgende keer mogelijk: collecties Hout & steen, Meubels en Vignettes vullen; layoutfeedback uit
+  de browser verwerken. Zie ook de lijst 📌 Onthouden voor later.
+
 ## 2026-12-14 — `git pull` geblokkeerd door lokale app.json (sessie 1, deel 24)
 
 - Silvana's `git pull` faalde: lokale wijzigingen in `app.json` (door `eas build` toegevoegd) zouden
