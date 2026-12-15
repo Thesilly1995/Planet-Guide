@@ -80,5 +80,7 @@ export interface CollectionDef {
   groups?: CollectionGroup[];
   /** Knoppen naar een extra scherm (bv. bloemen kweken), getoond boven de lijst. */
   links?: CollectionLink[];
+  /** Korte uitlegregels boven de lijst, bv. wat de kleurstipjes bij gewassen betekenen. */
+  tips?: { text: Localized; /** Alleen bij deze sub-tabs (en bij "Alles"). Leeg = altijd. */ subs?: string[] }[];
   items: CollectionItem[];
 }

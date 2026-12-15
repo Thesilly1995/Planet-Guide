@@ -28,6 +28,16 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Uitleg kleurstipjes bij gewassen (sessie 2, deel 4)
+
+- Silvana vroeg wat de gekleurde stipjes bij de kronen betekenen: de kleuren van de planten die je
+  om het gewas zet voor meer kans op die Radiant Crown (details via lang indrukken).
+- Op haar verzoek een uitlegregel boven de gewassenlijst: nieuw `CollectionDef.tips`
+  (`{ text, subs? }`, getoond als geel notitieblokje onder de hint, gefilterd per sub-tab zoals
+  `links`). Gewassen: "👑 Gekleurde stipjes = zet planten in die kleuren eromheen voor meer kans
+  op die kroon (houd ingedrukt voor details)." — in 6 talen, gegenereerd door `import_plants.py`.
+- Silvana merkt dat ze zelf meer over het spel leert door de app te bouwen. 🙂
+
 ## 2026-12-15 — Updatemelding gratis + update-popup + versie op Profiel (sessie 2, deel 3)
 
 **Besluiten Silvana:**
