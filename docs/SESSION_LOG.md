@@ -28,6 +28,19 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Home: Events weg, Buren erbij; "App-info" (sessie 2, deel 12)
+
+**Besluiten Silvana:**
+- Kaart **Events** van Home weg: ze weet nog niet hoe/of ze events wil bijhouden.
+- In plaats daarvan een kaart **Neighbours** (nl "Buren"); Silvana stuurt nog meer info over de inhoud.
+  Nu staat er een tijdelijke tekst "Binnenkort vind je hier alles over je buren."
+- Kopje "Over deze app" op Profiel heet nu **App-info** (6 talen).
+
+**Let op / open:**
+- `remote-content.json` en de code voor events (en de Premium-melding "Start van een nieuw event")
+  zijn bewust blijven staan, zodat events later terug kunnen. Gevraagd of de event-melding ook weg moet.
+- Volgorde Home nu: update-kaart, Mededeling, Buren, Codes, Premium.
+
 ## 2026-12-15 — Meubels en vignettes ook in het Nederlands (sessie 2, deel 11)
 
 **Besluit Silvana:** als iemand een taal kiest, moet álles in die taal zijn → meubels en vignettes
