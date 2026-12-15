@@ -41,6 +41,7 @@ Expo/React Native-API's gebruikt. Native tabs komen op SDK 57 nog uit
 - `src/lib/progress-data.ts` — datamodel + merge (per item wint nieuwste wijziging).
 - `src/i18n/strings.ts` — UI-teksten in nl/en/es/pt/fr/de.
 - `remote-content.json` — events/codes/mededeling zonder app-update (`docs/remote-content.md`).
+  Nieuwe codes komen er dagelijks automatisch in via `scripts/gameta/check_codes.py` (geplande taak).
 - `src/data/privacy-content.json` → `python3 scripts/build-privacy-html.py` → `public/privacy-policy.html`.
 - Naam/logo: weergavenaam "Petit Pocket" (`app.json` name + `appName` in strings). Slug
   `petit-planet-guide`, bundle id/package `com.thesilly1995.petitplanetguide` en scheme bewust

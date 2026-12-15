@@ -28,6 +28,23 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Dagelijkse automatische codecheck (sessie 2, deel 14)
+
+**Vraag Silvana:** codes komen binnen zonder `eas`, toch? Kan gameta elke 24 uur automatisch worden
+gecontroleerd op nieuwe codes, en de app dan meteen bijgewerkt?
+
+**Antwoord/gedaan:**
+- Ja: codes staan in `remote-content.json` op `main`; de app haalt dat zelf op (GitHub cachet ±5 min).
+  Geen `eas update` of build nodig.
+- Nieuw script `scripts/gameta/check_codes.py` (zie `docs/remote-content.md`). Regels: nieuwe codes
+  bovenaan met gameta-einddatum of `null`; Silvana's einddatums blijven staan; alleen `null` wordt
+  aangevuld; niets verwijderen (verlopen gaat vanzelf); geen `reward`. Bij een onverwachte pagina
+  (minder dan 3 codes) wordt niets gewijzigd. Getest: nu 16/16 gelijk, en een testwijziging werkte.
+- Geplande taak **"Petit Pocket: dagelijkse codecheck"** (`trig_01UPH22NKA5UFwtNFc99pkGF`): elke dag
+  11:41 Nederlandse tijd, nieuwe sessie; bij nieuwe codes commit + PR + merge naar `main` en een
+  pushmelding. Bij geen nieuwe codes gebeurt er niets. Beheren/uitzetten:
+  https://claude.ai/code/routines/trig_01UPH22NKA5UFwtNFc99pkGF
+
 ## 2026-12-15 — Spelerkaart op Profiel + event-melding weg (sessie 2, deel 13)
 
 **Wensen Silvana:**
