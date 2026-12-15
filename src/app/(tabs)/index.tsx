@@ -1,12 +1,10 @@
 import Constants from 'expo-constants';
-import { Link, router } from 'expo-router';
+import { type Href, Link, router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Card } from '@/components/card';
-import { CollectionRow } from '@/components/collection-row';
 import { DisclaimerBox } from '@/components/disclaimer-box';
-import { PremiumLock } from '@/components/premium-lock';
 import { ProgressBar } from '@/components/progress-bar';
 import { ScreenHeader } from '@/components/screen-header';
 import { type ThemeColors, useColors } from '@/constants/colors';
@@ -25,7 +23,7 @@ export default function HomeTab() {
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { language, t } = useLanguage();
   const remote = useRemoteContent();
-  const { stats, done, total } = useCollectionStats();
+  const { done, total } = useCollectionStats();
   const bottomSpace = useBottomSpace();
   const { codes, open } = useCodes();
   const { premium } = usePremium();
@@ -35,8 +33,20 @@ export default function HomeTab() {
   const events = remote.events.filter((e) => isEventActive(e));
   const formatDate = (iso: string) => new Date(iso).toLocaleDateString(language, { day: 'numeric', month: 'long' });
 
-  // Op Home de drie collecties waar je het verst mee bent (of de eerste drie).
-  const topStats = [...stats].sort((a, b) => b.done - a.done).slice(0, 3);
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  // Premium-blok: zonder Premium leidt elke rij naar het Premium-scherm.
+  const features = [
+    { key: 'breeding', icon: '🌸', title: t.breeding.title, text: t.premium.featBreeding, href: '/kweken' },
+    { key: 'cloud', icon: '☁️', title: t.account.title, text: t.premium.featCloud, href: '/account' },
+    { key: 'notifications', icon: '🔔', title: t.notifications.title, text: t.premium.featNotifications, href: '/meldingen' },
+    {
+      key: 'progress',
+      icon: '📈',
+      title: t.premium.featProgress,
+      text: premium ? `${t.collections.progress(done, total)} · ${pct}%` : t.premium.featProgressText,
+      href: '/collecties',
+    },
+  ];
 
   return (
     <View style={styles.screen}>
@@ -77,23 +87,36 @@ export default function HomeTab() {
           </Card>
         </Pressable>
 
-        {premium ? (
-          <Card title={`📈 ${t.home.progress}`}>
-            <View style={styles.overallRow}>
-              <Text style={styles.overallNumber}>{t.collections.progress(done, total)}</Text>
-              <Link href="/collecties" style={styles.link}>
-                {t.home.seeAll}
-              </Link>
-            </View>
-            <ProgressBar value={done} total={total} />
-          </Card>
-        ) : (
-          <PremiumLock title={`📈 ${t.home.progress}`} text={t.premium.lockedProgress} />
-        )}
-
-        {topStats.map((s) => (
-          <CollectionRow key={s.collection.id} stat={s} />
-        ))}
+        <Text style={styles.section}>{`✨ ${t.premium.section}`}</Text>
+        <Card style={styles.featureCard}>
+          {features.map((f, i) => (
+            <Pressable
+              key={f.key}
+              onPress={() => router.push((premium ? f.href : '/premium') as Href)}
+              accessibilityRole="button"
+              accessibilityLabel={f.title}
+              style={[styles.featureRow, i > 0 && styles.featureDivider]}>
+              <View style={styles.featureIcon}>
+                <Text style={styles.featureEmoji}>{f.icon}</Text>
+              </View>
+              <View style={styles.featureText}>
+                <Text style={styles.itemTitle}>{f.title}</Text>
+                <Text style={styles.muted}>{f.text}</Text>
+                {f.key === 'progress' && premium ? (
+                  <View style={styles.featureProgress}>
+                    <ProgressBar value={done} total={total} />
+                  </View>
+                ) : null}
+              </View>
+              {premium ? <Text style={styles.chevron}>›</Text> : <Text style={styles.lock}>🔒</Text>}
+            </Pressable>
+          ))}
+          {!premium ? (
+            <Link href="/premium" style={[styles.link, styles.unlock]}>
+              {t.premium.unlock}
+            </Link>
+          ) : null}
+        </Card>
 
         <DisclaimerBox text={t.disclaimer} />
       </ScrollView>
@@ -109,8 +132,17 @@ function makeStyles(c: ThemeColors) {
     muted: { fontSize: 13, color: c.inkSoft, fontWeight: '400' },
     listItem: { gap: 2 },
     itemTitle: { fontSize: 15, fontWeight: '700', color: c.ink },
-    overallRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
-    overallNumber: { fontSize: 22, fontWeight: '800', color: c.ink },
+    section: { fontSize: 13, fontWeight: '800', color: c.inkSoft, textTransform: 'uppercase', marginTop: 8, marginLeft: 4 },
+    featureCard: { gap: 0, paddingVertical: 6 },
+    featureRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
+    featureDivider: { borderTopWidth: 1, borderTopColor: c.line },
+    featureIcon: { width: 40, height: 40, borderRadius: 12, backgroundColor: c.iconBg, alignItems: 'center', justifyContent: 'center' },
+    featureEmoji: { fontSize: 20 },
+    featureText: { flex: 1, gap: 2 },
+    featureProgress: { marginTop: 6 },
+    chevron: { fontSize: 22, color: c.inkSoft, fontWeight: '600' },
+    lock: { fontSize: 15, opacity: 0.7 },
+    unlock: { paddingTop: 4, paddingBottom: 10 },
     link: { color: c.accentDark, fontWeight: '700', fontSize: 13 },
   });
 }

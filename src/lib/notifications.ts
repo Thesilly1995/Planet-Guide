@@ -124,8 +124,9 @@ async function scheduleEventStarts(remote: RemoteContent, enabled: boolean, lang
  * alleen als gezien markeren — de gebruiker ziet het dan al op Home.
  */
 async function checkRemote(remote: RemoteContent, notify: boolean) {
-  const settings = await loadNotifySettings();
   const state = await loadState();
+  // Meldingen zijn een Premium-functie: zonder Premium alleen als gezien markeren.
+  const settings = state.premium ? await loadNotifySettings() : DEFAULT_NOTIFY;
   const lang = state.language;
   const t = STRINGS[lang].notifications;
   const canNotify = notify && (await hasPermission());
@@ -172,8 +173,7 @@ TaskManager.defineTask(TASK, async () => {
 });
 
 /**
- * Brengt alles in lijn met de instellingen: achtergrondtaak aan/uit, wekelijkse herinnering
- * (alleen met Premium), event-starts inplannen, en huidige codes/events als gezien markeren.
+ * Brengt alles in lijn met de instellingen (alleen met Premium): achtergrondtaak aan/uit, wekelijkse herinnering, event-starts inplannen, en huidige codes/events als gezien markeren.
  */
 export async function applyNotifications(opts: {
   settings: NotifySettings;
@@ -181,7 +181,9 @@ export async function applyNotifications(opts: {
   language: Language;
   remote: RemoteContent | null;
 }) {
-  const { settings, premium, language, remote } = opts;
+  const { premium, language, remote } = opts;
+  // Meldingen zijn een Premium-functie: zonder Premium staat alles uit (instellingen blijven bewaard).
+  const settings = premium ? opts.settings : DEFAULT_NOTIFY;
   const state = await loadState();
   await saveState({ ...state, language, premium });
   const permitted = await hasPermission();
@@ -192,7 +194,7 @@ export async function applyNotifications(opts: {
   if (!needsTask && registered) await BackgroundTask.unregisterTaskAsync(TASK);
 
   await Notifications.cancelScheduledNotificationAsync(REMINDER_ID);
-  if (permitted && premium && settings.cloudReminder) {
+  if (permitted && settings.cloudReminder) {
     const t = STRINGS[language].notifications;
     await Notifications.scheduleNotificationAsync({
       identifier: REMINDER_ID,

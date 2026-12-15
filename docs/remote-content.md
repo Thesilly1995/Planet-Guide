@@ -45,7 +45,7 @@ Teksten zijn "Localized": `en` is verplicht, `nl`/`es`/`pt`/`fr`/`de` optioneel
 - `latestVersion`: de nieuwste app-versie in de stores (bv. `"1.1.0"`). Zet deze pas hoger
   nadat een nieuwe versie écht in de App Store/Google Play staat: oudere apps tonen dan op Home
   "Nieuwe versie" en sturen (als de gebruiker dat aan heeft) een melding.
-- Nieuwe codes en events worden (als de gebruiker dat aan heeft) automatisch gemeld: de app
+- Nieuwe codes en events worden (met Premium, als de gebruiker dat aan heeft) automatisch gemeld: de app
   kijkt een paar keer per dag op de achtergrond. Een event met een `start` in de toekomst wordt
   vooraf ingepland en gemeld op de starttijd.
 - `reward` is optioneel (weglaten als de beloning onbekend is). Plak codes zonder onzichtbare
