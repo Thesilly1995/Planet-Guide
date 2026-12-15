@@ -44,7 +44,7 @@ export default function NotificationsScreen() {
             ) : (
               <Card>
                 <Text style={styles.muted}>{t.notifications.intro}</Text>
-                {(['codes', 'cloudReminder'] as const).map((key) => (
+                {(['codes', 'birthdays', 'cloudReminder'] as const).map((key) => (
                   <View key={key} style={styles.switchRow}>
                     <Text style={[styles.body, styles.switchLabel]}>{t.notifications[key]}</Text>
                     <Switch

@@ -35,8 +35,10 @@ Expo/React Native-API's gebruikt. Native tabs komen op SDK 57 nog uit
 ## Structuur
 
 - `src/app/` — routes. `(tabs)/`: Home, Collecties, Vignettes, Recepten, Profiel (Android: max 5 tabs).
-  `collectie/[id]` (generiek collectiescherm), `kweken` (kweekbomen bloemen), `codes` (alle codes), `meldingen` (meldingsinstellingen; updatemelding gratis/altijd aan, rest Premium), `feedback` (openbare feedback, SQL in `supabase/feedback.sql`), `account` (Cloud Save), `premium`, `privacy`.
+  `collectie/[id]` (generiek collectiescherm), `kweken` (kweekbomen bloemen), `codes` (alle codes), `buren` (buren + verjaardagsagenda; vriendschapslevel = voortgang onder collectie-id `buren`), `meldingen` (meldingsinstellingen; updatemelding gratis/altijd aan, rest Premium), `feedback` (openbare feedback, SQL in `supabase/feedback.sql`), `account` (Cloud Save), `premium`, `privacy`.
 - `src/data/collections/` — één bestand per collectie; registry in `index.ts`.
+- `src/data/neighbours.ts` — gegenereerd door `scripts/gameta/import_neighbours.py` (nl via
+  `translations/neighbours-nl.txt`; "Luca Arbor" en eigennamen nooit vertalen).
 - `src/hooks/use-progress.tsx` — alle voortgang (één AsyncStorage-sleutel) + automatische sync.
 - `src/lib/progress-data.ts` — datamodel + merge (per item wint nieuwste wijziging).
 - `src/i18n/strings.ts` — UI-teksten in nl/en/es/pt/fr/de.
