@@ -17,8 +17,18 @@ interface PlayerProfile {
   name: string;
   planet: string;
   uid: string;
+  /** Levels van de 3 hobby's en de boom Luca Arbor (alleen cijfers, als tekst). */
+  levels: Record<LevelKey, string>;
 }
-const EMPTY: PlayerProfile = { photo: null, name: '', planet: '', uid: '' };
+type LevelKey = 'gardening' | 'delivery' | 'cooking' | 'arbor';
+const LEVELS: { key: LevelKey; emoji: string }[] = [
+  { key: 'gardening', emoji: '🌱' },
+  { key: 'delivery', emoji: '📦' },
+  { key: 'cooking', emoji: '🍳' },
+  { key: 'arbor', emoji: '🌳' },
+];
+const EMPTY_LEVELS: Record<LevelKey, string> = { gardening: '', delivery: '', cooking: '', arbor: '' };
+const EMPTY: PlayerProfile = { photo: null, name: '', planet: '', uid: '', levels: EMPTY_LEVELS };
 const PHOTO_SIZE = 320;
 
 /**
@@ -36,7 +46,11 @@ export function PlayerCard() {
 
   useEffect(() => {
     AsyncStorage.getItem(PLAYER_PROFILE_KEY)
-      .then((raw) => raw && setProfile({ ...EMPTY, ...JSON.parse(raw) }))
+      .then((raw) => {
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        setProfile({ ...EMPTY, ...saved, levels: { ...EMPTY_LEVELS, ...saved.levels } });
+      })
       .catch(() => {})
       .finally(() => {
         loaded.current = true;
@@ -137,6 +151,27 @@ export function PlayerCard() {
           </View>
         </View>
       </View>
+      <Text style={styles.sectionLabel}>{p.levels}</Text>
+      <View style={styles.levelGrid}>
+        {LEVELS.map(({ key, emoji }) => (
+          <View key={key} style={styles.levelItem}>
+            <Text style={styles.levelEmoji}>{emoji}</Text>
+            <Text style={styles.levelName} numberOfLines={1}>
+              {p[key]}
+            </Text>
+            <TextInput
+              style={[styles.input, styles.levelInput]}
+              value={profile.levels[key]}
+              onChangeText={(v) => update({ levels: { ...profile.levels, [key]: v.replace(/[^0-9]/g, '') } })}
+              placeholder="–"
+              placeholderTextColor={colors.inkSoft}
+              keyboardType="number-pad"
+              maxLength={3}
+              accessibilityLabel={`${p[key]} ${p.levels}`}
+            />
+          </View>
+        ))}
+      </View>
       <Text style={styles.small}>{p.local}</Text>
     </Card>
   );
@@ -176,6 +211,20 @@ function makeStyles(c: ThemeColors) {
     copyBtnDisabled: { opacity: 0.4 },
     copyText: { color: '#FFFFFF', fontWeight: '700', fontSize: 16 },
     link: { color: c.accentDark, fontWeight: '700', fontSize: 12, textAlign: 'center' },
+    sectionLabel: { fontSize: 12, fontWeight: '700', color: c.inkSoft, marginTop: 12, marginBottom: 6 },
+    levelGrid: { gap: 6, marginBottom: 8 },
+    levelItem: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      backgroundColor: c.surfaceSoft,
+      borderRadius: 12,
+      paddingHorizontal: 8,
+      paddingVertical: 6,
+    },
+    levelEmoji: { fontSize: 18 },
+    levelName: { flex: 1, minWidth: 0, fontSize: 13, fontWeight: '600', color: c.ink },
+    levelInput: { width: 48, textAlign: 'center', paddingHorizontal: 4, backgroundColor: c.card },
     small: { fontSize: 11, color: c.inkSoft, textAlign: 'center' },
   });
 }

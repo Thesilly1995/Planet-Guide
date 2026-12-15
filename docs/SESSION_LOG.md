@@ -28,6 +28,23 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — Niveaus op de spelerkaart (sessie 2, deel 15)
+
+**Wens Silvana:** onder naam/planeet/UID op Profiel de levels van de 3 hobby's en de boom invullen:
+Tuinieren, Bezorging, Koken en Luca Arbor Groei. "Luca Arbor" is een naam en wordt **niet vertaald**
+(ook al gebruikt gameta in de/fr/es/pt "Luca-Baum"/"Arbre de Luca" e.d.).
+
+**Gedaan:**
+- `player-card.tsx`: blok "Niveaus" met 4 rijen (🌱 Tuinieren, 📦 Bezorging, 🍳 Koken, 🌳 Luca Arbor Groei),
+  elk een klein cijferveld (max 3 cijfers, alleen cijfers). Opgeslagen in `levels` binnen
+  `PLAYER_PROFILE_KEY` (alleen lokaal, oude opgeslagen kaarten blijven werken).
+- Vertalingen: en Gardening/Delivery/Cooking/Luca Arbor Growth; es Jardinería/Reparto/Cocina/
+  Crecimiento de Luca Arbor; pt Jardinagem/Entregas/Culinária/Crescimento da Luca Arbor; fr Jardinage/
+  Livraison/Cuisine/Croissance de Luca Arbor; de Gärtnern/Lieferung/Kochen/Luca Arbor Wachstum.
+  Officiële hobbynamen niet gevonden op gameta; aanpassen als Silvana de in-game namen weet.
+- Eerst 2 kolommen geprobeerd, te krap op een telefoon → 4 volle rijen. Getest op web (opslaan na herladen).
+- Geen nieuwe packages: `eas update` is genoeg (maar de foto-functie uit deel 13 vraagt nog een `eas build`).
+
 ## 2026-12-15 — Dagelijkse automatische codecheck (sessie 2, deel 14)
 
 **Vraag Silvana:** codes komen binnen zonder `eas`, toch? Kan gameta elke 24 uur automatisch worden
