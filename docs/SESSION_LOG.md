@@ -28,6 +28,22 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-15 — "Hout & steen" wordt "Materialen" (sessie 2, deel 5)
+
+**Wens Silvana:** catalogus Hout & steen aanpassen naar **Materialen**, met alles van
+gameta.gg/petit-planet/materials/; alleen **naam** en **waar/hoe te vinden** noteren.
+
+**Gedaan:**
+- `wood-stone.ts` → `src/data/collections/materials.ts`, id `hout-steen` → `materialen` (mocht nog:
+  de collectie was leeg, dus geen voortgang verloren). Titel Materialen in 6 talen.
+- 16 materialen in 4 sub-tabs: Hout hakken (9: o.a. Gebroken hout, Ginkgohout, Sparrenhout,
+  Bamboestam, Cactusvezel), Mijnbouw (4: Steen, Kwarts, IJzererts, Goudvloederts), Strand (2:
+  Gebroken schelp, Koraaltak), Overig (1: Boomhars uit reisverrassingsdozen).
+- Per item detailregel "Waar te vinden" (lang indrukken); gameta's "(Chance)" = "(soms)".
+  Geen prijzen/meubelaantallen (op verzoek alleen naam + vindplaats). Handgeschreven bestand
+  (geen script), Engelse namen van gameta, andere talen eigen vertalingen.
+- tsc + web-export + Playwright (detail Kwarts) OK.
+
 ## 2026-12-15 — Uitleg kleurstipjes bij gewassen (sessie 2, deel 4)
 
 - Silvana vroeg wat de gekleurde stipjes bij de kronen betekenen: de kleuren van de planten die je
