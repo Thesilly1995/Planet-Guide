@@ -8,7 +8,7 @@ Elke collectie staat in `src/data/collections/<naam>.ts`:
 | Insecten | `insects.ts` | `insecten` (sub-tabs per plek: `lucht`, `bomen`, `bloemen`, `struiken`, `grond`, `rotsen`, `gewassen`, `kliffen`) | Verzameld + 1–5 sterren |
 | Zeekust | `seashore.ts` | `zeekust` | Verzameld + 1–5 sterren |
 | Gewassen, bloemen & bomen | `crops.ts` (gegenereerd) | `gewassen` (sub-tabs `gewassen`, `wild`, `bloemen`, `bomen`; met groepen) | Verzameld |
-| Materialen (tot 2026-12-15 "Hout & steen") | `materials.ts` | `materialen` (sub-tabs `hout`, `mijnbouw`, `strand`, `overig`) | Verzameld |
+| Materialen (tot 2026-12-15 "Hout & steen") | `materials.ts` | `materialen` (sub-tabs `hout`, `mijnbouw` ("Mijnen"), `verzamelen`) | Verzameld |
 | Meubels | `furniture.ts` | `meubels` | In bezit |
 | Vignettes | `vignettes.ts` | `vignettes` | Geplaatst → Voltooid |
 | Recepten | `recipes.ts` | `recepten` | Gekookt |
