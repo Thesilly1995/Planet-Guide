@@ -30,6 +30,10 @@ const STAR_COUNT = 5;
 export function starsKey(collectionId: string) {
   return `${collectionId}:stars`;
 }
+/** Museumvinkje: eigen sleutel in de voortgang, 1 = al aan het museum gegeven. */
+export function museumKey(collectionId: string) {
+  return `${collectionId}:museum`;
+}
 const ALL_SUBS = '__all__';
 
 type GroupRow =
@@ -182,6 +186,14 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
     if (next !== 0 && getStatus(collection.id, itemId) === 0) setStatus(collection.id, itemId, doneStatus);
   };
 
+  const inMuseum = (itemId: string) => getStatus(museumKey(collection.id), itemId) > 0;
+  const toggleMuseum = (itemId: string) => {
+    const next = inMuseum(itemId) ? 0 : 1;
+    setStatus(museumKey(collection.id), itemId, next);
+    // Wie iets aan het museum geeft, heeft het gevangen: dan meteen als verzameld markeren.
+    if (next && getStatus(collection.id, itemId) === 0) setStatus(collection.id, itemId, doneStatus);
+  };
+
   const seasonText = (item: CollectionItem, short: boolean) => {
     if (!item.seasons) return null;
     if (item.seasons.length === 4) return t.seasons.all;
@@ -226,6 +238,15 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
         {item.price !== undefined && <Text style={styles.meta}>{`🪙 ${item.price}`}</Text>}
         {item.market && <Text style={styles.meta}>{`📈 ${item.market[0]}–${item.market[1]}`}</Text>}
         {collection.stars && <StarRow rating={starRating(item.id)} onToggle={(star) => toggleStar(item.id, star)} styles={styles} />}
+        {collection.museum && (
+          <MuseumToggle
+            on={inMuseum(item.id)}
+            onToggle={() => toggleMuseum(item.id)}
+            label={t.collections.museum}
+            a11y={t.collections.inMuseum}
+            styles={styles}
+          />
+        )}
         {s > 0 && (
           <View style={[styles.badge, isDone ? styles.badgeDone : styles.badgeStarted]}>
             <Text style={styles.badgeText}>{isDone ? '✓' : statusLabel(s)}</Text>
@@ -447,6 +468,19 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
                     <StarRow rating={starRating(detail.id)} onToggle={(star) => toggleStar(detail.id, star)} styles={styles} large />
                   </>
                 )}
+                {collection.museum && (
+                  <>
+                    <Text style={styles.sectionLabel}>{t.collections.museum}</Text>
+                    <MuseumToggle
+                      on={inMuseum(detail.id)}
+                      onToggle={() => toggleMuseum(detail.id)}
+                      label={t.collections.inMuseum}
+                      a11y={t.collections.inMuseum}
+                      styles={styles}
+                      large
+                    />
+                  </>
+                )}
                 <Text style={styles.sectionLabel}>{t.collections.status}</Text>
                 <View style={styles.statusRow}>
                   {Array.from({ length: statusCount }, (_, s) => {
@@ -470,6 +504,38 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
         </Pressable>
       </Modal>
     </View>
+  );
+}
+
+/** Vinkje "Museum" onder de sterren (vis, insect, kustwezen). */
+function MuseumToggle({
+  on,
+  onToggle,
+  label,
+  a11y,
+  styles,
+  large,
+}: {
+  on: boolean;
+  onToggle: () => void;
+  label: string;
+  a11y: string;
+  styles: ReturnType<typeof makeStyles>;
+  large?: boolean;
+}) {
+  return (
+    <Pressable
+      onPress={onToggle}
+      hitSlop={large ? 4 : 2}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: on }}
+      accessibilityLabel={a11y}
+      style={[styles.museum, large && styles.museumLarge, on && styles.museumOn]}>
+      <View style={[styles.museumBox, on && styles.museumBoxOn]}>{on ? <Text style={styles.museumCheck}>✓</Text> : null}</View>
+      <Text style={[styles.museumText, large && styles.museumTextLarge, on && styles.museumTextOn]} numberOfLines={1}>
+        {large ? `🏛️ ${label}` : label}
+      </Text>
+    </Pressable>
   );
 }
 
@@ -640,6 +706,34 @@ function makeStyles(c: ThemeColors) {
     groupCount: { fontSize: 12, fontWeight: '700', color: c.inkSoft },
     groupCountDone: { color: c.mint },
     starRow: { flexDirection: 'row', gap: 1 },
+    museum: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+      marginTop: 4,
+      paddingHorizontal: 7,
+      paddingVertical: 3,
+      borderRadius: 999,
+      borderWidth: 1,
+      borderColor: c.line,
+      alignSelf: 'center',
+    },
+    museumLarge: { alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 8 },
+    museumOn: { backgroundColor: c.doneBg, borderColor: c.doneBorder },
+    museumBox: {
+      width: 14,
+      height: 14,
+      borderRadius: 4,
+      borderWidth: 1.5,
+      borderColor: c.inkSoft,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    museumBoxOn: { backgroundColor: c.mint, borderColor: c.mint },
+    museumCheck: { color: '#FFFFFF', fontSize: 10, fontWeight: '900', lineHeight: 12 },
+    museumText: { fontSize: 11, fontWeight: '700', color: c.inkSoft },
+    museumTextLarge: { fontSize: 14 },
+    museumTextOn: { color: c.ink },
     star: { paddingHorizontal: 1 },
     starText: { fontSize: 15 },
     starRowLarge: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

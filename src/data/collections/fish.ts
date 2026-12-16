@@ -20,6 +20,7 @@ export const fishCollection: CollectionDef = {
   subTabsAreLocations: true,
   statuses: ['collected'],
   stars: true,
+  museum: true,
   items: [
     { id: 'calico-koi', name: { en: "Calico Koi", nl: "Calico-koi", es: "Koi calicó", pt: "Koi calicó", fr: "Koï calico", de: "Calico-Koi" }, sub: 'rivier', seasons: ['spring', 'summer', 'autumn', 'winter'], time: 'any', price: 35 },
     { id: 'grass-carp', name: { en: "Grass Carp", nl: "Graskarper", es: "Carpa herbívora", pt: "Carpa-capim", fr: "Carpe amour", de: "Graskarpfen" }, sub: 'rivier', seasons: ['spring', 'summer', 'autumn', 'winter'], time: 'any', price: 14 },
