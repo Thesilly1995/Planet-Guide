@@ -13,6 +13,7 @@ export const seashoreCollection: CollectionDef = {
   gradient: ['#8EC9FF', '#5CCBAF'],
   statuses: ['collected'],
   stars: true,
+  museum: true,
   items: [
     { id: 'pea-pebble-crab', name: { en: "Pea Pebble Crab", nl: "Erwtkiezelkrab", es: "Cangrejo guijarro guisante", pt: "Caranguejo-seixo-ervilha", fr: "Crabe galet petit-pois", de: "Erbsen-Kieselkrabbe" }, seasons: ['spring', 'summer'], time: 'any', price: 60 },
     { id: 'true-lobster', name: { en: "True Lobster", nl: "Echte kreeft", es: "Bogavante", pt: "Lavagante", fr: "Homard", de: "Hummer" }, seasons: ['spring', 'summer', 'autumn', 'winter'], time: 'any', price: 60 },

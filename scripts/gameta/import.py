@@ -88,6 +88,7 @@ fish = HEAD.format(n=len(d['fish']), what='vissen', cat='fish') + """export cons
   subTabsAreLocations: true,
   statuses: ['collected'],
   stars: true,
+  museum: true,
   items: [
 """ + items('fish', True) + "\n  ],\n};\n"
 bugs = HEAD.format(n=len(d['bugs']), what='insecten', cat='bugs') + """export const insectsCollection: CollectionDef = {
@@ -108,6 +109,7 @@ bugs = HEAD.format(n=len(d['bugs']), what='insecten', cat='bugs') + """export co
   subTabsAreLocations: true,
   statuses: ['collected'],
   stars: true,
+  museum: true,
   items: [
 """ + items('bugs', True) + "\n  ],\n};\n"
 shore = HEAD.format(n=len(d['shore-creatures']), what='zeekust-dieren', cat='shore-creatures') + """export const seashoreCollection: CollectionDef = {
@@ -117,6 +119,7 @@ shore = HEAD.format(n=len(d['shore-creatures']), what='zeekust-dieren', cat='sho
   gradient: ['#8EC9FF', '#5CCBAF'],
   statuses: ['collected'],
   stars: true,
+  museum: true,
   items: [
 """ + items('shore-creatures') + "\n  ],\n};\n"
 base = str(ROOT / 'src/data/collections') + '/'

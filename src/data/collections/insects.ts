@@ -24,6 +24,7 @@ export const insectsCollection: CollectionDef = {
   subTabsAreLocations: true,
   statuses: ['collected'],
   stars: true,
+  museum: true,
   items: [
     { id: 'hummingbird-hawkmoth', name: { en: "Hummingbird Hawkmoth", nl: "Kolibrievlinder", es: "Esfinge colibrí", pt: "Mariposa-colibri", fr: "Moro-sphinx", de: "Taubenschwänzchen" }, sub: 'lucht', seasons: ['spring', 'summer', 'autumn', 'winter'], time: 'day', price: 159 },
     { id: 'morgans-sphinx-moth', name: { en: "Morgan's Sphinx Moth", nl: "Morgans pijlstaart", es: "Esfinge de Morgan", pt: "Esfinge-de-morgan", fr: "Sphinx de Morgan", de: "Morgans Schwärmer" }, sub: 'lucht', seasons: ['spring', 'winter'], time: 'any', price: 16 },

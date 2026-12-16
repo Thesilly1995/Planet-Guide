@@ -73,6 +73,8 @@ const nl = {
     coins: (n: number) => `${n} ${n === 1 ? 'munt' : 'munten'}`,
     time: 'Dagdeel',
     stars: 'Sterren',
+    museum: 'Museum',
+    inMuseum: 'In het museum',
   },
   breeding: {
     title: "Bloemen kweken",
@@ -349,6 +351,8 @@ const en: Strings = {
     coins: (n) => `${n} ${n === 1 ? 'coin' : 'coins'}`,
     time: 'Time of day',
     stars: 'Stars',
+    museum: 'Museum',
+    inMuseum: 'In the museum',
   },
   breeding: {
     title: "Flower breeding",
@@ -615,6 +619,8 @@ const es: Strings = {
     coins: (n) => `${n} ${n === 1 ? 'moneda' : 'monedas'}`,
     time: 'Momento del día',
     stars: 'Estrellas',
+    museum: 'Museo',
+    inMuseum: 'En el museo',
   },
   breeding: {
     title: "Cruzar flores",
@@ -881,6 +887,8 @@ const pt: Strings = {
     coins: (n) => `${n} ${n === 1 ? 'moeda' : 'moedas'}`,
     time: 'Período do dia',
     stars: 'Estrelas',
+    museum: 'Museu',
+    inMuseum: 'No museu',
   },
   breeding: {
     title: "Cruzar flores",
@@ -1147,6 +1155,8 @@ const fr: Strings = {
     coins: (n) => `${n} ${n === 1 ? 'pièce' : 'pièces'}`,
     time: 'Moment de la journée',
     stars: 'Étoiles',
+    museum: 'Musée',
+    inMuseum: 'Au musée',
   },
   breeding: {
     title: "Croiser des fleurs",
@@ -1413,6 +1423,8 @@ const de: Strings = {
     coins: (n) => `${n} ${n === 1 ? 'Münze' : 'Münzen'}`,
     time: 'Tageszeit',
     stars: 'Sterne',
+    museum: 'Museum',
+    inMuseum: 'Im Museum',
   },
   breeding: {
     title: "Blumen kreuzen",

@@ -32,6 +32,20 @@ formaat/naamgeving af, koppel per item-id (collecties, buren, etc.) en houd het 
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-16 — Museumvinkje bij vissen, insecten en kustwezens (sessie 2, deel 20)
+
+**Wens Silvana:** onder elke vis, elk insect en elk kustwezen een vinkje "Museum" om af te vinken of je het
+al aan het museum hebt gegeven. (Klopt: die drie hebben al 1–5 sterren; andere collecties niet.)
+
+**Gedaan:**
+- `CollectionDef.museum` (types.ts); `museum: true` in fish/insects/seashore én in de generator
+  `scripts/gameta/import.py`, zodat het bij een nieuwe import blijft staan.
+- `collection-screen.tsx`: vinkje `MuseumToggle` op de kaart (onder de sterren, tekst "Museum") en in het
+  detailvenster ("🏛️ In het museum"). Opslag als voortgang onder sleutel `<collectie>:museum` (1 = ja),
+  dus gaat mee met Cloud Save. Museum aanvinken markeert het item ook als verzameld (net als een ster).
+- Teksten in 6 talen (Museum/Museo/Museu/Musée). Getest op web (nl/pt, kaart + detailvenster).
+  Geen nieuwe packages → `eas update` is genoeg.
+
 ## 2026-12-15 — Invulling compleet; volgende stap afbeeldingen (sessie 2, deel 19)
 
 Silvana: qua invulling is de app nu compleet. Deze week verder met **afbeeldingen importeren**; die maakt ze

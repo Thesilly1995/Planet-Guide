@@ -76,6 +76,8 @@ export interface CollectionDef {
   statuses: StatusKey[];
   /** Gebruikers kunnen per item sterren 1 t/m 5 los aanvinken (bv. gevangen sterkwaliteit). */
   stars?: boolean;
+  /** Toon een vinkje "Museum": al aan het museum gegeven (eigen sleutel `<id>:museum`, 1 = ja). */
+  museum?: boolean;
   /** Groepen met een kop (tik om in/uit te klappen). Items verwijzen ernaar via `group`. */
   groups?: CollectionGroup[];
   /** Knoppen naar een extra scherm (bv. bloemen kweken), getoond boven de lijst. */
