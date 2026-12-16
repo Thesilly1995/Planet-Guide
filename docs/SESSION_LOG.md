@@ -45,6 +45,8 @@ al aan het museum hebt gegeven. (Klopt: die drie hebben al 1–5 sterren; andere
   dus gaat mee met Cloud Save. Museum aanvinken markeert het item ook als verzameld (net als een ster).
 - Teksten in 6 talen (Museum/Museo/Museu/Musée). Getest op web (nl/pt, kaart + detailvenster).
   Geen nieuwe packages → `eas update` is genoeg.
+- Daarna (akkoord Silvana): filterknop **🏛️ Niet in museum** naast Alles / Nog niet / Klaar (alleen bij
+  collecties met `museum`); de filterknoppen lopen daar door op twee regels i.p.v. horizontaal te scrollen.
 
 ## 2026-12-15 — Invulling compleet; volgende stap afbeeldingen (sessie 2, deel 19)
 
