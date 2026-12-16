@@ -14,7 +14,8 @@ import { useLanguage } from '@/hooks/use-language';
 import { countDone, useProgress } from '@/hooks/use-progress';
 import { tr } from '@/lib/localize';
 
-type StatusFilter = 'all' | 'open' | 'done';
+/** `museum` = nog niet aan het museum gegeven (alleen bij collecties met `museum`). */
+type StatusFilter = 'all' | 'open' | 'done' | 'museum';
 
 const SEASON_ORDER: Season[] = ['spring', 'summer', 'autumn', 'winter'];
 const SEASON_EMOJI: Record<Season, string> = { spring: '🌸', summer: '☀️', autumn: '🍂', winter: '❄️' };
@@ -104,6 +105,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
       const s = getStatus(collection.id, item.id);
       if (filter === 'open' && s >= doneStatus) return false;
       if (filter === 'done' && s < doneStatus) return false;
+      if (filter === 'museum' && getStatus(museumKey(collection.id), item.id) > 0) return false;
       return true;
     });
     if (sortAZ) result.sort((a, b) => tr(a.name, language).localeCompare(tr(b.name, language), language));
@@ -332,9 +334,11 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
                 { key: 'all', label: t.collections.filterAll },
                 { key: 'open', label: t.collections.filterOpen },
                 { key: 'done', label: t.collections.filterDone },
+                ...(collection.museum ? [{ key: 'museum' as const, label: `🏛️ ${t.collections.filterMuseum}` }] : []),
               ]}
               value={filter}
               onChange={setFilter}
+              wrap={collection.museum}
             />
           </View>
           <Pressable
