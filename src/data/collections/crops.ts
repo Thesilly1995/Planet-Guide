@@ -12,6 +12,7 @@ export const cropsCollection: CollectionDef = {
   id: 'gewassen',
   icon: '🌻',
   title: { en: 'Crops, flowers & trees', nl: 'Gewassen, bloemen & bomen', es: 'Cultivos, flores y árboles', pt: 'Plantações, flores e árvores', fr: 'Cultures, fleurs et arbres', de: 'Pflanzen, Blumen & Bäume' },
+  shortTitle: { en: 'Crops', nl: 'Gewassen', es: 'Cultivos', pt: 'Plantações', fr: 'Cultures', de: 'Pflanzen' },
   gradient: ['#FFD36E', '#7ED9A6'],
   subTabs: [
     { key: 'gewassen', label: { en: 'Crops', nl: 'Gewassen', es: 'Cultivos', pt: 'Plantações', fr: 'Cultures', de: 'Feldfrüchte' } },

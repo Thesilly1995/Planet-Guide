@@ -5,6 +5,10 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
 ## 📌 Onthouden voor later (vaste lijst — bijwerken als iets klaar is)
 
+**Balkje "beste prijzen" voor gewassen op Home** — Silvana wil bovenaan Home (bij de volgende verjaardag)
+een balkje met de beste prijzen van de crops, zoals in haar voorbeeld-screenshot. Ze komt erop terug met
+hoe/waar die prijzen vandaan komen; niet zelf invullen.
+
 **Afbeeldingen importeren** — volgende stap, deze week (besluit Silvana, 2026-12-15). Silvana maakt de
 afbeeldingen zelf: **geen afbeeldingen uit het spel of van gameta** (copyright). Als ze ze aanlevert: vraag
 formaat/naamgeving af, koppel per item-id (collecties, buren, etc.) en houd het app-formaat licht.
@@ -31,6 +35,27 @@ formaat/naamgeving af, koppel per item-id (collecties, buren, etc.) en houd het 
 7. Bij elke nieuwe store-versie: `version` in `app.json` ophogen, en pas als hij in beide stores
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
+
+## 2026-12-20 — Nieuwe layout: Home als telefoonscherm met app-icoontjes (sessie 2, deel 21)
+
+**Wens Silvana** (n.a.v. een screenshot van een andere Petit Planet-app): de app als "telefoontje met apps".
+Gekozen: **tabbalk weg**; bovenaan Home alleen de **volgende verjaardag**. Later komt er nog een balkje met
+**beste prijzen voor de crops** (Silvana komt erop terug; staat in de vaste lijst). Eigen stijl, geen
+afbeeldingen of ontwerp van die app overgenomen.
+
+**Gedaan:**
+- `(tabs)` verwijderd (incl. `app-tabs`, `constants/layout.ts`, Collecties-overzicht). `src/app/index.tsx` =
+  nieuw Home: kopje, regel "Volgende verjaardag" (tik → Buren), raster van 16 app-icoontjes (4 naast elkaar,
+  emoji op kleurverloop; later Silvana's eigen afbeeldingen): 8 collecties + Buren (🎂-badge als iemand vandaag
+  jarig is), Codes, Bloemen kweken en Cloud Save (🔒 zonder Premium), Meldingen, Profiel, Feedback, Premium.
+- `profiel.tsx` uit de tabs gehaald, met terug-knop. Vignettes en Recepten via `/collectie/<id>`.
+- Kalender, Codes-kaart, mededeling, update-kaart en Premium-blok staan niet meer op Home (kalender zit in
+  Buren → Agenda; de update-popup blijft bestaan). `remote-content.announcement` wordt nu nergens getoond.
+- Korte namen voor icoontjes: `CollectionDef.shortTitle` (Gewassen/Crops/...; ook in `import_plants.py`) en
+  `notifications.short` (Meldingen/Alerts/Avisos/Alertes/Mitteilungen).
+- Advertentiebanner zit nu altijd net boven de systeembalk; `useBottomSpace` = 24 (ruimte zit in de Stack).
+- Getest op web: alle 6 talen passen, elk icoontje opent het juiste scherm met terug-knop. Niet op toestel
+  getest. Geen nieuwe packages → `eas update` kan, maar test de nieuwe navigatie in de preview-build.
 
 ## 2026-12-16 — Museumvinkje bij vissen, insecten en kustwezens (sessie 2, deel 20)
 

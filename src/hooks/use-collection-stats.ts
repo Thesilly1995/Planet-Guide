@@ -33,7 +33,5 @@ export function useCollectionStats(): { stats: CollectionStat[]; done: number; t
 }
 
 export function collectionHref(id: string) {
-  if (id === 'vignettes') return '/vignettes' as const;
-  if (id === 'recepten') return '/recepten' as const;
   return { pathname: '/collectie/[id]', params: { id } } as const;
 }

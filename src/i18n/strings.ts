@@ -90,6 +90,7 @@ const nl = {
     source: "Combinaties: gameta.gg",
   },
   notifications: {
+    short: 'Meldingen',
     title: "Meldingen",
     intro: "Kies waarvoor je een melding wilt krijgen.",
     updates: "App-update beschikbaar",
@@ -369,6 +370,7 @@ const en: Strings = {
     source: "Combinations: gameta.gg",
   },
   notifications: {
+    short: 'Alerts',
     title: "Notifications",
     intro: "Choose what you want to be notified about.",
     updates: "App update available",
@@ -638,6 +640,7 @@ const es: Strings = {
     source: "Combinaciones: gameta.gg",
   },
   notifications: {
+    short: 'Avisos',
     title: "Notificaciones",
     intro: "Elige sobre qué quieres recibir avisos.",
     updates: "Actualización de la app",
@@ -907,6 +910,7 @@ const pt: Strings = {
     source: "Combinações: gameta.gg",
   },
   notifications: {
+    short: 'Avisos',
     title: "Notificações",
     intro: "Escolha sobre o que quer ser avisado.",
     updates: "Atualização do app",
@@ -1176,6 +1180,7 @@ const fr: Strings = {
     source: "Combinaisons : gameta.gg",
   },
   notifications: {
+    short: 'Alertes',
     title: "Notifications",
     intro: "Choisis pour quoi tu veux être prévenu·e.",
     updates: "Mise à jour de l’app",
@@ -1445,6 +1450,7 @@ const de: Strings = {
     source: "Kombinationen: gameta.gg",
   },
   notifications: {
+    short: 'Mitteilungen',
     title: "Benachrichtigungen",
     intro: "Wähle, worüber du benachrichtigt werden möchtest.",
     updates: "App-Update verfügbar",
