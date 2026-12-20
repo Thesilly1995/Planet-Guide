@@ -21,7 +21,7 @@ import { usePremium } from '@/hooks/use-premium';
 import { type ThemeMode, useThemePreference } from '@/hooks/use-theme-preference';
 import { LANGUAGES } from '@/i18n/strings';
 
-export default function ProfileTab() {
+export default function ProfileScreen() {
   const colors = useColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { language, setLanguage, t } = useLanguage();
@@ -34,7 +34,7 @@ export default function ProfileTab() {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader gradient={['#FF8FA3', '#8C7BFF']} icon="🪐" title={t.profile.title} />
+      <ScreenHeader gradient={['#FF8FA3', '#8C7BFF']} icon="🪐" title={t.profile.title} showBack />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottomSpace }]}>
         <PlayerCard />
 

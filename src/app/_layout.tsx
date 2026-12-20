@@ -64,7 +64,7 @@ function AppContent() {
     document.body.style.backgroundColor = colors.bg;
   }, [colors.bg]);
 
-  // Schermen buiten de tabs: ruimte voor systeem-navigatiebalk + zwevende advertentie.
+  // Ruimte voor systeem-navigatiebalk + zwevende advertentie (geen tabbalk meer).
   const contentPadding = Platform.OS === 'web' ? 0 : insets.bottom + (premium ? 0 : AD_BANNER_HEIGHT);
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
 
@@ -72,7 +72,8 @@ function AppContent() {
     <ThemeProvider value={{ ...base, colors: { ...base.colors, background: colors.bg } }}>
       <View style={styles.wrapper}>
         <Stack screenOptions={{ headerShown: false, contentStyle: { paddingBottom: contentPadding, backgroundColor: colors.bg } }}>
-          <Stack.Screen name="(tabs)" options={{ contentStyle: { paddingBottom: 0 } }} />
+          <Stack.Screen name="index" />
+          <Stack.Screen name="profiel" />
           <Stack.Screen name="collectie/[id]" />
           <Stack.Screen name="account" />
           <Stack.Screen name="premium" />

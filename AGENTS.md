@@ -34,8 +34,10 @@ Expo/React Native-API's gebruikt. Native tabs komen op SDK 57 nog uit
 
 ## Structuur
 
-- `src/app/` — routes. `(tabs)/`: Home, Collecties, Vignettes, Recepten, Profiel (Android: max 5 tabs).
-  `collectie/[id]` (generiek collectiescherm), `kweken` (kweekbomen bloemen), `codes` (alle codes), `buren` (buren + verjaardagsagenda; vriendschapslevel = voortgang onder collectie-id `buren`), `meldingen` (meldingsinstellingen; updatemelding gratis/altijd aan, rest Premium), `feedback` (openbare feedback, SQL in `supabase/feedback.sql`), `account` (Cloud Save), `premium`, `privacy`.
+- `src/app/` — routes. **Geen tabbalk meer** (besluit 2026-12-20): `index` (Home) is een "telefoonscherm"
+  met app-icoontjes (alle collecties + Buren, Codes, Kweken, Meldingen, Profiel, Cloud Save, Feedback,
+  Premium); elk scherm is een Stack-scherm met terug-knop. `profiel` (spelerkaart + voortgang),
+  `collectie/[id]` (generiek collectiescherm, ook vignettes en recepten), `kweken` (kweekbomen bloemen), `codes` (alle codes), `buren` (buren + verjaardagsagenda; vriendschapslevel = voortgang onder collectie-id `buren`), `meldingen` (meldingsinstellingen; updatemelding gratis/altijd aan, rest Premium), `feedback` (openbare feedback, SQL in `supabase/feedback.sql`), `account` (Cloud Save), `premium`, `privacy`.
 - `src/data/collections/` — één bestand per collectie; registry in `index.ts`.
 - `src/data/neighbours.ts` — gegenereerd door `scripts/gameta/import_neighbours.py` (nl via
   `translations/neighbours-nl.txt`; "Luca Arbor" en eigennamen nooit vertalen).

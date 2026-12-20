@@ -63,6 +63,8 @@ export interface CollectionDef {
   id: string;
   icon: string;
   title: Localized;
+  /** Korte naam onder het app-icoontje op Home (als `title` te lang is). */
+  shortTitle?: Localized;
   description?: Localized;
   /** Kleurverloop van de schermkop. */
   gradient: [string, string];
