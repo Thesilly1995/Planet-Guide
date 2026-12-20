@@ -65,7 +65,6 @@ export default function HomeScreen() {
     { key: 'codes', label: t.codes.title, emoji: '🎁', gradient: ['#FFB38A', '#FF8FA3'], href: '/codes' },
     { key: 'kweken', label: t.breeding.title, emoji: '🌸', gradient: ['#FFD36E', '#7ED9A6'], href: '/kweken', premiumOnly: true },
     { key: 'meldingen', label: t.notifications.short, emoji: '🔔', gradient: ['#FFD36E', '#FFB38A'], href: '/meldingen' },
-    { key: 'profiel', label: t.profile.title, emoji: '🪐', gradient: ['#FF8FA3', '#8C7BFF'], href: '/profiel' },
     { key: 'cloud', label: t.account.title, emoji: '☁️', gradient: ['#8EC9FF', '#A699FF'], href: '/account', premiumOnly: true },
     { key: 'feedback', label: t.feedback.title, emoji: '💬', gradient: ['#A699FF', '#6EB7FF'], href: '/feedback' },
     { key: 'premium', label: t.premium.title, emoji: '✨', gradient: ['#8C7BFF', '#FFB38A'], href: '/premium' },
