@@ -8,8 +8,8 @@ export function generateStaticParams() {
 }
 
 export default function CollectionRoute() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, item } = useLocalSearchParams<{ id: string; item?: string }>();
   const collection = getCollection(id);
   if (!collection) return <Redirect href="/" />;
-  return <CollectionScreen collection={collection} showBack />;
+  return <CollectionScreen key={`${id}-${item ?? ''}`} collection={collection} showBack initialItemId={item} />;
 }

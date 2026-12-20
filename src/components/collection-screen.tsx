@@ -52,7 +52,16 @@ type GroupRow =
  * Generiek collectiescherm: zoeken, filteren op sub-categorie en status, en
  * per item de status bijhouden. Tik = volgende status, lang drukken = details.
  */
-export function CollectionScreen({ collection, showBack }: { collection: CollectionDef; showBack?: boolean }) {
+export function CollectionScreen({
+  collection,
+  showBack,
+  initialItemId,
+}: {
+  collection: CollectionDef;
+  showBack?: boolean;
+  /** Opent meteen het detailvenster van dit item (bv. vanuit Zoeken). */
+  initialItemId?: string;
+}) {
   const colors = useColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { language, t } = useLanguage();
@@ -66,7 +75,7 @@ export function CollectionScreen({ collection, showBack }: { collection: Collect
   const [season, setSeason] = useState<Season | 'all'>('all');
   const [time, setTime] = useState<TimeOfDay | 'all'>('all');
   const [sortAZ, setSortAZ] = useState(false);
-  const [detail, setDetail] = useState<CollectionItem | null>(null);
+  const [detail, setDetail] = useState<CollectionItem | null>(() => collection.items.find((i) => i.id === initialItemId) ?? null);
   /** Handmatig open/dicht geklapte groepen; anders geldt `group.collapsed`. */
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
 
