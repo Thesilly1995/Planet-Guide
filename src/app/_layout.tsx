@@ -3,18 +3,18 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import 'react-native-url-polyfill/auto';
 
 import { AdBanner } from '@/components/ad-banner';
+import { BottomNav } from '@/components/bottom-nav';
 import { UpdatePrompt } from '@/components/update-prompt';
 import { initializeAdsIfNeeded } from '@/constants/ads';
-import { AD_BANNER_HEIGHT, useColors } from '@/constants/colors';
+import { useColors } from '@/constants/colors';
 import { initializePurchasesIfNeeded } from '@/constants/purchases';
 import { AuthProvider } from '@/hooks/use-auth';
 import { LanguageProvider } from '@/hooks/use-language';
 import { NotificationsProvider } from '@/hooks/use-notifications';
-import { PremiumProvider, usePremium } from '@/hooks/use-premium';
+import { PremiumProvider } from '@/hooks/use-premium';
 import { ProgressProvider, useProgress } from '@/hooks/use-progress';
 import { ThemePreferenceProvider, useThemePreference } from '@/hooks/use-theme-preference';
 
@@ -48,8 +48,6 @@ export default function RootLayout() {
 function AppContent() {
   const { scheme } = useThemePreference();
   const colors = useColors();
-  const insets = useSafeAreaInsets();
-  const { premium } = usePremium();
   const { loaded } = useProgress();
 
   // Splash pas weg als de lokale voortgang geladen is (anders flitsen lege vinkjes).
@@ -64,16 +62,16 @@ function AppContent() {
     document.body.style.backgroundColor = colors.bg;
   }, [colors.bg]);
 
-  // Ruimte voor systeem-navigatiebalk + zwevende advertentie (geen tabbalk meer).
-  const contentPadding = Platform.OS === 'web' ? 0 : insets.bottom + (premium ? 0 : AD_BANNER_HEIGHT);
+  // Schermen, advertentiebanner en onderbalk staan onder elkaar; de onderbalk houdt rekening met de systeembalk.
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
 
   return (
     <ThemeProvider value={{ ...base, colors: { ...base.colors, background: colors.bg } }}>
       <View style={styles.wrapper}>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { paddingBottom: contentPadding, backgroundColor: colors.bg } }}>
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
           <Stack.Screen name="index" />
           <Stack.Screen name="profiel" />
+          <Stack.Screen name="zoeken" />
           <Stack.Screen name="collectie/[id]" />
           <Stack.Screen name="account" />
           <Stack.Screen name="premium" />
@@ -85,6 +83,7 @@ function AppContent() {
           <Stack.Screen name="meldingen" />
         </Stack>
         <AdBanner />
+        <BottomNav />
         <UpdatePrompt />
       </View>
     </ThemeProvider>

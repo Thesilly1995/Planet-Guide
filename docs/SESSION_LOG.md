@@ -36,6 +36,23 @@ formaat/naamgeving af, koppel per item-id (collecties, buren, etc.) en houd het 
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-20 — Onderbalk met Zoeken / Home / Profiel + zoekscherm (sessie 2, deel 22)
+
+**Wens Silvana:** zoals op een telefoon 3 vaste knoppen onderin: links **zoeken** (bv. een vis of recept),
+midden **Home**, rechts **Profiel**.
+
+**Gedaan:**
+- `src/components/bottom-nav.tsx`: vaste onderbalk op elk scherm (🔍 Zoeken · grote ronde 🏠 Home · 🪐 Profiel),
+  actieve knop paars. Home leegt de terug-stapel. In `_layout.tsx`: Stack → advertentiebanner → onderbalk onder
+  elkaar (banner niet meer zwevend; geen extra padding meer nodig).
+- Nieuw scherm `src/app/zoeken.tsx`: zoekt vanaf 2 letters in alle collecties (naam in gekozen taal én Engels,
+  plus extra zoektermen zoals ingrediënten) en in de buren (naam/bijnaam). Resultaat → `/collectie/<id>?item=<id>`
+  opent meteen het detailvenster van dat item (`CollectionScreen` prop `initialItemId`); een buur → Buren.
+- `t.tabs` = home/search/profile; nieuwe `t.search`-teksten in 6 talen (enkelvoud/meervoud resultaten).
+- Het Profiel-icoontje op Home blijft (dubbel met de onderbalk; kan weg als Silvana dat wil).
+- Getest op web: zoeken "karper" → 3 vissen, tik opent detail; onderbalk werkt. Niet op toestel getest.
+  Geen nieuwe packages → `eas update` kan; test wel in de preview-build.
+
 ## 2026-12-20 — Nieuwe layout: Home als telefoonscherm met app-icoontjes (sessie 2, deel 21)
 
 **Wens Silvana** (n.a.v. een screenshot van een andere Petit Planet-app): de app als "telefoontje met apps".

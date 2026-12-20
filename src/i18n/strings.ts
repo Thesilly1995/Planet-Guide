@@ -24,12 +24,14 @@ const nl = {
     close: 'Sluiten',
     loading: 'Laden...',
   },
-  tabs: {
-    home: 'Home',
-    collections: 'Collecties',
-    vignettes: 'Vignettes',
-    recipes: 'Recepten',
-    profile: 'Profiel',
+  tabs: { home: 'Home', search: 'Zoeken', profile: 'Profiel' },
+  search: {
+    title: 'Zoeken',
+    subtitle: 'Zoek in alles: vissen, recepten, buren…',
+    placeholder: 'Zoek een vis, recept, buur…',
+    hint: 'Typ minstens 2 letters om te zoeken.',
+    none: (q: string) => `Niets gevonden voor “${q}”.`,
+    count: (n: number) => `${n} ${n === 1 ? 'resultaat' : 'resultaten'}`,
   },
   home: {
     welcome: 'Welkom bij Petit Pocket',
@@ -310,7 +312,15 @@ export type Strings = typeof nl;
 const en: Strings = {
   appName: 'Petit Pocket',
   common: { back: '‹ Back', cancel: 'Cancel', close: 'Close', loading: 'Loading...' },
-  tabs: { home: 'Home', collections: 'Collections', vignettes: 'Vignettes', recipes: 'Recipes', profile: 'Profile' },
+  tabs: { home: 'Home', search: 'Search', profile: 'Profile' },
+  search: {
+    title: 'Search',
+    subtitle: 'Search everything: fish, recipes, neighbors…',
+    placeholder: 'Find a fish, recipe, neighbor…',
+    hint: 'Type at least 2 letters to search.',
+    none: (q: string) => `Nothing found for “${q}”.`,
+    count: (n: number) => `${n} ${n === 1 ? 'result' : 'results'}`,
+  },
   home: {
     welcome: 'Welcome to Petit Pocket',
     subtitle: 'Your fan guide for Petit Planet',
@@ -580,7 +590,15 @@ const en: Strings = {
 const es: Strings = {
   appName: 'Petit Pocket',
   common: { back: '‹ Volver', cancel: 'Cancelar', close: 'Cerrar', loading: 'Cargando...' },
-  tabs: { home: 'Inicio', collections: 'Colecciones', vignettes: 'Viñetas', recipes: 'Recetas', profile: 'Perfil' },
+  tabs: { home: 'Inicio', search: 'Buscar', profile: 'Perfil' },
+  search: {
+    title: 'Buscar',
+    subtitle: 'Busca en todo: peces, recetas, vecinos…',
+    placeholder: 'Busca un pez, receta, vecino…',
+    hint: 'Escribe al menos 2 letras para buscar.',
+    none: (q: string) => `No se encontró nada para «${q}».`,
+    count: (n: number) => `${n} ${n === 1 ? 'resultado' : 'resultados'}`,
+  },
   home: {
     welcome: 'Bienvenido a Petit Pocket',
     subtitle: 'Tu guía de fans para Petit Planet',
@@ -850,7 +868,15 @@ const es: Strings = {
 const pt: Strings = {
   appName: 'Petit Pocket',
   common: { back: '‹ Voltar', cancel: 'Cancelar', close: 'Fechar', loading: 'Carregando...' },
-  tabs: { home: 'Início', collections: 'Coleções', vignettes: 'Vinhetas', recipes: 'Receitas', profile: 'Perfil' },
+  tabs: { home: 'Início', search: 'Buscar', profile: 'Perfil' },
+  search: {
+    title: 'Buscar',
+    subtitle: 'Busque em tudo: peixes, receitas, vizinhos…',
+    placeholder: 'Busque um peixe, receita, vizinho…',
+    hint: 'Digite pelo menos 2 letras para buscar.',
+    none: (q: string) => `Nada encontrado para “${q}”.`,
+    count: (n: number) => `${n} ${n === 1 ? 'resultado' : 'resultados'}`,
+  },
   home: {
     welcome: 'Boas-vindas ao Petit Pocket',
     subtitle: 'Seu guia de fãs para Petit Planet',
@@ -1120,7 +1146,15 @@ const pt: Strings = {
 const fr: Strings = {
   appName: 'Petit Pocket',
   common: { back: '‹ Retour', cancel: 'Annuler', close: 'Fermer', loading: 'Chargement...' },
-  tabs: { home: 'Accueil', collections: 'Collections', vignettes: 'Vignettes', recipes: 'Recettes', profile: 'Profil' },
+  tabs: { home: 'Accueil', search: 'Recherche', profile: 'Profil' },
+  search: {
+    title: 'Recherche',
+    subtitle: 'Cherche partout : poissons, recettes, voisins…',
+    placeholder: 'Cherche un poisson, une recette, un voisin…',
+    hint: 'Tape au moins 2 lettres pour chercher.',
+    none: (q: string) => `Aucun résultat pour « ${q} ».`,
+    count: (n: number) => `${n} ${n === 1 ? 'résultat' : 'résultats'}`,
+  },
   home: {
     welcome: 'Bienvenue sur Petit Pocket',
     subtitle: 'Ton guide de fan pour Petit Planet',
@@ -1390,7 +1424,15 @@ const fr: Strings = {
 const de: Strings = {
   appName: 'Petit Pocket',
   common: { back: '‹ Zurück', cancel: 'Abbrechen', close: 'Schließen', loading: 'Lädt...' },
-  tabs: { home: 'Start', collections: 'Sammlungen', vignettes: 'Vignetten', recipes: 'Rezepte', profile: 'Profil' },
+  tabs: { home: 'Start', search: 'Suche', profile: 'Profil' },
+  search: {
+    title: 'Suche',
+    subtitle: 'Durchsuche alles: Fische, Rezepte, Nachbarn…',
+    placeholder: 'Suche einen Fisch, ein Rezept, einen Nachbarn…',
+    hint: 'Gib mindestens 2 Buchstaben ein.',
+    none: (q: string) => `Nichts gefunden für „${q}“.`,
+    count: (n: number) => `${n} ${n === 1 ? 'Ergebnis' : 'Ergebnisse'}`,
+  },
   home: {
     welcome: 'Willkommen bei Petit Pocket',
     subtitle: 'Dein Fan-Guide für Petit Planet',
