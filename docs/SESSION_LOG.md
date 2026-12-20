@@ -49,7 +49,8 @@ midden **Home**, rechts **Profiel**.
   plus extra zoektermen zoals ingrediënten) en in de buren (naam/bijnaam). Resultaat → `/collectie/<id>?item=<id>`
   opent meteen het detailvenster van dat item (`CollectionScreen` prop `initialItemId`); een buur → Buren.
 - `t.tabs` = home/search/profile; nieuwe `t.search`-teksten in 6 talen (enkelvoud/meervoud resultaten).
-- Het Profiel-icoontje op Home blijft (dubbel met de onderbalk; kan weg als Silvana dat wil).
+- Profiel-icoontje daarna van Home gehaald (besluit Silvana): Profiel zit alleen nog rechtsonder in de onderbalk.
+  Home heeft nu 15 icoontjes.
 - Getest op web: zoeken "karper" → 3 vissen, tik opent detail; onderbalk werkt. Niet op toestel getest.
   Geen nieuwe packages → `eas update` kan; test wel in de preview-build.
 
