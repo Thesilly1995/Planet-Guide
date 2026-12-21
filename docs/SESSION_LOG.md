@@ -38,6 +38,22 @@ alleen voor de items (vissen, insecten, enz.).
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-21 — Serverkeuze bij eerste start + op Profiel (sessie 2, deel 24)
+
+- **Wens Silvana:** bij de eerste keer openen een pagina waar de speler kiest op welke server ze zitten
+  (Amerika, Europa, Azië of TW, HK, MO), en bij Profiel een optie om van server te wisselen.
+- **Gebouwd:**
+  - `src/hooks/use-server.tsx`: `SERVERS = america | europe | asia | tw-hk-mo`, `ServerProvider` en `useServer()`.
+    De keuze wordt bewaard onder `SERVER_KEY` (`petitplanet:server`), alleen lokaal en niet in Cloud Save.
+  - `src/components/server-welcome.tsx`: welkomstscherm over de hele app zolang er nog geen server gekozen is.
+    Het bevat 4 grote keuzes (🌎 🌍 🌏 🏮), een knop "Verder" (pas actief na een keuze), de tekst
+    "Je kunt dit later altijd wijzigen bij Profiel." en een taalkeuze onderaan.
+  - De splash blijft staan tot de serverkeuze geladen is, zodat het scherm niet even flitst.
+  - Profiel → Instellingen heeft nu een rij "Server" (onder Taal en Weergave).
+  - Teksten staan in `t.server.*` in alle 6 talen. "TW, HK, MO" blijft overal zo staan.
+- **Nog niet:** de server wordt nog nergens voor gebruikt (bv. per server andere codes of eventtijden). Dat kan later.
+- Getest op web: keuze opgeslagen, scherm weg en blijft weg na herladen, wisselen via Profiel werkt.
+
 ## 2026-12-21 — Donkere weergave: kleuren van icoontjes en koppen donkerder (sessie 2, deel 23)
 
 **Vraag Silvana:** is er een licht/donker-thema? → Ja: Profiel → Weergave (Systeem / Licht / Donker).

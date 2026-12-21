@@ -20,11 +20,14 @@ import { useLanguage } from '@/hooks/use-language';
 import { usePremium } from '@/hooks/use-premium';
 import { type ThemeMode, useThemePreference } from '@/hooks/use-theme-preference';
 import { LANGUAGES } from '@/i18n/strings';
+import { SERVER_EMOJI } from '@/components/server-welcome';
+import { type Server, SERVERS, useServer } from '@/hooks/use-server';
 
 export default function ProfileScreen() {
   const colors = useColors();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { language, setLanguage, t } = useLanguage();
+  const { server, setServer } = useServer();
   const { mode, setMode } = useThemePreference();
   const { session, configured } = useAuth();
   const { premium } = usePremium();
@@ -95,6 +98,13 @@ export default function ProfileScreen() {
             ]}
             value={mode}
             onChange={setMode}
+          />
+          <Text style={styles.label}>{t.server.label}</Text>
+          <Segmented<Server>
+            wrap
+            options={SERVERS.map((s) => ({ key: s, label: `${SERVER_EMOJI[s]} ${t.server.names[s]}` }))}
+            value={server ?? 'europe'}
+            onChange={setServer}
           />
         </Card>
 
