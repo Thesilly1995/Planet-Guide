@@ -12,6 +12,8 @@ hoe/waar die prijzen vandaan komen; niet zelf invullen.
 **Afbeeldingen importeren** — volgende stap, deze week (besluit Silvana, 2026-12-15). Silvana maakt de
 afbeeldingen zelf: **geen afbeeldingen uit het spel of van gameta** (copyright). Als ze ze aanlevert: vraag
 formaat/naamgeving af, koppel per item-id (collecties, buren, etc.) en houd het app-formaat licht.
+**Besluit 2026-12-21:** de app-icoontjes op Home (emoji op kleurverloop) blijven zo; de afbeeldingen zijn
+alleen voor de items (vissen, insecten, enz.).
 
 **Supabase opzetten** — pas als de app qua layout klaar is (besluit Silvana, 2026-12-14). Dan samen doorlopen:
 1. Apart Supabase-project aanmaken (niet het Heartopedia-project), zie `docs/supabase-setup.md`.

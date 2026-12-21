@@ -32,8 +32,8 @@ interface AppTile {
 
 /**
  * Home als "telefoonscherm" met app-icoontjes (besluit Silvana 2026-12-20, geen tabbalk meer).
- * Bovenaan de volgende verjaardag van een buur. Iconen zijn voorlopig emoji op een kleurverloop;
- * Silvana maakt later eigen afbeeldingen (geen afbeeldingen uit de game).
+ * Bovenaan de volgende verjaardag van een buur. Iconen: emoji op een kleurverloop — zo laten
+ * (besluit Silvana 2026-12-21); eigen afbeeldingen komen alleen voor de items.
  */
 export default function HomeScreen() {
   const colors = useColors();
