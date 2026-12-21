@@ -53,6 +53,8 @@ De builds van 14-12-2026 zijn testbuilds; niet insturen.
   - Teksten staan in `t.server.*` in alle 6 talen. "TW, HK, MO" blijft overal zo staan.
 - **Nog niet:** de server wordt nog nergens voor gebruikt (bv. per server andere codes of eventtijden). Dat kan later.
 - Getest op web: keuze opgeslagen, scherm weg en blijft weg na herladen, wisselen via Profiel werkt.
+- **Aanpassing (Silvana):** bovenaan het welkomstscherm staat nu het app-logo (`assets/images/splash-icon.png`) i.p.v. 🪐;
+  de land-icoontjes (🌎🌍🌏🏮) zijn weg, zowel op het welkomstscherm als op Profiel.
 
 ## 2026-12-21 — Donkere weergave: kleuren van icoontjes en koppen donkerder (sessie 2, deel 23)
 

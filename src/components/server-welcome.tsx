@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Segmented } from '@/components/segmented';
@@ -8,7 +8,7 @@ import { useLanguage } from '@/hooks/use-language';
 import { type Server, SERVERS, useServer } from '@/hooks/use-server';
 import { LANGUAGES } from '@/i18n/strings';
 
-export const SERVER_EMOJI: Record<Server, string> = { america: '🌎', europe: '🌍', asia: '🌏', 'tw-hk-mo': '🏮' };
+const LOGO = require('@/assets/images/splash-icon.png');
 
 /** Welkomstscherm bij de eerste start: speler kiest taal en server (later te wijzigen bij Profiel). */
 export function ServerWelcome() {
@@ -22,8 +22,7 @@ export function ServerWelcome() {
   return (
     <View style={[StyleSheet.absoluteFill, styles.overlay]}>
       <ScrollView contentContainerStyle={[styles.content, { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 32 }]}>
-        <Text style={styles.logo}>🪐</Text>
-        <Text style={styles.appName}>{t.appName}</Text>
+        <Image source={LOGO} style={styles.logo} accessibilityLabel={t.appName} />
         <Text style={styles.title}>{t.server.title}</Text>
         <Text style={styles.question}>{t.server.question}</Text>
 
@@ -37,7 +36,6 @@ export function ServerWelcome() {
                 accessibilityState={{ checked: active }}
                 onPress={() => setChoice(s)}
                 style={[styles.option, active && styles.optionActive]}>
-                <Text style={styles.optionEmoji}>{SERVER_EMOJI[s]}</Text>
                 <Text style={[styles.optionText, active && styles.optionTextActive]}>{t.server.names[s]}</Text>
                 <Text style={[styles.check, active && styles.checkActive]}>{active ? '●' : '○'}</Text>
               </Pressable>
@@ -66,8 +64,7 @@ function makeStyles(c: ThemeColors) {
   return StyleSheet.create({
     overlay: { backgroundColor: c.bg, zIndex: 100 },
     content: { paddingHorizontal: 24, alignItems: 'stretch' },
-    logo: { fontSize: 56, textAlign: 'center' },
-    appName: { fontSize: 15, fontWeight: '700', color: c.accentDark, textAlign: 'center', marginTop: 4 },
+    logo: { width: 160, height: 160, alignSelf: 'center' },
     title: { fontSize: 26, fontWeight: '800', color: c.ink, textAlign: 'center', marginTop: 16 },
     question: { fontSize: 15, color: c.inkSoft, textAlign: 'center', marginTop: 6, marginBottom: 20 },
     options: { gap: 10 },
@@ -79,11 +76,10 @@ function makeStyles(c: ThemeColors) {
       borderWidth: 2,
       borderColor: c.line,
       borderRadius: 16,
-      paddingVertical: 14,
+      paddingVertical: 16,
       paddingHorizontal: 16,
     },
     optionActive: { borderColor: c.accent, backgroundColor: c.iconBg },
-    optionEmoji: { fontSize: 26 },
     optionText: { flex: 1, fontSize: 17, fontWeight: '600', color: c.ink },
     optionTextActive: { color: c.accentDark },
     check: { fontSize: 18, color: c.line },
