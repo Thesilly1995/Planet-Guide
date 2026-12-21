@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { Image, type ImageSourcePropType, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useGradient } from '@/constants/colors';
 import { useLanguage } from '@/hooks/use-language';
 
 /**
@@ -30,17 +31,11 @@ export function ScreenHeader({
 }) {
   const { t } = useLanguage();
   const insets = useSafeAreaInsets();
+  const colors = useGradient(gradient);
   return (
-    <LinearGradient
-      colors={gradient}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={[styles.header, { paddingTop: insets.top + 12 }]}>
+    <LinearGradient colors={colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.header, { paddingTop: insets.top + 12 }]}>
       {showBack && (
-        <Pressable
-          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-          hitSlop={8}
-          style={styles.back}>
+        <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} hitSlop={8} style={styles.back}>
           <Text style={styles.backText}>{t.common.back}</Text>
         </Pressable>
       )}

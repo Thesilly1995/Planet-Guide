@@ -5,7 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { DisclaimerBox } from '@/components/disclaimer-box';
 import { ScreenHeader } from '@/components/screen-header';
-import { type ThemeColors, useColors } from '@/constants/colors';
+import { type ThemeColors, useColors, useGradientFor } from '@/constants/colors';
 import { COLLECTIONS } from '@/data/collections';
 import { NEIGHBOURS } from '@/data/neighbours';
 import { useBottomSpace } from '@/hooks/use-bottom-space';
@@ -40,6 +40,7 @@ export default function HomeScreen() {
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { language, t } = useLanguage();
   const { premium } = usePremium();
+  const gradientFor = useGradientFor();
   const bottomSpace = useBottomSpace();
 
   const birthdays = upcomingBirthdays(NEIGHBOURS);
@@ -98,7 +99,7 @@ export default function HomeScreen() {
               style={({ pressed }) => [styles.tile, pressed && styles.tilePressed]}
               accessibilityRole="button"
               accessibilityLabel={app.label}>
-              <LinearGradient colors={app.gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.icon}>
+              <LinearGradient colors={gradientFor(app.gradient)} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.icon}>
                 <Text style={styles.emoji}>{app.emoji}</Text>
               </LinearGradient>
               {app.premiumOnly && !premium ? <Text style={styles.lock}>🔒</Text> : null}
