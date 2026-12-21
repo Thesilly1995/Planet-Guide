@@ -36,6 +36,16 @@ formaat/naamgeving af, koppel per item-id (collecties, buren, etc.) en houd het 
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-21 — Donkere weergave: kleuren van icoontjes en koppen donkerder (sessie 2, deel 23)
+
+**Vraag Silvana:** is er een licht/donker-thema? → Ja: Profiel → Weergave (Systeem / Licht / Donker).
+**Wens:** in de donkere weergave dezelfde kleuren maar donkerder, anders geven de app-icoontjes nog veel licht.
+De lichte weergave blijft zoals hij is.
+
+**Gedaan:** `darken()` + `useGradient` / `useGradientFor` in `src/constants/colors.ts`: in dark mode houden
+kleurverlopen 68% van hun lichtheid (`DARK_GRADIENT_FACTOR`, zelfde tint). Toegepast op de app-icoontjes op Home
+en op alle schermkoppen (`ScreenHeader`). Getest op web (licht ongewijzigd). `eas update` is genoeg.
+
 ## 2026-12-20 — Onderbalk met Zoeken / Home / Profiel + zoekscherm (sessie 2, deel 22)
 
 **Wens Silvana:** zoals op een telefoon 3 vaste knoppen onderin: links **zoeken** (bv. een vis of recept),
