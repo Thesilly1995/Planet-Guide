@@ -21,3 +21,5 @@ export const FEEDBACK_HIDDEN_KEY = `${STORAGE_PREFIX}feedback:hidden`;
 export const FEEDBACK_ADMIN_KEY = `${STORAGE_PREFIX}feedback:admin`;
 /** Spelerkaart op Profiel (foto, naam, planeet, UID). Alleen lokaal op dit toestel. */
 export const PLAYER_PROFILE_KEY = `${STORAGE_PREFIX}player-profile`;
+/** Gekozen server (america, europe, asia, tw-hk-mo); leeg = keuzescherm bij de eerste start. */
+export const SERVER_KEY = `${STORAGE_PREFIX}server`;

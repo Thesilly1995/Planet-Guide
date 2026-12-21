@@ -7,6 +7,7 @@ import 'react-native-url-polyfill/auto';
 
 import { AdBanner } from '@/components/ad-banner';
 import { BottomNav } from '@/components/bottom-nav';
+import { ServerWelcome } from '@/components/server-welcome';
 import { UpdatePrompt } from '@/components/update-prompt';
 import { initializeAdsIfNeeded } from '@/constants/ads';
 import { useColors } from '@/constants/colors';
@@ -16,6 +17,7 @@ import { LanguageProvider } from '@/hooks/use-language';
 import { NotificationsProvider } from '@/hooks/use-notifications';
 import { PremiumProvider } from '@/hooks/use-premium';
 import { ProgressProvider, useProgress } from '@/hooks/use-progress';
+import { ServerProvider, useServer } from '@/hooks/use-server';
 import { ThemePreferenceProvider, useThemePreference } from '@/hooks/use-theme-preference';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -30,15 +32,17 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemePreferenceProvider>
         <LanguageProvider>
-          <PremiumProvider>
-            <AuthProvider>
-              <ProgressProvider>
-                <NotificationsProvider>
-                  <AppContent />
-                </NotificationsProvider>
-              </ProgressProvider>
-            </AuthProvider>
-          </PremiumProvider>
+          <ServerProvider>
+            <PremiumProvider>
+              <AuthProvider>
+                <ProgressProvider>
+                  <NotificationsProvider>
+                    <AppContent />
+                  </NotificationsProvider>
+                </ProgressProvider>
+              </AuthProvider>
+            </PremiumProvider>
+          </ServerProvider>
         </LanguageProvider>
       </ThemePreferenceProvider>
     </GestureHandlerRootView>
@@ -49,11 +53,12 @@ function AppContent() {
   const { scheme } = useThemePreference();
   const colors = useColors();
   const { loaded } = useProgress();
+  const { server, loaded: serverLoaded } = useServer();
 
-  // Splash pas weg als de lokale voortgang geladen is (anders flitsen lege vinkjes).
+  // Splash pas weg als de lokale voortgang en de serverkeuze geladen zijn (anders flitsen lege vinkjes of het keuzescherm).
   useEffect(() => {
-    if (loaded) SplashScreen.hideAsync().catch(() => {});
-  }, [loaded]);
+    if (loaded && serverLoaded) SplashScreen.hideAsync().catch(() => {});
+  }, [loaded, serverLoaded]);
 
   // Op web de rest van de pagina (naast de gecentreerde app) ook in themakleur.
   useEffect(() => {
@@ -85,6 +90,8 @@ function AppContent() {
         <AdBanner />
         <BottomNav />
         <UpdatePrompt />
+        {/* Eerste start: eerst de server kiezen (besluit Silvana 2026-12-21). */}
+        {serverLoaded && !server ? <ServerWelcome /> : null}
       </View>
     </ThemeProvider>
   );
