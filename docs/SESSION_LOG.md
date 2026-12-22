@@ -39,6 +39,12 @@ alleen voor de items (vissen, insecten, enz.).
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-22 — Planeet-icoontje overal gelijk aan Home
+
+- **Wens Silvana:** alle planeet-icoontjes (🪐) moeten hetzelfde worden als het logo linksboven op Home.
+- **Gedaan:** `assets/images/header-planet.png` staat nu in de kop van Profiel en bij de knop Profiel in de
+  onderbalk (`bottom-nav.tsx` accepteert een emoji of een afbeelding). Er staat nergens meer een 🪐 in de UI.
+
 ## 2026-12-22 — Vraag: markt automatisch ophalen met alleen de Star Code?
 
 - Silvana stuurde een screenshot van een andere app (waarschijnlijk die van gameta): je vult alleen je Star Code in

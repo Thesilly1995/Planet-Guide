@@ -1,10 +1,12 @@
 import { type Href, router, usePathname } from 'expo-router';
 import { useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, type ImageSourcePropType, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { type ThemeColors, useColors } from '@/constants/colors';
 import { useLanguage } from '@/hooks/use-language';
+
+const HEADER_PLANET = require('@/assets/images/header-planet.png');
 
 /**
  * Vaste balk onderin met 3 knoppen (besluit Silvana 2026-12-20): links Zoeken, midden Home,
@@ -28,7 +30,7 @@ export function BottomNav() {
     router.push(href as Href);
   };
 
-  const side = (href: '/zoeken' | '/profiel', emoji: string, label: string) => {
+  const side = (href: '/zoeken' | '/profiel', emoji: string | ImageSourcePropType, label: string) => {
     const active = pathname === href;
     return (
       <Pressable
@@ -37,7 +39,11 @@ export function BottomNav() {
         accessibilityRole="button"
         accessibilityLabel={label}
         accessibilityState={{ selected: active }}>
-        <Text style={[styles.sideEmoji, !active && styles.dim]}>{emoji}</Text>
+        {typeof emoji === 'string' ? (
+          <Text style={[styles.sideEmoji, !active && styles.dim]}>{emoji}</Text>
+        ) : (
+          <Image source={emoji} style={[styles.sideImage, !active && styles.dim]} accessibilityIgnoresInvertColors />
+        )}
         <Text style={[styles.sideLabel, active && styles.sideLabelActive]}>{label}</Text>
       </Pressable>
     );
@@ -58,7 +64,7 @@ export function BottomNav() {
         </View>
         <Text style={[styles.sideLabel, homeActive && styles.sideLabelActive]}>{t.tabs.home}</Text>
       </Pressable>
-      {side('/profiel', '🪐', t.tabs.profile)}
+      {side('/profiel', HEADER_PLANET, t.tabs.profile)}
     </View>
   );
 }
@@ -77,6 +83,7 @@ function makeStyles(c: ThemeColors) {
     },
     side: { flex: 1, alignItems: 'center', gap: 2, paddingVertical: 4 },
     sideEmoji: { fontSize: 24 },
+    sideImage: { width: 30, height: 30 },
     dim: { opacity: 0.6 },
     sideLabel: { fontSize: 11, fontWeight: '700', color: c.inkSoft },
     sideLabelActive: { color: c.accentDark },
