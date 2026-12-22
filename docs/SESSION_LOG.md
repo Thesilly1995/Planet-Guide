@@ -8,6 +8,10 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 **~~Balkje "beste prijzen" voor gewassen op Home~~** — gebouwd 2026-12-22 als eigen deelfunctie (Greenmarket, deel 25);
 werkt zodra Supabase is opgezet (stap 3b hieronder).
 
+**Kleding in de Omnidex** — de enige lege Omnidex-kaart ("Komt binnenkort"). Silvana zoekt de kleding zelf op en
+levert hem aan (2026-12-22). Dan een collectie `kleding` maken (zoals meubels: categorieën als sub-tabs/groepen), in
+`OMNIDEX_CATEGORIES` aan `clothing` koppelen en in 6 talen vertalen. Geen namen verzinnen en geen gameta-lijst scrapen.
+
 **Afbeeldingen importeren** — volgende stap, deze week (besluit Silvana, 2026-12-15). Silvana maakt de
 afbeeldingen zelf: **geen afbeeldingen uit het spel of van gameta** (copyright). Als ze ze aanlevert: vraag
 formaat/naamgeving af, koppel per item-id (collecties, buren, etc.) en houd het app-formaat licht.
