@@ -43,6 +43,16 @@ alleen voor de items (vissen, insecten, enz.).
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-22 — Profiel: Totale voortgang en Meldingen onder Premium (sessie 2, deel 31)
+
+- Silvana: "notificaties moet ook nog onder premium en overall collections ook, deze zie ik op profiel staan." →
+  op Profiel staan de kaarten **Totale voortgang** (Premium-slot) en **Meldingen** nu direct onder de Premium-kaart
+  (eerst stond Totale voortgang bovenaan onder de spelerkaart en Meldingen onder Instellingen).
+  Volgorde nu: spelerkaart, per collectie, Account & Cloud Save, Premium, Totale voortgang, Meldingen, Feedback,
+  Instellingen, Over de app. Op het Premium-scherm stonden beide al in de lijst met voordelen.
+- Tussendoor: Silvana dacht dat Engels niet volledig vertaald was, maar dat kwam door de automatische vertaling
+  van haar browser. Niets aan de app veranderd.
+
 ## 2026-12-22 — Kleding: lange Nederlandse namen in losse woorden (sessie 2, deel 30)
 
 - Silvana: "dinosaurusonesie mag dinosaurus onesie, 2 woorden." → ~300 NL-namen aangepast in

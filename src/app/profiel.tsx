@@ -43,18 +43,6 @@ export default function ProfileScreen() {
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottomSpace }]}>
         <PlayerCard />
 
-        {premium ? (
-          <Card title={t.profile.overall}>
-            <View style={styles.overallRow}>
-              <Text style={styles.big}>{pct}%</Text>
-              <Text style={styles.muted}>{t.collections.progress(done, total)}</Text>
-            </View>
-            <ProgressBar value={done} total={total} />
-          </Card>
-        ) : (
-          <PremiumLock title={t.profile.overall} text={t.premium.lockedProgress} />
-        )}
-
         <Text style={styles.section}>{t.profile.perCollection}</Text>
         {stats.map((s) => (
           <CollectionRow key={s.collection.id} stat={s} />
@@ -79,6 +67,29 @@ export default function ProfileScreen() {
               {t.profile.premiumCta}
             </Link>
           )}
+        </Card>
+
+        {/* Premium-onderdelen bij elkaar onder de Premium-kaart (wens Silvana, 2026-12-22) */}
+        {premium ? (
+          <Card title={t.profile.overall}>
+            <View style={styles.overallRow}>
+              <Text style={styles.big}>{pct}%</Text>
+              <Text style={styles.muted}>{t.collections.progress(done, total)}</Text>
+            </View>
+            <ProgressBar value={done} total={total} />
+          </Card>
+        ) : (
+          <PremiumLock title={t.profile.overall} text={t.premium.lockedProgress} />
+        )}
+
+        <Card title={`🔔 ${t.notifications.title}`}>
+          <Text style={styles.body}>
+            {t.premium.featNotifications}
+            {premium ? '' : `  ✨ ${t.profile.premium}`}
+          </Text>
+          <Link href="/meldingen" style={styles.link}>
+            {`${t.notifications.title} ›`}
+          </Link>
         </Card>
 
         <Card title={`💬 ${t.feedback.title}`}>
@@ -108,16 +119,6 @@ export default function ProfileScreen() {
             value={server ?? 'europe'}
             onChange={setServer}
           />
-        </Card>
-
-        <Card title={`🔔 ${t.notifications.title}`}>
-          <Text style={styles.body}>
-            {t.premium.featNotifications}
-            {premium ? '' : `  ✨ ${t.profile.premium}`}
-          </Text>
-          <Link href="/meldingen" style={styles.link}>
-            {`${t.notifications.title} ›`}
-          </Link>
         </Card>
 
         <Card title={`ℹ️ ${t.profile.about}`}>
