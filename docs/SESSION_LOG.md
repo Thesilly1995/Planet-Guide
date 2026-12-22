@@ -43,6 +43,15 @@ alleen voor de items (vissen, insecten, enz.).
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-22 — Kleding: lange Nederlandse namen in losse woorden (sessie 2, deel 30)
+
+- Silvana: "dinosaurusonesie mag dinosaurus onesie, 2 woorden." → ~300 NL-namen aangepast in
+  `translations/clothing.txt` en `clothing-sets.txt`: koppeltekens tussen setnaam en kledingstuk worden spaties
+  (Wolkenwals jurk, Legato schoenen), lange samenstellingen gesplitst (basketbal shirt, spijker tuinbroek,
+  winter handschoenen, handdoek tulband, plateau schoenen, driehoek oorbellen), Ontdekkingsreiziger → Ontdekker.
+  Kleurcombinaties blijven met koppelteken (zwart-wit, groen-zilveren). Alleen Nederlands; andere talen ongewijzigd.
+  Hulpscript voor de splitsing stond in de scratchpad (eenmalig).
+
 ## 2026-12-22 — Kleding: alleen namen, geen icoontjes, geen bronvermelding (sessie 2, deel 29)
 
 - Silvana: "Ik bedoel alles. Gewoon alleen de namen. De bronvermelding mag eruit." → alle 796 kaarten bij Kleding
