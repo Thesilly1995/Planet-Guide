@@ -35,10 +35,10 @@ Expo/React Native-API's gebruikt. Native tabs komen op SDK 57 nog uit
 ## Structuur
 
 - `src/app/` — routes. **Geen tabbalk meer** (besluit 2026-12-20): `index` (Home) is een "telefoonscherm"
-  met app-icoontjes (alle collecties + Buren, Greenmarket, Codes, Kweken, Meldingen, Cloud Save, Feedback, Premium;
+  met app-icoontjes (Omnidex + Vignettes + Buren, Greenmarket, Codes, Kweken, Meldingen, Cloud Save, Feedback, Premium;
   Profiel zit alleen in de onderbalk); elk scherm is een Stack-scherm met terug-knop. Onderin altijd `BottomNav` (links Zoeken →
   `zoeken`, midden Home, rechts Profiel); de advertentiebanner staat daar direct boven. `profiel` (spelerkaart + voortgang + instellingen taal/weergave/server; serverkeuze via `use-server`, bij de eerste start eerst `server-welcome`),
-  `collectie/[id]` (generiek collectiescherm, ook vignettes en recepten), `kweken` (kweekbomen bloemen), `codes` (alle codes), `markt` (Greenmarket: spelers delen zelf crop-prijzen + Star Code via Supabase, `supabase/market.sql`; Home-kaart `market-bar`; NIET van gameta halen, hun voorwaarden verbieden scrapen), `buren` (buren + verjaardagsagenda; vriendschapslevel = voortgang onder collectie-id `buren`), `meldingen` (meldingsinstellingen; updatemelding gratis/altijd aan, rest Premium), `feedback` (openbare feedback, SQL in `supabase/feedback.sql`), `account` (Cloud Save), `premium`, `privacy`.
+  `omnidex` (overzicht: Wezens/Planten/Gerechten/Meubels/Kleding (komt binnenkort)/Diversen, zie `src/lib/omnidex.ts`), `omnidex/wezens` (vissen/insecten/zeekust met 3 knoppen, `?tab=`), `collectie/[id]` (generiek collectiescherm, ook vignettes en recepten), `kweken` (kweekbomen bloemen), `codes` (alle codes), `markt` (Greenmarket: spelers delen zelf crop-prijzen + Star Code via Supabase, `supabase/market.sql`; Home-kaart `market-bar`; NIET van gameta halen, hun voorwaarden verbieden scrapen), `buren` (buren + verjaardagsagenda; vriendschapslevel = voortgang onder collectie-id `buren`), `meldingen` (meldingsinstellingen; updatemelding gratis/altijd aan, rest Premium), `feedback` (openbare feedback, SQL in `supabase/feedback.sql`), `account` (Cloud Save), `premium`, `privacy`.
 - `src/data/collections/` — één bestand per collectie; registry in `index.ts`.
 - `src/data/neighbours.ts` — gegenereerd door `scripts/gameta/import_neighbours.py` (nl via
   `translations/neighbours-nl.txt`; "Luca Arbor" en eigennamen nooit vertalen).

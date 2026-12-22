@@ -8,6 +8,7 @@ import { COLLECTIONS } from '@/data/collections';
 import { NEIGHBOURS } from '@/data/neighbours';
 import { useLanguage } from '@/hooks/use-language';
 import { tr } from '@/lib/localize';
+import { collectionLink } from '@/lib/omnidex';
 
 const MAX_RESULTS = 80;
 
@@ -49,7 +50,7 @@ export default function SearchScreen() {
             emoji: item.emoji ?? c.icon,
             name,
             where: title,
-            href: { pathname: '/collectie/[id]', params: { id: c.id, item: item.id } },
+            href: collectionLink(c.id, item.id),
           });
         }
       }

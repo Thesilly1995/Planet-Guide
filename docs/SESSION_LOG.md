@@ -39,6 +39,29 @@ alleen voor de items (vissen, insecten, enz.).
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-22 — Omnidex: één app op Home voor alle collecties (sessie 2, deel 26)
+
+- **Wens Silvana** (met een screenshot van een andere app als voorbeeld voor de indeling; we kopiëren geen
+  afbeeldingen of ontwerp, alleen het idee): een app **Omnidex** met categoriekaarten.
+  - Onder **Wezens** komen vissen, insecten en kustwezens, met bovenin 3 knoppen.
+  - Onder **Planten** komen gewassen, bloemen, bomen en wilde ingrediënten.
+- **Keuzes Silvana:**
+  - Gerechten (= recepten), Meubels en Diversen (= materialen) werken gewoon, want die data is er al.
+    Alleen **Kleding** toont "Komt binnenkort".
+  - De losse icoontjes van al deze collecties gaan weg van Home.
+- **Gebouwd:**
+  - `src/lib/omnidex.ts`: categorieën, de wezens-collecties en `collectionLink()`. Wezens openen in de Omnidex,
+    de rest gaat naar `/collectie/[id]`.
+  - `src/app/omnidex/index.tsx`: overzicht met 6 kaarten (emoji op kleurverloop, "x van y" en een balkje),
+    bovenin het totaal ("0 van 1824 gevonden").
+  - `src/app/omnidex/wezens.tsx`: het collectiescherm met de knoppen 🐟 Vissen / 🦋 Insecten / 🐚 Zeekust (`?tab=`).
+    `CollectionScreen` heeft daarvoor de props `title` en `switcher`.
+  - Home: het Omnidex-icoontje staat vooraan. Vissen, Insecten, Zeekust, Gewassen, Recepten, Meubels en
+    Materialen staan niet meer los; Vignettes, Buren, Greenmarket enz. blijven.
+  - Zoeken en de voortgangslijst op Profiel linken wezens nu naar `/omnidex/wezens?tab=…&item=…`.
+  - Teksten staan in `t.omnidex.*` in 6 talen. "Omnidex" blijft overal zo staan.
+- Getest op web: Home, het overzicht, wisselen naar Insecten (URL `?tab=insecten`) en de zoeklink naar een vis.
+
 ## 2026-12-22 — Planeet-icoontje overal gelijk aan Home
 
 - **Wens Silvana:** alle planeet-icoontjes (🪐) moeten hetzelfde worden als het logo linksboven op Home.

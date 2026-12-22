@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { COLLECTIONS } from '@/data/collections';
 import type { CollectionDef } from '@/data/types';
 import { countDone, useProgress } from '@/hooks/use-progress';
+import { collectionLink } from '@/lib/omnidex';
 
 export interface CollectionStat {
   collection: CollectionDef;
@@ -32,6 +33,7 @@ export function useCollectionStats(): { stats: CollectionStat[]; done: number; t
   }, [data]);
 }
 
+/** Link naar een collectie (wezens openen in de Omnidex). */
 export function collectionHref(id: string) {
-  return { pathname: '/collectie/[id]', params: { id } } as const;
+  return collectionLink(id);
 }

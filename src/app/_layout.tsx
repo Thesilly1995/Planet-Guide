@@ -78,6 +78,8 @@ function AppContent() {
           <Stack.Screen name="profiel" />
           <Stack.Screen name="zoeken" />
           <Stack.Screen name="collectie/[id]" />
+          <Stack.Screen name="omnidex/index" />
+          <Stack.Screen name="omnidex/wezens" />
           <Stack.Screen name="account" />
           <Stack.Screen name="premium" />
           <Stack.Screen name="privacy" />

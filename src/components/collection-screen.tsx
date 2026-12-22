@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { type Href, useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { type ReactNode, useMemo, useState } from 'react';
 import { FlatList, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { DisclaimerBox } from '@/components/disclaimer-box';
@@ -56,9 +56,15 @@ export function CollectionScreen({
   collection,
   showBack,
   initialItemId,
+  title,
+  switcher,
 }: {
   collection: CollectionDef;
   showBack?: boolean;
+  /** Andere koptitel (bv. "Wezens" in de Omnidex). */
+  title?: string;
+  /** Extra knoppen bovenin de kop, boven de sub-tabs (Omnidex: vissen/insecten/kustwezens). */
+  switcher?: ReactNode;
   /** Opent meteen het detailvenster van dit item (bv. vanuit Zoeken). */
   initialItemId?: string;
 }) {
@@ -321,9 +327,10 @@ export function CollectionScreen({
       <ScreenHeader
         gradient={collection.gradient}
         icon={collection.icon}
-        title={tr(collection.title, language)}
+        title={title ?? tr(collection.title, language)}
         subtitle={t.collections.progress(done, subItems.length)}
         showBack={showBack}>
+        {switcher}
         {subOptions && <Segmented options={subOptions} value={sub} onChange={setSub} onDark wrap />}
       </ScreenHeader>
 

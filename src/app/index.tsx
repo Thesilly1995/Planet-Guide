@@ -14,6 +14,7 @@ import { useLanguage } from '@/hooks/use-language';
 import { usePremium } from '@/hooks/use-premium';
 import { formatBirthday, upcomingBirthdays } from '@/lib/birthdays';
 import { tr } from '@/lib/localize';
+import { OMNIDEX_COLLECTION_IDS } from '@/lib/omnidex';
 
 const HEADER_PLANET = require('@/assets/images/header-planet.png');
 
@@ -49,7 +50,9 @@ export default function HomeScreen() {
   const next = birthdays[0];
 
   const apps: AppTile[] = [
-    ...COLLECTIONS.map((c) => ({
+    { key: 'omnidex', label: t.omnidex.title, emoji: '📖', gradient: ['#7ED9C0', '#8C7BFF'], href: '/omnidex' },
+    // Wezens, planten, gerechten, meubels en materialen zitten in de Omnidex (besluit Silvana 2026-12-22).
+    ...COLLECTIONS.filter((c) => !OMNIDEX_COLLECTION_IDS.includes(c.id)).map((c) => ({
       key: c.id,
       label: tr(c.shortTitle ?? c.title, language),
       emoji: c.icon,
