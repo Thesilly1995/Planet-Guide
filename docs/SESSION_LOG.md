@@ -9,7 +9,13 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 werkt zodra Supabase is opgezet (stap 3b hieronder).
 
 **Kleding in de Omnidex** — de enige lege Omnidex-kaart ("Komt binnenkort"). Silvana zoekt de kleding zelf op en
-levert hem aan (2026-12-22). Dan een collectie `kleding` maken (zoals meubels: categorieën als sub-tabs/groepen), in
+levert hem aan (2026-12-22).
+**Daarna:** Silvana vroeg om alle kleding (±723) van gameta.gg/petit-planet/clothes over te nemen
+(naam, type, zeldzaamheid, hoe te verkrijgen + munten; sorteren op Outfits, Tops, Broeken, Schoenen, Sokken,
+Hoofdaccessoires, Gezicht, Oor, Hand, Handhelds, Ogen, Wenkbrauwen, Huidskleur, Hulpmiddelen).
+Dat heb ik **niet** gedaan, omdat de voorwaarden van gameta (§4) bulk overnemen en hergebruik in een app expliciet verbieden.
+Voorgestelde alternatieven: Silvana levert screenshots uit het spel aan (zoals in docs/content-toevoegen.md), of ze vraagt
+gameta om toestemming. De indeling in 14 categorieën staat al vast. Dan een collectie `kleding` maken (zoals meubels: categorieën als sub-tabs/groepen), in
 `OMNIDEX_CATEGORIES` aan `clothing` koppelen en in 6 talen vertalen. Geen namen verzinnen en geen gameta-lijst scrapen.
 
 **Afbeeldingen importeren** — volgende stap, deze week (besluit Silvana, 2026-12-15). Silvana maakt de
