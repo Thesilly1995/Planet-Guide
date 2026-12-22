@@ -1,5 +1,6 @@
 import type { CollectionDef } from '@/data/types';
 
+import { clothingCollection } from './clothing';
 import { cropsCollection } from './crops';
 import { fishCollection } from './fish';
 import { furnitureCollection } from './furniture';
@@ -17,6 +18,7 @@ export const COLLECTIONS: CollectionDef[] = [
   cropsCollection,
   materialsCollection,
   furnitureCollection,
+  clothingCollection,
   vignettesCollection,
   recipesCollection,
 ];
