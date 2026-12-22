@@ -45,11 +45,19 @@ export function cropInfo(key: string, language: Language) {
   return { emoji: c?.emoji ?? '🌱', name: c ? tr(c.label, language) : key };
 }
 
-/** Star Code netjes maken: hoofdletters, alleen letters/cijfers/streepjes. */
-export function normalizeStarCode(code: string) {
-  return code.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+/** Vast voorvoegsel van de Star Code per server (opgegeven door Silvana, 2026-12-22). */
+export const STAR_CODE_PREFIX: Record<Server, string> = { america: 'USA-', europe: 'EUR-', asia: 'ASIA-', 'tw-hk-mo': 'THM-' };
+/** Na het voorvoegsel komen 8 tekens. */
+export const STAR_CODE_LENGTH = 8;
+
+/** Het deel na het voorvoegsel: hoofdletters/cijfers, max. 8. Plakt iemand de hele code, dan valt het voorvoegsel weg. */
+export function starCodeSuffix(input: string, server: Server) {
+  let v = input.toUpperCase().replace(/\s/g, '');
+  const prefix = STAR_CODE_PREFIX[server];
+  if (v.startsWith(prefix)) v = v.slice(prefix.length);
+  return v.replace(/[^A-Z0-9]/g, '').slice(0, STAR_CODE_LENGTH);
 }
-export const isValidStarCode = (code: string) => /^[A-Z0-9-]{4,24}$/.test(code);
+export const isValidStarCodeSuffix = (suffix: string) => new RegExp(`^[A-Z0-9]{${STAR_CODE_LENGTH}}$`).test(suffix);
 
 export async function fetchMarket(server: Server): Promise<MarketShare[]> {
   const { data, error } = await supabase
@@ -105,12 +113,21 @@ export async function myShareId(server: Server) {
   return (await loadMine())[server] ?? null;
 }
 
-export async function loadStarCode() {
-  return (await AsyncStorage.getItem(MARKET_STAR_CODE_KEY)) ?? '';
+/** Laatst gedeelde Star Code, als hij bij deze server hoort (anders leeg). Geeft alleen het deel na het voorvoegsel. */
+export async function loadStarCodeSuffix(server: Server) {
+  const code = (await AsyncStorage.getItem(MARKET_STAR_CODE_KEY)) ?? '';
+  return code.startsWith(STAR_CODE_PREFIX[server]) ? starCodeSuffix(code, server) : '';
 }
 
-export async function shareMarket(server: Server, starCode: string, prices: CropPrice[]): Promise<number> {
-  const code = normalizeStarCode(starCode);
+/** Crops van vandaag: de crops die op deze server het vaakst gedeeld zijn (iedereen heeft dezelfde). */
+export function todaysCrops(shares: MarketShare[]) {
+  return rankCrops(shares)
+    .slice(0, 3)
+    .map((r) => r.crop);
+}
+
+export async function shareMarket(server: Server, suffix: string, prices: CropPrice[]): Promise<number> {
+  const code = STAR_CODE_PREFIX[server] + starCodeSuffix(suffix, server);
   await AsyncStorage.setItem(MARKET_STAR_CODE_KEY, code);
   const { data, error } = await supabase.rpc('share_market', {
     p_server: server,

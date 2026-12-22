@@ -49,7 +49,15 @@ De builds van 14-12-2026 zijn testbuilds; niet insturen.
   - Zelf de game-servers benaderen is reverse-engineering van het spel. Dat is tegen de voorwaarden van het spel en
     kan stoppen of tot problemen leiden.
   - De handmatige invoer blijft daarom.
-- **Voorgesteld om het invullen sneller te maken (nog niet gebouwd, wacht op akkoord):**
+- **Sneller invullen — akkoord Silvana en gebouwd (zelfde dag):**
+  - Vast voorvoegsel per server (opgegeven door Silvana): Amerika **USA-**, Europa **EUR-**, Azië **ASIA-**,
+    TW/HK/MO **THM-**. Daarna 8 tekens (A–Z/0–9).
+    - Het voorvoegsel staat vast in het invoerveld; plak je de hele code, dan wordt hij goed overgenomen.
+    - `market.sql` controleert ook dat het voorvoegsel bij de server hoort.
+  - De crops van vandaag (de 3 die op deze server het vaakst gedeeld zijn) worden vooraf geselecteerd.
+    Vul je bij een crop geen prijs in, dan wordt die crop overgeslagen.
+  - Hint "In het spel: Star Code → Mijn Star Code." staat in 6 talen.
+- Oorspronkelijk voorstel:
   - de crops van vandaag vooraf selecteren op basis van wat anderen al deelden, zodat je alleen prijzen typt;
   - het voorvoegsel per server tonen (EUR- bij Europa; de andere voorvoegsels eerst navragen);
   - een hint "In het spel: Star Code → Mijn Star Code".
