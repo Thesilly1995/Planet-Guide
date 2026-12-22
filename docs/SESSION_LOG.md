@@ -39,6 +39,21 @@ alleen voor de items (vissen, insecten, enz.).
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-22 — Vraag: markt automatisch ophalen met alleen de Star Code?
+
+- Silvana stuurde een screenshot van een andere app (waarschijnlijk die van gameta): je vult alleen je Star Code in
+  ("EUR- 8 letters"), en die app haalt je Greenmarket-prijzen en Glenn's winkel zelf op.
+- **Antwoord:** dat kunnen wij niet netjes.
+  - Zo'n app leest de gegevens rechtstreeks uit de servers van het spel; daar is geen officiële, openbare API voor.
+  - Via gameta mag het niet (voorwaarden).
+  - Zelf de game-servers benaderen is reverse-engineering van het spel. Dat is tegen de voorwaarden van het spel en
+    kan stoppen of tot problemen leiden.
+  - De handmatige invoer blijft daarom.
+- **Voorgesteld om het invullen sneller te maken (nog niet gebouwd, wacht op akkoord):**
+  - de crops van vandaag vooraf selecteren op basis van wat anderen al deelden, zodat je alleen prijzen typt;
+  - het voorvoegsel per server tonen (EUR- bij Europa; de andere voorvoegsels eerst navragen);
+  - een hint "In het spel: Star Code → Mijn Star Code".
+
 ## 2026-12-22 — Greenmarket: spelers delen zelf crop-prijzen + Star Code (sessie 2, deel 25)
 
 - **Besluit Silvana:** de dagelijkse codecheck blijft staan.
