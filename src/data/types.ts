@@ -18,7 +18,7 @@ export interface CollectionItem {
   sub?: string;
   /** Lokaal plaatje (`require(...)`) of een URL. */
   image?: ImageSourcePropType | string;
-  /** Fallback als er (nog) geen plaatje is. */
+  /** Fallback als er (nog) geen plaatje is. Lege string = geen icoon, alleen de naam. */
   emoji?: string;
   /** Vrije info-regels in het detailvenster (bv. locatie, seizoen, prijs). */
   details?: { label: Localized; value: Localized | string }[];

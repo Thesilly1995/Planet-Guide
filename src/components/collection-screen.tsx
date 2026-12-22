@@ -610,6 +610,8 @@ function ItemVisual({
     const source = typeof item.image === 'string' ? { uri: item.image } : item.image;
     return <Image source={source} style={size} contentFit="contain" transition={150} />;
   }
+  // emoji: '' = bewust geen icoon, alleen de naam (bv. outfit-sets bij kleding)
+  if (item.emoji === '') return null;
   return (
     <View style={[size, styles.emojiWrap]}>
       <Text style={large ? styles.emojiLarge : styles.emoji}>{item.emoji ?? fallback}</Text>

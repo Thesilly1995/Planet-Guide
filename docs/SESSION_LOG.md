@@ -10,7 +10,7 @@ werkt zodra Supabase is opgezet (stap 3b hieronder).
 
 **~~Kleding in de Omnidex~~** — gebouwd 2026-12-22 (deel 27) met gegevens van petitplanetdex.com.
 Open punten voor Silvana: Huidskleur en Hulpmiddelen staan niet in de bron; categorienamen mag ze nog aanpassen;
-eventueel later de 43 outfit-sets als extra tab.
+de 43 outfit-sets staan erin (deel 28).
 
 **Afbeeldingen importeren** — volgende stap, deze week (besluit Silvana, 2026-12-15). Silvana maakt de
 afbeeldingen zelf: **geen afbeeldingen uit het spel of van gameta** (copyright). Als ze ze aanlevert: vraag
@@ -42,6 +42,15 @@ alleen voor de items (vissen, insecten, enz.).
 7. Bij elke nieuwe store-versie: `version` in `app.json` ophogen, en pas als hij in beide stores
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
+
+## 2026-12-22 — Kleding: 43 outfit-sets als tab "Sets" (sessie 2, deel 28)
+
+- Silvana: "Je mag ze erin zetten zonder icoon erbij. Gewoon alleen de namen." → nieuwe sub-tab **Sets** achteraan
+  bij Kleding. De kaart toont alleen de naam (geen emoji: `emoji: ''` betekent nu in `collection-screen` "geen icoon").
+- Detail per set: Kwaliteit, Hoe te verkrijgen, en **Onderdelen** (lijstje met de vertaalde namen van de stukken).
+  Gegevens uit de catalogus van petitplanetdex (naam, kwaliteit, bron, onderdelen; geen beschrijvingen).
+  Setbeloning (bv. "Lucasprout ×40") bewust weggelaten: dat item kennen we nog niet/vertaling onbekend.
+- Setnamen zelf vertaald: `scripts/petitplanetdex/translations/clothing-sets.txt`. Id's: `set-<slug>`.
 
 ## 2026-12-22 — Kleding in de Omnidex: 753 kledingstukken (sessie 2, deel 27)
 
