@@ -9,6 +9,7 @@ Gebruik:  python3 -I scripts/petitplanetdex/import_clothing.py [cachemap]
   translations/clothing.txt (regel: Engels|nl|es|pt|fr|de; besluit 2026-12-15: alles vertaald).
 - Pagina's worden in de cachemap bewaard en alleen opgehaald als ze ontbreken (0,8 s pauze,
   zodat we hun server niet belasten).
+- Geen icoontjes en geen bronvermelding in de app: alleen de namen (wens Silvana, 2026-12-22).
 - Accessoires hebben in de bron geen vak (hoofd/gezicht/oor/...): die verdelen we zelf op naam
   (ACC_RULES + ACC_OVERRIDE). id = slug van petitplanetdex (nooit wijzigen na release).
 """
@@ -233,12 +234,11 @@ out = [
     *[f"    {{ key: '{k}', label: {js(lbl)} }}," for k, _, lbl in SUBS],
     '  ],',
     "  statuses: ['owned'],",
-    f"  tips: [{{ text: {js(TIP)} }}],",
     '  items: [',
 ]
 for i, name, sub, details in items:
     det = ', '.join(f"{{ label: {js(d['label'])}, value: {js(d['value'])} }}" for d in details)
-    out.append(f"    {{ id: '{i}', name: {js(name)}, sub: '{sub}', emoji: '{emoji[sub]}', details: [{det}] }},")
+    out.append(f"    {{ id: '{i}', name: {js(name)}, sub: '{sub}', emoji: '', details: [{det}] }},")
 for i, name, sub, details, note in sorted(sets, key=lambda x: x[1]['nl'].lower()):
     det = ', '.join(f"{{ label: {js(d['label'])}, value: {js(d['value'])} }}" for d in details)
     out.append(f"    {{ id: '{i}', name: {js(name)}, sub: '{sub}', emoji: '', details: [{det}], note: {js(note)} }},")

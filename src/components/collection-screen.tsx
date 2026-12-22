@@ -232,7 +232,7 @@ export function CollectionScreen({
         accessibilityRole="button"
         accessibilityLabel={`${tr(item.name, language)}: ${statusLabel(s)}`}>
         <ItemVisual item={item} fallback={collection.icon} styles={styles} />
-        <Text style={styles.name} numberOfLines={2}>
+        <Text style={styles.name} numberOfLines={item.emoji === '' && !item.image ? 3 : 2}>
           {tr(item.name, language)}
         </Text>
         {collection.subTabsAreLocations && item.sub ? (

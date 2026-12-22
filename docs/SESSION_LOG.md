@@ -8,7 +8,7 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 **~~Balkje "beste prijzen" voor gewassen op Home~~** — gebouwd 2026-12-22 als eigen deelfunctie (Greenmarket, deel 25);
 werkt zodra Supabase is opgezet (stap 3b hieronder).
 
-**~~Kleding in de Omnidex~~** — gebouwd 2026-12-22 (deel 27) met gegevens van petitplanetdex.com.
+**~~Kleding in de Omnidex~~** — gebouwd 2026-12-22 (deel 27–29) met gegevens van petitplanetdex.com; alleen namen, geen icoontjes/bronvermelding.
 Open punten voor Silvana: Huidskleur en Hulpmiddelen staan niet in de bron; categorienamen mag ze nog aanpassen;
 de 43 outfit-sets staan erin (deel 28).
 
@@ -42,6 +42,12 @@ alleen voor de items (vissen, insecten, enz.).
 7. Bij elke nieuwe store-versie: `version` in `app.json` ophogen, en pas als hij in beide stores
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
+
+## 2026-12-22 — Kleding: alleen namen, geen icoontjes, geen bronvermelding (sessie 2, deel 29)
+
+- Silvana: "Ik bedoel alles. Gewoon alleen de namen. De bronvermelding mag eruit." → alle 796 kaarten bij Kleding
+  (stukken + sets) zonder emoji (`emoji: ''`); kaarten zonder icoon tonen de naam op max. 3 regels i.p.v. 2.
+  De tip "Gegevens: petitplanetdex.com…" is weg uit de app (de bron staat nog wel in script/AGENTS/log).
 
 ## 2026-12-22 — Kleding: 43 outfit-sets als tab "Sets" (sessie 2, deel 28)
 
