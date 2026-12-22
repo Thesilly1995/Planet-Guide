@@ -46,6 +46,8 @@ De builds van 14-12-2026 zijn testbuilds; niet insturen.
 - Vanuit de hoofdsessie dezelfde `check_codes.py` gedraaid en samengevoegd, dus de code staat nu in de app.
 - **Actie Silvana:** in claude.ai/code bij de routine "Petit Pocket: dagelijkse codecheck" de repo
   Thesilly1995/Planet-Guide toevoegen. Anders kan de routine codes wel vinden, maar niet pushen.
+- **Opgelost (Silvana, 2026-12-22):** repo aan de routine toegevoegd. In de testrun van 12:49 stond de repo erin
+  ("Geen nieuwe codes"). Pushen is nog niet getest; dat gebeurt bij de eerstvolgende nieuwe code.
 
 ## 2026-12-21 — Serverkeuze bij eerste start + op Profiel (sessie 2, deel 24)
 
