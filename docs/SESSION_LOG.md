@@ -38,6 +38,15 @@ alleen voor de items (vissen, insecten, enz.).
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-22 — Codecheck: nieuwe code handmatig doorgezet + probleem met de routine
+
+- De geplande codecheck vond vandaag **9T7BHKY6WLQD** (geldig t/m 2026-12-24) en vulde de einddatum
+  van **8BPTGJZNWM8Z** aan (2026-12-17). Pushen mislukte (403), omdat de repo niet aan de sessie van de
+  routine gekoppeld is en add_repo daar niet beschikbaar was.
+- Vanuit de hoofdsessie dezelfde `check_codes.py` gedraaid en samengevoegd, dus de code staat nu in de app.
+- **Actie Silvana:** in claude.ai/code bij de routine "Petit Pocket: dagelijkse codecheck" de repo
+  Thesilly1995/Planet-Guide toevoegen. Anders kan de routine codes wel vinden, maar niet pushen.
+
 ## 2026-12-21 — Serverkeuze bij eerste start + op Profiel (sessie 2, deel 24)
 
 - **Wens Silvana:** bij de eerste keer openen een pagina waar de speler kiest op welke server ze zitten

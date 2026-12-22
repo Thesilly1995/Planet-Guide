@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T00:00:00Z",
+  "updatedAt": "2026-12-22T12:43:57Z",
   "announcement": {
     "nl": "De collecties worden de komende tijd stap voor stap aangevuld.",
     "en": "The collections will be filled in step by step over the coming weeks.",
@@ -11,6 +11,10 @@
   "events": [],
   "codes": [
     {
+      "code": "9T7BHKY6WLQD",
+      "expires": "2026-12-24"
+    },
+    {
       "code": "PTPL1204PLANET",
       "expires": null
     },
@@ -20,7 +24,7 @@
     },
     {
       "code": "8BPTGJZNWM8Z",
-      "expires": null
+      "expires": "2026-12-17"
     },
     {
       "code": "PTPL1204GA",
