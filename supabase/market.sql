@@ -10,7 +10,8 @@ create table if not exists petit_planet_market (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
   server text not null check (server in ('america', 'europe', 'asia', 'tw-hk-mo')),
-  star_code text not null check (star_code ~ '^[A-Z0-9-]{4,24}$'),
+  -- Voorvoegsel per server: USA- (america), EUR- (europe), ASIA- (asia), THM- (tw-hk-mo), dan 8 tekens.
+  star_code text not null check (star_code ~ '^(USA|EUR|ASIA|THM)-[A-Z0-9]{8}$'),
   -- [{"crop":"potato","coin":42}, ...] — 1 tot 3 crops, gecontroleerd in share_market().
   prices jsonb not null,
   owner_hash text not null,
@@ -43,6 +44,9 @@ declare
   item jsonb;
   new_id bigint;
 begin
+  if code !~ ('^' || case p_server when 'america' then 'USA' when 'europe' then 'EUR' when 'asia' then 'ASIA' when 'tw-hk-mo' then 'THM' else 'X' end || '-[A-Z0-9]{8}$') then
+    raise exception 'invalid_code';
+  end if;
   if jsonb_typeof(p_prices) <> 'array' or jsonb_array_length(p_prices) not between 1 and 3 then
     raise exception 'invalid_prices';
   end if;

@@ -14,13 +14,16 @@ import { tr } from '@/lib/localize';
 import {
   cropInfo,
   deleteMyShare,
-  isValidStarCode,
-  loadStarCode,
+  isValidStarCodeSuffix,
+  loadStarCodeSuffix,
   MARKET_CROPS,
   MarketError,
   myShareId,
-  normalizeStarCode,
   shareMarket,
+  STAR_CODE_LENGTH,
+  STAR_CODE_PREFIX,
+  starCodeSuffix,
+  todaysCrops,
 } from '@/lib/market';
 
 const MAX_CROPS = 3;
@@ -45,9 +48,17 @@ export default function MarketScreen() {
   const [message, setMessage] = useState<{ text: string; ok: boolean } | null>(null);
   const [mineId, setMineId] = useState<number | null>(null);
 
+  const [touched, setTouched] = useState(false);
+
   useEffect(() => {
-    loadStarCode().then(setStarCode);
-  }, []);
+    if (server) loadStarCodeSuffix(server).then(setStarCode);
+  }, [server]);
+
+  // De crops van vandaag (wat anderen al deelden) staan vast klaar, zolang je zelf nog niets gekozen hebt.
+  const suggested = todaysCrops(shares);
+  useEffect(() => {
+    if (!touched && suggested.length > 0) setPrices((list) => (list.length === 0 ? suggested.map((crop) => ({ crop, coin: '' })) : list));
+  }, [touched, suggested.join(',')]);
   useEffect(() => {
     if (server) myShareId(server).then(setMineId);
   }, [server, shares]);
@@ -56,6 +67,7 @@ export default function MarketScreen() {
 
   const toggleCrop = (crop: string) => {
     setMessage(null);
+    setTouched(true);
     setPrices((list) =>
       list.some((p) => p.crop === crop)
         ? list.filter((p) => p.crop !== crop)
@@ -67,18 +79,26 @@ export default function MarketScreen() {
 
   const submit = async () => {
     if (!server) return;
-    const code = normalizeStarCode(starCode);
     const filled = prices.filter((p) => Number(p.coin) > 0).map((p) => ({ crop: p.crop, coin: Number(p.coin) }));
-    if (!isValidStarCode(code)) return setMessage({ text: t.market.invalidCode, ok: false });
+    if (!isValidStarCodeSuffix(starCode)) return setMessage({ text: t.market.invalidCode, ok: false });
     if (filled.length === 0) return setMessage({ text: t.market.pickCrop, ok: false });
     setBusy(true);
     try {
-      await shareMarket(server, code, filled);
+      await shareMarket(server, starCode, filled);
+      setTouched(true);
       setPrices([]);
       setMessage({ text: t.market.shared, ok: true });
       await refresh();
     } catch (e) {
-      setMessage({ text: e instanceof MarketError && e.kind === 'rate_limited' ? t.market.rateLimited : t.market.error, ok: false });
+      setMessage({
+        text:
+          e instanceof MarketError && e.kind === 'rate_limited'
+            ? t.market.rateLimited
+            : e instanceof MarketError && e.kind === 'invalid'
+              ? t.market.invalidCode
+              : t.market.error,
+        ok: false,
+      });
     } finally {
       setBusy(false);
     }
@@ -173,16 +193,22 @@ export default function MarketScreen() {
             <Card title={`📤 ${t.market.shareTitle}`}>
               <Text style={styles.muted}>{t.market.shareIntro}</Text>
               <Text style={styles.label}>{t.market.starCode}</Text>
-              <TextInput
-                value={starCode}
-                onChangeText={(v) => setStarCode(normalizeStarCode(v))}
-                placeholder={t.market.starCodePlaceholder}
-                placeholderTextColor={colors.inkSoft}
-                autoCapitalize="characters"
-                autoCorrect={false}
-                maxLength={24}
-                style={styles.input}
-              />
+              <View style={styles.codeRow}>
+                <Text style={styles.codePrefix}>{server ? STAR_CODE_PREFIX[server] : ''}</Text>
+                <TextInput
+                  value={starCode}
+                  onChangeText={(v) => server && setStarCode(starCodeSuffix(v, server))}
+                  placeholder={t.market.starCodePlaceholder}
+                  placeholderTextColor={colors.inkSoft}
+                  autoCapitalize="characters"
+                  autoCorrect={false}
+                  maxLength={STAR_CODE_LENGTH + 6}
+                  style={styles.codeInput}
+                  accessibilityLabel={t.market.starCode}
+                />
+              </View>
+              <Text style={styles.note}>{t.market.starCodeHint}</Text>
+              {!touched && suggested.length > 0 ? <Text style={styles.ok}>{t.market.todaysCrops}</Text> : null}
               <View style={styles.pills}>
                 {MARKET_CROPS.map((c) => {
                   const active = prices.some((p) => p.crop === c.key);
@@ -272,6 +298,17 @@ function makeStyles(c: ThemeColors) {
       fontSize: 15,
       color: c.ink,
     },
+    codeRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: c.surfaceSoft,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: c.line,
+      paddingHorizontal: 12,
+    },
+    codePrefix: { fontSize: 16, fontWeight: '800', color: c.ink },
+    codeInput: { flex: 1, paddingVertical: 10, paddingHorizontal: 4, fontSize: 16, fontWeight: '600', color: c.ink, letterSpacing: 1 },
     pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     pill: { borderRadius: 999, borderWidth: 1, borderColor: c.line, backgroundColor: c.card, paddingVertical: 7, paddingHorizontal: 12 },
     pillActive: { backgroundColor: c.accent, borderColor: c.accent },
