@@ -38,6 +38,24 @@ alleen voor de items (vissen, insecten, enz.).
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-22 — Idee "beste crop-prijzen" onderzocht: gameta staat automatisch ophalen niet toe
+
+- **Wens Silvana:** onder de verjaardagskalender op Home een balkje met de beste Greenmarket-prijzen per crop
+  (nu aardappel, aardbei en peper; dat wisselt), met de Star Code van de planeet waar je heen moet (bv. EUR-…).
+  Dit moet dagelijks/automatisch bijgewerkt worden.
+- **Onderzocht** (gameta.gg/petit-planet/greenmarket):
+  - De prijzen komen van Star Codes die spelers daar zelf delen.
+  - De codes zijn afgeschermd ("EUR-••••••••", knop "Show" met een Cloudflare-botcontrole).
+  - robots.txt verbiedt `/api/`.
+  - De **gebruiksvoorwaarden van gameta (§4) verbieden expliciet** scrapers, crawlers, agents en
+    browserautomatisering, en het hergebruiken van hun content in datasets/tools.
+- **Gevolg:** dit balkje bouwen op gameta-data kan niet netjes.
+  - **Dit geldt ook voor de bestaande dagelijkse codecheck** (`check_codes.py`) en de eerdere imports via
+    `scripts/gameta/`. Aan Silvana voorgelegd wat ze daarmee wil.
+- **Alternatieven:**
+  - een eigen "deel je Star Code + prijzen"-functie in de app via Supabase (spelers vullen het zelf in);
+  - gameta om toestemming of een officiële feed vragen.
+
 ## 2026-12-22 — Codecheck: nieuwe code handmatig doorgezet + probleem met de routine
 
 - De geplande codecheck vond vandaag **9T7BHKY6WLQD** (geldig t/m 2026-12-24) en vulde de einddatum
