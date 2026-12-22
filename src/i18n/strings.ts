@@ -168,8 +168,8 @@ const nl = {
   omnidex: {
     title: 'Omnidex',
     categories: {
-      creatures: 'Wezens',
-      plants: 'Planten',
+      creatures: 'Dieren',
+      plants: 'Planten & gewassen',
       dishes: 'Gerechten',
       furniture: 'Meubels',
       clothing: 'Kleding',
@@ -543,7 +543,7 @@ const en: Strings = {
     title: 'Omnidex',
     categories: {
       creatures: 'Creatures',
-      plants: 'Plants',
+      plants: 'Plants & crops',
       dishes: 'Dishes',
       furniture: 'Furniture',
       clothing: 'Clothing',
@@ -905,7 +905,14 @@ const es: Strings = {
   },
   omnidex: {
     title: 'Omnidex',
-    categories: { creatures: 'Criaturas', plants: 'Plantas', dishes: 'Platos', furniture: 'Muebles', clothing: 'Ropa', misc: 'Varios' },
+    categories: {
+      creatures: 'Criaturas',
+      plants: 'Plantas y cultivos',
+      dishes: 'Platos',
+      furniture: 'Muebles',
+      clothing: 'Ropa',
+      misc: 'Varios',
+    },
     comingSoon: 'Próximamente',
     of: (done: number, total: number) => `${done} de ${total}`,
     found: (done: number, total: number) => `${done} de ${total} encontrados`,
@@ -1261,7 +1268,14 @@ const pt: Strings = {
   },
   omnidex: {
     title: 'Omnidex',
-    categories: { creatures: 'Criaturas', plants: 'Plantas', dishes: 'Pratos', furniture: 'Móveis', clothing: 'Roupas', misc: 'Diversos' },
+    categories: {
+      creatures: 'Criaturas',
+      plants: 'Plantas e cultivos',
+      dishes: 'Pratos',
+      furniture: 'Móveis',
+      clothing: 'Roupas',
+      misc: 'Diversos',
+    },
     comingSoon: 'Em breve',
     of: (done: number, total: number) => `${done} de ${total}`,
     found: (done: number, total: number) => `${done} de ${total} encontrados`,
@@ -1618,7 +1632,14 @@ const fr: Strings = {
   },
   omnidex: {
     title: 'Omnidex',
-    categories: { creatures: 'Créatures', plants: 'Plantes', dishes: 'Plats', furniture: 'Meubles', clothing: 'Vêtements', misc: 'Divers' },
+    categories: {
+      creatures: 'Créatures',
+      plants: 'Plantes et cultures',
+      dishes: 'Plats',
+      furniture: 'Meubles',
+      clothing: 'Vêtements',
+      misc: 'Divers',
+    },
     comingSoon: 'Bientôt disponible',
     of: (done: number, total: number) => `${done} sur ${total}`,
     found: (done: number, total: number) => `${done} sur ${total} trouvés`,
@@ -1978,7 +1999,7 @@ const de: Strings = {
     title: 'Omnidex',
     categories: {
       creatures: 'Lebewesen',
-      plants: 'Pflanzen',
+      plants: 'Pflanzen & Feldfrüchte',
       dishes: 'Gerichte',
       furniture: 'Möbel',
       clothing: 'Kleidung',

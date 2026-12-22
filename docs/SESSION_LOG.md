@@ -61,6 +61,9 @@ De builds van 14-12-2026 zijn testbuilds; niet insturen.
   - Zoeken en de voortgangslijst op Profiel linken wezens nu naar `/omnidex/wezens?tab=…&item=…`.
   - Teksten staan in `t.omnidex.*` in 6 talen. "Omnidex" blijft overal zo staan.
 - Getest op web: Home, het overzicht, wisselen naar Insecten (URL `?tab=insecten`) en de zoeklink naar een vis.
+- **Aanpassing (Silvana):** de kaart "Wezens" heet nu **"Dieren"** en "Planten" heet **"Planten & gewassen"**.
+  - In de andere talen: Plants & crops, Plantas y cultivos, Plantas e cultivos, Plantes et cultures, Pflanzen & Feldfrüchte.
+  - Kaarttitels mogen nu 2 regels hebben.
 
 ## 2026-12-22 — Planeet-icoontje overal gelijk aan Home
 

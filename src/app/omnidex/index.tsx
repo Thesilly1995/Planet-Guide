@@ -43,7 +43,7 @@ export default function OmnidexOverview() {
                 accessibilityLabel={t.omnidex.categories[cat.key]}
                 style={({ pressed }) => [pressed && { opacity: 0.8, transform: [{ scale: 0.98 }] }]}>
                 <LinearGradient colors={gradientFor(cat.gradient)} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.card}>
-                  <Text style={styles.cardTitle} numberOfLines={1}>
+                  <Text style={styles.cardTitle} numberOfLines={2}>
                     {t.omnidex.categories[cat.key]}
                   </Text>
                   <Text style={styles.cardCount}>{href ? t.omnidex.of(d, tot) : t.omnidex.comingSoon}</Text>
