@@ -50,6 +50,8 @@ De builds van 14-12-2026 zijn testbuilds; niet insturen.
   (eerst stond Totale voortgang bovenaan onder de spelerkaart en Meldingen onder Instellingen).
   Volgorde nu: spelerkaart, per collectie, Account & Cloud Save, Premium, Totale voortgang, Meldingen, Feedback,
   Instellingen, Over de app. Op het Premium-scherm stonden beide al in de lijst met voordelen.
+- Daarna: Meldingen blijft óók op Home (icoon "Alerts" in het Engels) — Silvana: "mag je zo laten".
+  De lijst **per collectie** is weg van Profiel voor gratis gebruikers; met Premium staat hij onder Totale voortgang.
 - Tussendoor: Silvana dacht dat Engels niet volledig vertaald was, maar dat kwam door de automatische vertaling
   van haar browser. Niets aan de app veranderd.
 
