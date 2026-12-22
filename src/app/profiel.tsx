@@ -43,11 +43,6 @@ export default function ProfileScreen() {
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: bottomSpace }]}>
         <PlayerCard />
 
-        <Text style={styles.section}>{t.profile.perCollection}</Text>
-        {stats.map((s) => (
-          <CollectionRow key={s.collection.id} stat={s} />
-        ))}
-
         <Card title={`☁️ ${t.profile.account}`}>
           <Text style={styles.body}>{session?.user.email ? t.profile.signedInAs(session.user.email) : t.profile.notSignedIn}</Text>
           {configured || session ? (
@@ -71,13 +66,20 @@ export default function ProfileScreen() {
 
         {/* Premium-onderdelen bij elkaar onder de Premium-kaart (wens Silvana, 2026-12-22) */}
         {premium ? (
-          <Card title={t.profile.overall}>
-            <View style={styles.overallRow}>
-              <Text style={styles.big}>{pct}%</Text>
-              <Text style={styles.muted}>{t.collections.progress(done, total)}</Text>
-            </View>
-            <ProgressBar value={done} total={total} />
-          </Card>
+          <>
+            <Card title={t.profile.overall}>
+              <View style={styles.overallRow}>
+                <Text style={styles.big}>{pct}%</Text>
+                <Text style={styles.muted}>{t.collections.progress(done, total)}</Text>
+              </View>
+              <ProgressBar value={done} total={total} />
+            </Card>
+            {/* Lijst per collectie alleen met Premium, onder Totale voortgang (wens Silvana, 2026-12-22) */}
+            <Text style={styles.section}>{t.profile.perCollection}</Text>
+            {stats.map((s) => (
+              <CollectionRow key={s.collection.id} stat={s} />
+            ))}
+          </>
         ) : (
           <PremiumLock title={t.profile.overall} text={t.premium.lockedProgress} />
         )}
