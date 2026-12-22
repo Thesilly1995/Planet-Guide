@@ -165,6 +165,20 @@ const nl = {
     language: 'Taal',
     names: { america: 'Amerika', europe: 'Europa', asia: 'Azië', 'tw-hk-mo': 'TW, HK, MO' },
   },
+  omnidex: {
+    title: 'Omnidex',
+    categories: {
+      creatures: 'Wezens',
+      plants: 'Planten',
+      dishes: 'Gerechten',
+      furniture: 'Meubels',
+      clothing: 'Kleding',
+      misc: 'Diversen',
+    },
+    comingSoon: 'Komt binnenkort',
+    of: (done: number, total: number) => `${done} van ${total}`,
+    found: (done: number, total: number) => `${done} van ${total} gevonden`,
+  },
   market: {
     starCodeHint: 'In het spel: Star Code → Mijn Star Code.',
     todaysCrops: 'De crops van vandaag staan al klaar: vul alleen je prijzen in.',
@@ -525,6 +539,20 @@ const en: Strings = {
     language: 'Language',
     names: { america: 'America', europe: 'Europe', asia: 'Asia', 'tw-hk-mo': 'TW, HK, MO' },
   },
+  omnidex: {
+    title: 'Omnidex',
+    categories: {
+      creatures: 'Creatures',
+      plants: 'Plants',
+      dishes: 'Dishes',
+      furniture: 'Furniture',
+      clothing: 'Clothing',
+      misc: 'Miscellaneous',
+    },
+    comingSoon: 'Coming soon',
+    of: (done: number, total: number) => `${done} of ${total}`,
+    found: (done: number, total: number) => `${done} of ${total} found`,
+  },
   market: {
     starCodeHint: 'In the game: Star Code → My Star Code.',
     todaysCrops: "Today's crops are already selected: just enter your prices.",
@@ -875,6 +903,13 @@ const es: Strings = {
     language: 'Idioma',
     names: { america: 'América', europe: 'Europa', asia: 'Asia', 'tw-hk-mo': 'TW, HK, MO' },
   },
+  omnidex: {
+    title: 'Omnidex',
+    categories: { creatures: 'Criaturas', plants: 'Plantas', dishes: 'Platos', furniture: 'Muebles', clothing: 'Ropa', misc: 'Varios' },
+    comingSoon: 'Próximamente',
+    of: (done: number, total: number) => `${done} de ${total}`,
+    found: (done: number, total: number) => `${done} de ${total} encontrados`,
+  },
   market: {
     starCodeHint: 'En el juego: Star Code → Mi Star Code.',
     todaysCrops: 'Los cultivos de hoy ya están elegidos: solo introduce tus precios.',
@@ -1223,6 +1258,13 @@ const pt: Strings = {
     continue: 'Continuar',
     language: 'Idioma',
     names: { america: 'América', europe: 'Europa', asia: 'Ásia', 'tw-hk-mo': 'TW, HK, MO' },
+  },
+  omnidex: {
+    title: 'Omnidex',
+    categories: { creatures: 'Criaturas', plants: 'Plantas', dishes: 'Pratos', furniture: 'Móveis', clothing: 'Roupas', misc: 'Diversos' },
+    comingSoon: 'Em breve',
+    of: (done: number, total: number) => `${done} de ${total}`,
+    found: (done: number, total: number) => `${done} de ${total} encontrados`,
   },
   market: {
     starCodeHint: 'No jogo: Star Code → Meu Star Code.',
@@ -1574,6 +1616,13 @@ const fr: Strings = {
     language: 'Langue',
     names: { america: 'Amérique', europe: 'Europe', asia: 'Asie', 'tw-hk-mo': 'TW, HK, MO' },
   },
+  omnidex: {
+    title: 'Omnidex',
+    categories: { creatures: 'Créatures', plants: 'Plantes', dishes: 'Plats', furniture: 'Meubles', clothing: 'Vêtements', misc: 'Divers' },
+    comingSoon: 'Bientôt disponible',
+    of: (done: number, total: number) => `${done} sur ${total}`,
+    found: (done: number, total: number) => `${done} sur ${total} trouvés`,
+  },
   market: {
     starCodeHint: 'Dans le jeu : Star Code → Mon Star Code.',
     todaysCrops: 'Les cultures du jour sont déjà choisies : indique seulement tes prix.',
@@ -1924,6 +1973,20 @@ const de: Strings = {
     continue: 'Weiter',
     language: 'Sprache',
     names: { america: 'Amerika', europe: 'Europa', asia: 'Asien', 'tw-hk-mo': 'TW, HK, MO' },
+  },
+  omnidex: {
+    title: 'Omnidex',
+    categories: {
+      creatures: 'Lebewesen',
+      plants: 'Pflanzen',
+      dishes: 'Gerichte',
+      furniture: 'Möbel',
+      clothing: 'Kleidung',
+      misc: 'Verschiedenes',
+    },
+    comingSoon: 'Demnächst',
+    of: (done: number, total: number) => `${done} von ${total}`,
+    found: (done: number, total: number) => `${done} von ${total} gefunden`,
   },
   market: {
     starCodeHint: 'Im Spiel: Star Code → Mein Star Code.',
