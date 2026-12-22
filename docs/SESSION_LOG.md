@@ -5,9 +5,8 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 
 ## 📌 Onthouden voor later (vaste lijst — bijwerken als iets klaar is)
 
-**Balkje "beste prijzen" voor gewassen op Home** — Silvana wil bovenaan Home (bij de volgende verjaardag)
-een balkje met de beste prijzen van de crops, zoals in haar voorbeeld-screenshot. Ze komt erop terug met
-hoe/waar die prijzen vandaan komen; niet zelf invullen.
+**~~Balkje "beste prijzen" voor gewassen op Home~~** — gebouwd 2026-12-22 als eigen deelfunctie (Greenmarket, deel 25);
+werkt zodra Supabase is opgezet (stap 3b hieronder).
 
 **Afbeeldingen importeren** — volgende stap, deze week (besluit Silvana, 2026-12-15). Silvana maakt de
 afbeeldingen zelf: **geen afbeeldingen uit het spel of van gameta** (copyright). Als ze ze aanlevert: vraag
@@ -21,6 +20,7 @@ alleen voor de items (vissen, insecten, enz.).
 3. **Feedback**: `supabase/feedback.sql` uitvoeren en het **beheerderswachtwoord** instellen (stap 5).
    Silvana heeft het wachtwoord zelf gekozen en weet het; het staat bewust niet in de repo
    (openbaar). Vraag haar het in te vullen in de SQL Editor.
+3b. **Greenmarket**: `supabase/market.sql` uitvoeren (stap 5c, ná feedback.sql).
 4. URL + anon key in `src/constants/supabase.ts` (stap 6), testen, daarna `eas update`/`eas build`.
 5. ~~Lokale expo-updates-wijzigingen in `main`~~ — gedaan 2026-12-14 (deel 24).
 
@@ -30,13 +30,40 @@ alleen voor de items (vissen, insecten, enz.).
 2. App Store Connect: nieuwe app aanmaken (bundle id uit `app.json`), `eas submit -p ios`, TestFlight.
 3. Google Play Console: nieuwe app aanmaken, eerste .aab handmatig uploaden (interne test).
 4. Store-teksten, screenshots, privacybeleid-URL, leeftijdsclassificatie, datavragenlijst
-   (feedback is openbaar + Supabase, AdMob, RevenueCat).
+   (feedback en gedeelde Star Codes/prijzen zijn openbaar + Supabase, AdMob, RevenueCat).
+   **Privacybeleid aanvullen** met de Greenmarket-delingen (Star Code + prijzen, 24 uur openbaar).
 5. RevenueCat-producten (€ 3/maand, € 30/jaar) en AdMob-ID's koppelen (zie setup-docs).
 6. **App Store-id** (Apple ID, alleen cijfers) invullen in `src/constants/store.ts` (`IOS_APP_STORE_ID`),
    anders heeft de update-popup op iOS geen knop "Bijwerken".
 7. Bij elke nieuwe store-versie: `version` in `app.json` ophogen, en pas als hij in beide stores
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
+
+## 2026-12-22 — Greenmarket: spelers delen zelf crop-prijzen + Star Code (sessie 2, deel 25)
+
+- **Besluit Silvana:** de dagelijkse codecheck blijft staan.
+  Voor de crop-prijzen komt er een **eigen deelfunctie** in plaats van gameta-data.
+- **Gebouwd:**
+  - `supabase/market.sql`: tabel `petit_planet_market` + RPC's `share_market`, `delete_own_market_share`,
+    `report_market_share` en `admin_delete_market_share`. Het gebruikt het toestel-token en het beheerderswachtwoord
+    uit feedback.sql.
+    - Delingen zijn 24 uur zichtbaar; er is één deling per toestel per server (opnieuw delen vervangt).
+    - Max. 3 crops per deling, munten 1–999, Star Code A–Z/0–9/- (4–24 tekens).
+    - Na 3 meldingen is een deling weg; er is een limiet op hoe vaak je mag delen.
+    - Setup-stap staat in `docs/supabase-setup.md` (5c).
+  - `src/lib/market.ts` (data + ranking per crop), `src/hooks/use-market.ts` (prijzen voor de eigen server).
+  - Home: onder de verjaardag een kaart **"💰 Beste prijzen vandaag"** met de top 3 crops en de hoogste prijs.
+    Tik op een crop → popup met de Star Code + kopiëren + "x min geleden" + melden.
+  - Nieuw icoontje **Greenmarket** (💰) → scherm `markt` met:
+    - per crop de top 5 planeten;
+    - je eigen deling (verwijderen);
+    - het formulier "Deel jouw prijzen": Star Code (wordt onthouden), 17 gewassen als keuze, max. 3, prijs per crop.
+  - Crops = de groepen onder "Gewassen" in de gewassen-collectie (`MARKET_CROPS`).
+  - Teksten staan in `t.market.*` in 6 talen.
+- **Werkt pas als Supabase is opgezet** (📌-lijst). Tot dan ziet de speler "wordt nog opgezet".
+  Getest op web met nagebootste Supabase-antwoorden: tonen, popup en delen werken.
+- **Aanname:** het moment waarop de prijzen resetten is niet bekend, daarom geldt een venster van 24 uur.
+  Als Silvana de resettijd per server weet, kan het exacter.
 
 ## 2026-12-22 — Idee "beste crop-prijzen" onderzocht: gameta staat automatisch ophalen niet toe
 

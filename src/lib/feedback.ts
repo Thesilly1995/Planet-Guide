@@ -35,7 +35,7 @@ function randomToken() {
   return s;
 }
 
-async function getToken() {
+export async function getToken() {
   let token = await AsyncStorage.getItem(FEEDBACK_TOKEN_KEY);
   if (!token) {
     token = randomToken();

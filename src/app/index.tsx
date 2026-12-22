@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { DisclaimerBox } from '@/components/disclaimer-box';
+import { MarketBar } from '@/components/market-bar';
 import { ScreenHeader } from '@/components/screen-header';
 import { type ThemeColors, useColors, useGradientFor } from '@/constants/colors';
 import { COLLECTIONS } from '@/data/collections';
@@ -63,6 +64,7 @@ export default function HomeScreen() {
       href: '/buren',
       badge: birthdaysToday.length > 0 ? '🎂' : undefined,
     },
+    { key: 'markt', label: t.market.title, emoji: '💰', gradient: ['#7ED9A6', '#FFD36E'], href: '/markt' },
     { key: 'codes', label: t.codes.title, emoji: '🎁', gradient: ['#FFB38A', '#FF8FA3'], href: '/codes' },
     { key: 'kweken', label: t.breeding.title, emoji: '🌸', gradient: ['#FFD36E', '#7ED9A6'], href: '/kweken', premiumOnly: true },
     { key: 'meldingen', label: t.notifications.short, emoji: '🔔', gradient: ['#FFD36E', '#FFB38A'], href: '/meldingen' },
@@ -90,6 +92,8 @@ export default function HomeScreen() {
           </Text>
           <Text style={styles.chevron}>›</Text>
         </Pressable>
+
+        <MarketBar />
 
         <View style={styles.grid}>
           {apps.map((app) => (

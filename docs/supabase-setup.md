@@ -94,6 +94,19 @@ Hoe het werkt:
   meldingen van verschillende toestellen is het voor iedereen verborgen (blijft in de tabel
   staan, met `reports` ≥ 3 — in het dashboard te zien en te verwijderen of terug te zetten).
 
+## 5c. Greenmarket-prijzen delen (openbaar, zonder account)
+
+Spelers delen in de app zelf hun Star Code en de crop-prijzen van hun Greenmarket. De app toont
+per crop de hoogste prijs op dezelfde server (Home-balkje "Beste prijzen vandaag" + scherm Greenmarket).
+
+1. Voer eerst stap 5 (`supabase/feedback.sql`) uit: dit bestand gebruikt de functies daaruit.
+2. SQL Editor → New query → plak de inhoud van **`supabase/market.sql`** → Run.
+3. Klaar. Wat je dan hebt:
+   - Delingen zijn 24 uur zichtbaar. Na 2 dagen ruimt de database ze zelf op.
+   - Per toestel en per server staat er één deling; opnieuw delen vervangt de vorige.
+   - Na 3 meldingen verdwijnt een deling voor iedereen.
+   - Beheer: `admin_delete_market_share(id, wachtwoord)` gebruikt hetzelfde beheerderswachtwoord als feedback.
+
 ## 6. App koppelen
 
 Project Settings → API → kopieer **Project URL** en de **anon public** key

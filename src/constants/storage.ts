@@ -19,6 +19,10 @@ export const FEEDBACK_TOKEN_KEY = `${STORAGE_PREFIX}feedback:token`;
 export const FEEDBACK_MINE_KEY = `${STORAGE_PREFIX}feedback:mine`;
 export const FEEDBACK_HIDDEN_KEY = `${STORAGE_PREFIX}feedback:hidden`;
 export const FEEDBACK_ADMIN_KEY = `${STORAGE_PREFIX}feedback:admin`;
+/** Greenmarket: laatst ingevulde Star Code, eigen deling-id's en gemelde delingen. */
+export const MARKET_STAR_CODE_KEY = `${STORAGE_PREFIX}market:star-code`;
+export const MARKET_MINE_KEY = `${STORAGE_PREFIX}market:mine`;
+export const MARKET_HIDDEN_KEY = `${STORAGE_PREFIX}market:hidden`;
 /** Spelerkaart op Profiel (foto, naam, planeet, UID). Alleen lokaal op dit toestel. */
 export const PLAYER_PROFILE_KEY = `${STORAGE_PREFIX}player-profile`;
 /** Gekozen server (america, europe, asia, tw-hk-mo); leeg = keuzescherm bij de eerste start. */
