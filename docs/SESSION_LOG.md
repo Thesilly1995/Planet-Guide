@@ -8,15 +8,9 @@ zijn en wat nog openstaat, zodat een volgende sessie meteen verder kan.
 **~~Balkje "beste prijzen" voor gewassen op Home~~** — gebouwd 2026-12-22 als eigen deelfunctie (Greenmarket, deel 25);
 werkt zodra Supabase is opgezet (stap 3b hieronder).
 
-**Kleding in de Omnidex** — de enige lege Omnidex-kaart ("Komt binnenkort"). Silvana zoekt de kleding zelf op en
-levert hem aan (2026-12-22).
-**Daarna:** Silvana vroeg om alle kleding (±723) van gameta.gg/petit-planet/clothes over te nemen
-(naam, type, zeldzaamheid, hoe te verkrijgen + munten; sorteren op Outfits, Tops, Broeken, Schoenen, Sokken,
-Hoofdaccessoires, Gezicht, Oor, Hand, Handhelds, Ogen, Wenkbrauwen, Huidskleur, Hulpmiddelen).
-Dat heb ik **niet** gedaan, omdat de voorwaarden van gameta (§4) bulk overnemen en hergebruik in een app expliciet verbieden.
-Voorgestelde alternatieven: Silvana levert screenshots uit het spel aan (zoals in docs/content-toevoegen.md), of ze vraagt
-gameta om toestemming. De indeling in 14 categorieën staat al vast. Dan een collectie `kleding` maken (zoals meubels: categorieën als sub-tabs/groepen), in
-`OMNIDEX_CATEGORIES` aan `clothing` koppelen en in 6 talen vertalen. Geen namen verzinnen en geen gameta-lijst scrapen.
+**~~Kleding in de Omnidex~~** — gebouwd 2026-12-22 (deel 27) met gegevens van petitplanetdex.com.
+Open punten voor Silvana: Huidskleur en Hulpmiddelen staan niet in de bron; categorienamen mag ze nog aanpassen;
+eventueel later de 43 outfit-sets als extra tab.
 
 **Afbeeldingen importeren** — volgende stap, deze week (besluit Silvana, 2026-12-15). Silvana maakt de
 afbeeldingen zelf: **geen afbeeldingen uit het spel of van gameta** (copyright). Als ze ze aanlevert: vraag
@@ -48,6 +42,30 @@ alleen voor de items (vissen, insecten, enz.).
 7. Bij elke nieuwe store-versie: `version` in `app.json` ophogen, en pas als hij in beide stores
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
+
+## 2026-12-22 — Kleding in de Omnidex: 753 kledingstukken (sessie 2, deel 27)
+
+- **Bron:** Silvana vond https://petitplanetdex.com/guides/clothing. Gecontroleerd: robots.txt `Allow: /` en
+  hun voorwaarden verbieden scrapen niet ("use material as permitted by law"). We nemen **alleen feiten** over:
+  naam, soort, kwaliteit, hoe te verkrijgen, prijs. **Geen** beschrijvingen of plaatjes. De bron staat in de app
+  vermeld ("Gegevens: petitplanetdex.com (fansite)…"). Gameta blijft taboe (voorwaarden §4).
+- Pagina's zijn rustig opgehaald (0,8 s pauze, 753 items + 43 sets). Script:
+  `scripts/petitplanetdex/import_clothing.py [cachemap]` → `src/data/collections/clothing.ts` (id `kleding`, 👗).
+  Gekoppeld aan de Omnidex-kaart Kleding (niet meer "Komt binnenkort"), niet los op Home.
+- **Vertalingen:** de site is alleen Engels; alle 753 namen zelf vertaald in nl/es/pt/fr/de
+  (`scripts/petitplanetdex/translations/clothing.txt`, `Engels|nl|es|pt|fr|de`). Ook kwaliteit, bronnen en munten.
+  NL BFF-outfits als "<naam> BFF-outfit" (leest beter in het raster).
+- **Indeling (sub-tabs)** in Silvana's volgorde: Outfits 57, Tops 136, Broeken & rokken 106, Schoenen 87, Sokken 63,
+  Hoofd 121, Gezicht 36 (incl. 4 face-paints/make-up), Oor 16, Hand 23, **Rug 17** (capes, rugzakken, vleugels — nieuwe
+  tab, paste nergens anders), In de hand 30, Ogen 26, Wenkbrauwen 8, Kapsels 27.
+  De bron heeft voor accessoires geen vak: die verdeel ik zelf op de Engelse naam (regels + uitzonderingen in het script).
+- **Huidskleur** en **Hulpmiddelen** zitten niet in de bron → geen tabs.
+- Per item in het detailvenster: Kwaliteit (⚪ Gewoon, 🔵 Ongewoon, 🟣 Zeldzaam, 🟡 Stellair, 🌈 Wonder),
+  Hoe te verkrijgen (bv. Winkel van Glenn, Loomix Mart, Sterrenzee-oproep, Beloning vriendschapsopdracht van een buur)
+  en Prijs (🪙 munten, of Voetafdrukken/Curiosastof/Garen/Bazaargelei/Feestkwasten). 23 standaard-items (ogen, wenkbrauwen,
+  kapsels) hebben geen bron in de data.
+- Silvana's voorbeeld "Hoe te verkrijgen: verhaal van Yunguo" staat in de bron als "Neighbor Bond Quest Reward"
+  (zonder naam van de buur); dat heb ik zo gelaten.
 
 ## 2026-12-22 — Omnidex: één app op Home voor alle collecties (sessie 2, deel 26)
 

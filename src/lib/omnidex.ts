@@ -16,14 +16,14 @@ export interface OmnidexCategory {
 
 /**
  * Omnidex-overzicht: één app op Home met kaarten per categorie. Eigen indeling en emoji; geen
- * afbeeldingen uit het spel of andere apps. Kleding heeft nog geen data (komt binnenkort).
+ * afbeeldingen uit het spel of andere apps. Kleding: van petitplanetdex.com (alleen feiten).
  */
 export const OMNIDEX_CATEGORIES: OmnidexCategory[] = [
   { key: 'creatures', emoji: '🐟', gradient: ['#7ED9C0', '#8EC9FF'], collections: OMNIDEX_IDS },
   { key: 'plants', emoji: '🌻', gradient: ['#B5E08A', '#7ED9A6'], collections: ['gewassen'] },
   { key: 'dishes', emoji: '🍳', gradient: ['#FFD9A0', '#FFB38A'], collections: ['recepten'] },
   { key: 'furniture', emoji: '🛋️', gradient: ['#FFB0A0', '#FF8FA3'], collections: ['meubels'] },
-  { key: 'clothing', emoji: '👗', gradient: ['#FFD36E', '#FFB38A'], collections: [] },
+  { key: 'clothing', emoji: '👗', gradient: ['#FFD36E', '#FFB38A'], collections: ['kleding'] },
   { key: 'misc', emoji: '🪵', gradient: ['#A8D4F0', '#A699FF'], collections: ['materialen'] },
 ];
 
