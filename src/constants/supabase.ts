@@ -21,6 +21,9 @@ export const PROGRESS_TABLE = 'petit_planet_progress';
 /** Openbare feedback — zie supabase/feedback.sql. Schrijven alleen via RPC-functies. */
 export const FEEDBACK_TABLE = 'petit_planet_feedback';
 
+/** Gedeelde Greenmarket-prijzen — zie supabase/market.sql. Schrijven alleen via RPC-functies. */
+export const MARKET_TABLE = 'petit_planet_market';
+
 // De statische web-export rendert schermen ook server-side (Node), waar
 // `window`/localStorage niet bestaan. Daar gebruikt de auth-client een
 // in-memory opslag i.p.v. AsyncStorage.
@@ -36,15 +39,11 @@ const memoryStorage = {
   },
 };
 
-export const supabase = createClient(
-  SUPABASE_URL || 'https://placeholder.supabase.co',
-  SUPABASE_ANON_KEY || 'placeholder-anon-key',
-  {
-    auth: {
-      storage: isBrowser ? AsyncStorage : memoryStorage,
-      autoRefreshToken: isBrowser,
-      persistSession: isBrowser,
-      detectSessionInUrl: false,
-    },
-  }
-);
+export const supabase = createClient(SUPABASE_URL || 'https://placeholder.supabase.co', SUPABASE_ANON_KEY || 'placeholder-anon-key', {
+  auth: {
+    storage: isBrowser ? AsyncStorage : memoryStorage,
+    autoRefreshToken: isBrowser,
+    persistSession: isBrowser,
+    detectSessionInUrl: false,
+  },
+});
