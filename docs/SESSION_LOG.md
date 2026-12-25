@@ -43,6 +43,15 @@ alleen voor de items (vissen, insecten, enz.).
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-25 — Automatische codecheck: nieuwe codes
+
+```
+gameta: 19 werkende codes; app: 17 codes
+NIEUW: QB6TGE3Q4R4V (einddatum: 2026-12-31)
+NIEUW: PEPXMAS1225 (einddatum: 2026-12-31)
+RESULT: CHANGED
+```
+
 ## 2026-12-22 — Profiel: Totale voortgang en Meldingen onder Premium (sessie 2, deel 31)
 
 - Silvana: "notificaties moet ook nog onder premium en overall collections ook, deze zie ik op profiel staan." →

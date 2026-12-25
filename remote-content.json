@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T12:43:57Z",
+  "updatedAt": "2026-12-25T10:41:52Z",
   "announcement": {
     "nl": "De collecties worden de komende tijd stap voor stap aangevuld.",
     "en": "The collections will be filled in step by step over the coming weeks.",
@@ -10,6 +10,14 @@
   },
   "events": [],
   "codes": [
+    {
+      "code": "QB6TGE3Q4R4V",
+      "expires": "2026-12-31"
+    },
+    {
+      "code": "PEPXMAS1225",
+      "expires": "2026-12-31"
+    },
     {
       "code": "9T7BHKY6WLQD",
       "expires": "2026-12-24"
