@@ -43,6 +43,14 @@ alleen voor de items (vissen, insecten, enz.).
    staat `latestVersion` in `remote-content.json` zetten (dan krijgt iedereen de popup).
 De builds van 14-12-2026 zijn testbuilds; niet insturen.
 
+## 2026-12-28 — Automatische codecheck: nieuwe codes
+
+```
+gameta: 20 werkende codes; app: 19 codes
+NIEUW: 9ANAGW395R5Z (einddatum: 2027-02-14)
+RESULT: CHANGED
+```
+
 ## 2026-12-25 — Automatische codecheck: nieuwe codes
 
 ```
