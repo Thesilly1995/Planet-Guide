@@ -15,8 +15,8 @@ import { MarketError, STAR_CODE_PREFIX, starCodeSuffix } from '@/lib/market';
  * (supabase/trading.sql), net als de Greenmarket. Een rekje is 24 uur zichtbaar.
  */
 export const MAX_RACK_ITEMS = 3;
-/** Collecties die je niet op een rekje kunt zetten (wens Silvana). */
-const NOT_TRADABLE = ['kleding', 'meubels'];
+/** Collecties die je niet op een rekje kunt zetten (wens Silvana; vignettes sinds 2026-12-28). */
+const NOT_TRADABLE = ['kleding', 'meubels', 'vignettes'];
 
 export type RackItem = { item: string; price: number; qty: number };
 export type Rack = { id: number; created_at: string; server: Server; star_code: string; items: RackItem[] };

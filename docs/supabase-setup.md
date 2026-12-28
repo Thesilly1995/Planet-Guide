@@ -110,7 +110,7 @@ per crop de hoogste prijs op dezelfde server (Home-balkje "Beste prijzen vandaag
 ## 5d. Handel: rekjes delen (openbaar, zonder account)
 
 Spelers zetten in de app zelf hun Star Code en wat er op hun rekje te koop staat (max. 3 dingen, prijs per stuk
-en aantal; alles behalve kleding en meubels). Scherm **Handel** op Home.
+en aantal; alles behalve kleding, meubels en vignettes). Scherm **Handel** op Home.
 
 1. Voer eerst stap 5 (`supabase/feedback.sql`) uit: dit bestand gebruikt de functies daaruit.
 2. SQL Editor → New query → plak de inhoud van **`supabase/trading.sql`** → Run.
