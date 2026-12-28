@@ -72,7 +72,8 @@ RESULT: CHANGED
   de Greenmarket. Eigen rekje apart ("Jouw rekje", weghalen).
 - **Zelf delen:** Star Code (dezelfde als bij de Greenmarket, wordt onthouden) + tot 3 items via zoeken; per item
   prijs (1–99999) en aantal (1–999). Te koop: alle collecties behalve `kleding` en `meubels` (vissen, insecten,
-  zeekust, gewassen/planten, materialen, recepten, vignettes). Sleutel per item: `collectie:item-id`.
+  zeekust, gewassen/planten, materialen, recepten). Sleutel per item: `collectie:item-id`.
+  **Vignettes kunnen ook niet** (Silvana, 2026-12-28) → in app én database uitgesloten.
 - Supabase: `supabase/trading.sql` (tabel `petit_planet_trading`, `share_rack`, `delete_own_rack`, `report_rack`,
   `admin_delete_rack`), zelfde opzet als market.sql: 24 uur zichtbaar, 1 rekje per toestel per server, rate limit,
   kleding/meubels ook in de database geweigerd. Setup-stap 5d in `docs/supabase-setup.md`; staat in de vaste lijst (3b→3c).

@@ -3,7 +3,7 @@
 -- Zie docs/supabase-setup.md (stap 5d).
 --
 -- Spelers delen zelf hun Star Code en wat er op hun rekje te koop staat: max. 3 dingen, met prijs per stuk
--- en aantal (idee Silvana, 2026-12-28). Alles behalve kleding en meubels. Een rekje is 24 uur zichtbaar.
+-- en aantal (idee Silvana, 2026-12-28). Alles behalve kleding, meubels en vignettes. Een rekje is 24 uur zichtbaar.
 -- Per toestel en per server staat er maar één rekje: opnieuw delen vervangt het vorige.
 
 create table if not exists petit_planet_trading (
@@ -51,9 +51,9 @@ begin
     raise exception 'invalid_items';
   end if;
   for item in select * from jsonb_array_elements(p_items) loop
-    -- "collectie:item"; kleding en meubels mogen niet (ook gecontroleerd in de app).
+    -- "collectie:item"; kleding, meubels en vignettes mogen niet (ook gecontroleerd in de app).
     if coalesce(item->>'item', '') !~ '^[a-z]{1,20}:[a-z0-9-]{1,60}$'
-       or split_part(item->>'item', ':', 1) in ('kleding', 'meubels')
+       or split_part(item->>'item', ':', 1) in ('kleding', 'meubels', 'vignettes')
        or coalesce(item->>'price', '') !~ '^[0-9]{1,5}$'
        or coalesce(item->>'qty', '') !~ '^[0-9]{1,3}$'
        or (item->>'price')::int < 1 or (item->>'qty')::int < 1 then
