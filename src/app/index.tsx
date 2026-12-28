@@ -68,6 +68,7 @@ export default function HomeScreen() {
       badge: birthdaysToday.length > 0 ? '🎂' : undefined,
     },
     { key: 'markt', label: t.market.title, emoji: '💰', gradient: ['#7ED9A6', '#FFD36E'], href: '/markt' },
+    { key: 'handel', label: t.trading.title, emoji: '🤝', gradient: ['#FFB38A', '#A699FF'], href: '/handel' },
     { key: 'codes', label: t.codes.title, emoji: '🎁', gradient: ['#FFB38A', '#FF8FA3'], href: '/codes' },
     { key: 'kweken', label: t.breeding.title, emoji: '🌸', gradient: ['#FFD36E', '#7ED9A6'], href: '/kweken', premiumOnly: true },
     { key: 'meldingen', label: t.notifications.short, emoji: '🔔', gradient: ['#FFD36E', '#FFB38A'], href: '/meldingen' },

@@ -23,6 +23,7 @@ export const FEEDBACK_TABLE = 'petit_planet_feedback';
 
 /** Gedeelde Greenmarket-prijzen — zie supabase/market.sql. Schrijven alleen via RPC-functies. */
 export const MARKET_TABLE = 'petit_planet_market';
+export const TRADING_TABLE = 'petit_planet_trading';
 
 // De statische web-export rendert schermen ook server-side (Node), waar
 // `window`/localStorage niet bestaan. Daar gebruikt de auth-client een

@@ -23,6 +23,9 @@ export const FEEDBACK_ADMIN_KEY = `${STORAGE_PREFIX}feedback:admin`;
 export const MARKET_STAR_CODE_KEY = `${STORAGE_PREFIX}market:star-code`;
 export const MARKET_MINE_KEY = `${STORAGE_PREFIX}market:mine`;
 export const MARKET_HIDDEN_KEY = `${STORAGE_PREFIX}market:hidden`;
+/** Handel (rekjes): id van het eigen rekje per server, en rekjes die je gemeld/verborgen hebt. */
+export const TRADING_MINE_KEY = `${STORAGE_PREFIX}trading:mine`;
+export const TRADING_HIDDEN_KEY = `${STORAGE_PREFIX}trading:hidden`;
 /** Spelerkaart op Profiel (foto, naam, planeet, UID). Alleen lokaal op dit toestel. */
 export const PLAYER_PROFILE_KEY = `${STORAGE_PREFIX}player-profile`;
 /** Gekozen server (america, europe, asia, tw-hk-mo); leeg = keuzescherm bij de eerste start. */

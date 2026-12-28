@@ -86,6 +86,7 @@ function AppContent() {
           <Stack.Screen name="kweken" />
           <Stack.Screen name="codes" />
           <Stack.Screen name="markt" />
+          <Stack.Screen name="handel" />
           <Stack.Screen name="buren" />
           <Stack.Screen name="feedback" />
           <Stack.Screen name="meldingen" />
