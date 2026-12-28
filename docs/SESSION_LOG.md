@@ -25,6 +25,7 @@ alleen voor de items (vissen, insecten, enz.).
    Silvana heeft het wachtwoord zelf gekozen en weet het; het staat bewust niet in de repo
    (openbaar). Vraag haar het in te vullen in de SQL Editor.
 3b. **Greenmarket**: `supabase/market.sql` uitvoeren (stap 5c, ná feedback.sql).
+3c. **Handel**: `supabase/trading.sql` uitvoeren (stap 5d, ná feedback.sql).
 4. URL + anon key in `src/constants/supabase.ts` (stap 6), testen, daarna `eas update`/`eas build`.
 5. ~~Lokale expo-updates-wijzigingen in `main`~~ — gedaan 2026-12-14 (deel 24).
 
@@ -35,7 +36,7 @@ alleen voor de items (vissen, insecten, enz.).
 3. Google Play Console: nieuwe app aanmaken, eerste .aab handmatig uploaden (interne test).
 4. Store-teksten, screenshots, privacybeleid-URL, leeftijdsclassificatie, datavragenlijst
    (feedback en gedeelde Star Codes/prijzen zijn openbaar + Supabase, AdMob, RevenueCat).
-   **Privacybeleid aanvullen** met de Greenmarket-delingen (Star Code + prijzen, 24 uur openbaar).
+   **Privacybeleid aanvullen** met de Greenmarket-delingen en de rekjes bij Handel (Star Code + prijzen/items, 24 uur openbaar).
 5. RevenueCat-producten (€ 3/maand, € 30/jaar) en AdMob-ID's koppelen (zie setup-docs).
 6. **App Store-id** (Apple ID, alleen cijfers) invullen in `src/constants/store.ts` (`IOS_APP_STORE_ID`),
    anders heeft de update-popup op iOS geen knop "Bijwerken".
@@ -59,6 +60,25 @@ NIEUW: QB6TGE3Q4R4V (einddatum: 2026-12-31)
 NIEUW: PEPXMAS1225 (einddatum: 2026-12-31)
 RESULT: CHANGED
 ```
+
+## 2026-12-28 — Handel: rekjes van spelers (sessie 2, deel 32)
+
+- Silvana (met screenshot van een andere app): "Kunnen wij ook een 'trading' app maken? Je kan alles (behalve kleding
+  en meubels) te koop zetten op een rekje (maximaal 3 dingen) hetzelfde idee als de greenmarket?"
+- Gebouwd als **Handel** (🤝, Home-icoon na Greenmarket, route `/handel`). Eigen ontwerp in onze stijl; niets van het
+  ontwerp of de plaatjes van die andere app overgenomen. Geen gebruikersnamen of avatars: alleen de Star Code.
+- Lijst **Rekjes** (server van de speler): per rekje Star Code + "Kopiëren", hoe oud, en max. 3 items met emoji,
+  naam, "🪙 90 per stuk" en "1 over". Zoekveld filtert rekjes op itemnaam (eigen taal + Engels). Melden zoals bij
+  de Greenmarket. Eigen rekje apart ("Jouw rekje", weghalen).
+- **Zelf delen:** Star Code (dezelfde als bij de Greenmarket, wordt onthouden) + tot 3 items via zoeken; per item
+  prijs (1–99999) en aantal (1–999). Te koop: alle collecties behalve `kleding` en `meubels` (vissen, insecten,
+  zeekust, gewassen/planten, materialen, recepten, vignettes). Sleutel per item: `collectie:item-id`.
+- Supabase: `supabase/trading.sql` (tabel `petit_planet_trading`, `share_rack`, `delete_own_rack`, `report_rack`,
+  `admin_delete_rack`), zelfde opzet als market.sql: 24 uur zichtbaar, 1 rekje per toestel per server, rate limit,
+  kleding/meubels ook in de database geweigerd. Setup-stap 5d in `docs/supabase-setup.md`; staat in de vaste lijst (3b→3c).
+- Code: `src/lib/trading.ts`, `src/hooks/use-trading.ts`, `src/app/handel.tsx`, teksten `trading` in 6 talen.
+- Getest op web met nep-Supabase (lijst, zoeken, item kiezen, delen, "Jouw rekje"). Werkt pas echt na Supabase-setup.
+- Nog niet gebouwd (uit het voorbeeld): tabbladen "Verzoeken" (wat iemand zoekt) en "Volgen". Kan later.
 
 ## 2026-12-22 — Profiel: Totale voortgang en Meldingen onder Premium (sessie 2, deel 31)
 

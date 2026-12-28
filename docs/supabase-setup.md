@@ -107,6 +107,19 @@ per crop de hoogste prijs op dezelfde server (Home-balkje "Beste prijzen vandaag
    - Na 3 meldingen verdwijnt een deling voor iedereen.
    - Beheer: `admin_delete_market_share(id, wachtwoord)` gebruikt hetzelfde beheerderswachtwoord als feedback.
 
+## 5d. Handel: rekjes delen (openbaar, zonder account)
+
+Spelers zetten in de app zelf hun Star Code en wat er op hun rekje te koop staat (max. 3 dingen, prijs per stuk
+en aantal; alles behalve kleding en meubels). Scherm **Handel** op Home.
+
+1. Voer eerst stap 5 (`supabase/feedback.sql`) uit: dit bestand gebruikt de functies daaruit.
+2. SQL Editor → New query → plak de inhoud van **`supabase/trading.sql`** → Run.
+3. Klaar. Wat je dan hebt:
+   - Rekjes zijn 24 uur zichtbaar. Na 2 dagen ruimt de database ze zelf op.
+   - Per toestel en per server staat er één rekje; opnieuw delen vervangt het vorige.
+   - Na 3 meldingen verdwijnt een rekje voor iedereen.
+   - Beheer: `admin_delete_rack(id, wachtwoord)` gebruikt hetzelfde beheerderswachtwoord als feedback.
+
 ## 6. App koppelen
 
 Project Settings → API → kopieer **Project URL** en de **anon public** key
