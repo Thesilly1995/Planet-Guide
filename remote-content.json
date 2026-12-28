@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T10:41:52Z",
+  "updatedAt": "2026-12-28T10:41:58Z",
   "announcement": {
     "nl": "De collecties worden de komende tijd stap voor stap aangevuld.",
     "en": "The collections will be filled in step by step over the coming weeks.",
@@ -10,6 +10,10 @@
   },
   "events": [],
   "codes": [
+    {
+      "code": "9ANAGW395R5Z",
+      "expires": "2027-02-14"
+    },
     {
       "code": "QB6TGE3Q4R4V",
       "expires": "2026-12-31"
