@@ -199,7 +199,8 @@ const nl = {
     deleteTitle: 'Rekje weghalen?',
     deleteText: 'Je Star Code en je rekje verdwijnen uit de lijst.',
     shareTitle: 'Zet jouw rekje erin',
-    shareIntro: 'Kies max. 3 dingen die op je rekje liggen, met de prijs per stuk en het aantal. Kleding, meubels en vignettes kunnen niet.',
+    shareIntro:
+      'Kies max. 3 dingen die op je rekje liggen, met de prijs per stuk en het aantal. Kleding, meubels en vignettes kunnen niet.',
     addItem: (i: number, max: number) => `Item ${i}/${max}`,
     addPlaceholder: 'Zoek wat je verkoopt…',
     full: 'Je rekje is vol (3 dingen).',
@@ -383,6 +384,11 @@ const nl = {
   },
   premium: {
     title: 'Premium',
+    webGetApp:
+      'Premium kun je alleen in de app nemen. Download Petit Pocket op je telefoon om Premium te nemen.',
+    webIos: 'Download voor iPhone',
+    webAndroid: 'Download voor Android',
+    webIosSoon: 'App Store: binnenkort',
     subtitle: 'Steun de gids en speel zonder advertenties',
     perks: [
       '🚫 Geen advertenties',
@@ -606,7 +612,8 @@ const en: Strings = {
     deleteTitle: 'Remove rack?',
     deleteText: 'Your Star Code and rack will disappear from the list.',
     shareTitle: 'Share your rack',
-    shareIntro: "Pick up to 3 things on your rack, with the price per item and the amount. Clothing, furniture and vignettes aren't possible.",
+    shareIntro:
+      "Pick up to 3 things on your rack, with the price per item and the amount. Clothing, furniture and vignettes aren't possible.",
     addItem: (i: number, max: number) => `Item ${i}/${max}`,
     addPlaceholder: "Search for what you're selling…",
     full: 'Your rack is full (3 things).',
@@ -784,6 +791,11 @@ const en: Strings = {
   },
   premium: {
     title: 'Premium',
+    webGetApp:
+      'Premium is only available in the app. Download Petit Pocket on your phone to get Premium.',
+    webIos: 'Download for iPhone',
+    webAndroid: 'Download for Android',
+    webIosSoon: 'App Store: coming soon',
     subtitle: 'Support the guide and play without ads',
     perks: [
       '🚫 No ads',
@@ -1180,6 +1192,11 @@ const es: Strings = {
   },
   premium: {
     title: 'Premium',
+    webGetApp:
+      'Premium solo está disponible en la app. Descarga Petit Pocket en tu móvil para conseguir Premium.',
+    webIos: 'Descargar para iPhone',
+    webAndroid: 'Descargar para Android',
+    webIosSoon: 'App Store: próximamente',
     subtitle: 'Apoya la guía y juega sin anuncios',
     perks: [
       '🚫 Sin anuncios',
@@ -1399,7 +1416,8 @@ const pt: Strings = {
     deleteTitle: 'Remover prateleira?',
     deleteText: 'O teu Star Code e a tua prateleira desaparecem da lista.',
     shareTitle: 'Partilha a tua prateleira',
-    shareIntro: 'Escolhe até 3 coisas da tua prateleira, com o preço por unidade e a quantidade. Roupas, móveis e vinhetas não são possíveis.',
+    shareIntro:
+      'Escolhe até 3 coisas da tua prateleira, com o preço por unidade e a quantidade. Roupas, móveis e vinhetas não são possíveis.',
     addItem: (i: number, max: number) => `Item ${i}/${max}`,
     addPlaceholder: 'Procura o que vendes…',
     full: 'A tua prateleira está cheia (3 coisas).',
@@ -1576,6 +1594,11 @@ const pt: Strings = {
   },
   premium: {
     title: 'Premium',
+    webGetApp:
+      'O Premium só está disponível na app. Descarrega o Petit Pocket no telemóvel para obter o Premium.',
+    webIos: 'Descarregar para iPhone',
+    webAndroid: 'Descarregar para Android',
+    webIosSoon: 'App Store: em breve',
     subtitle: 'Apoie o guia e jogue sem anúncios',
     perks: [
       '🚫 Sem anúncios',
@@ -1796,7 +1819,8 @@ const fr: Strings = {
     deleteTitle: "Retirer l'étagère ?",
     deleteText: 'Ton Star Code et ton étagère disparaissent de la liste.',
     shareTitle: 'Partage ton étagère',
-    shareIntro: "Choisis jusqu'à 3 choses de ton étagère, avec le prix à l'unité et la quantité. Pas de vêtements, de meubles ni de vignettes.",
+    shareIntro:
+      "Choisis jusqu'à 3 choses de ton étagère, avec le prix à l'unité et la quantité. Pas de vêtements, de meubles ni de vignettes.",
     addItem: (i: number, max: number) => `Objet ${i}/${max}`,
     addPlaceholder: 'Cherche ce que tu vends…',
     full: 'Ton étagère est pleine (3 choses).',
@@ -1975,6 +1999,11 @@ const fr: Strings = {
   },
   premium: {
     title: 'Premium',
+    webGetApp:
+      "Premium n'est disponible que dans l'appli. Télécharge Petit Pocket sur ton téléphone pour obtenir Premium .",
+    webIos: 'Télécharger pour iPhone',
+    webAndroid: 'Télécharger pour Android',
+    webIosSoon: 'App Store : bientôt',
     subtitle: 'Soutiens le guide et joue sans publicités',
     perks: [
       '🚫 Pas de publicités',
@@ -2373,6 +2402,11 @@ const de: Strings = {
   },
   premium: {
     title: 'Premium',
+    webGetApp:
+      'Premium gibt es nur in der App. Lade Petit Pocket auf dein Handy, um Premium zu holen.',
+    webIos: 'Für iPhone laden',
+    webAndroid: 'Für Android laden',
+    webIosSoon: 'App Store: bald verfügbar',
     subtitle: 'Unterstütze den Guide und spiele ohne Werbung',
     perks: [
       '🚫 Keine Werbung',
