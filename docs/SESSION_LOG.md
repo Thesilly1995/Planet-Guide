@@ -61,6 +61,12 @@ NIEUW: PEPXMAS1225 (einddatum: 2026-12-31)
 RESULT: CHANGED
 ```
 
+## 2026-12-29 — Commando's in kopieervorm (sessie 2, deel 33)
+
+- Silvana: "kan je de eas code altijd in kopieer vorm sturen? Dat is makkelijker." → vaste regel in AGENTS.md:
+  `git pull` en `eas update --channel preview --message "..."` (of `eas build`) altijd elk in een eigen codeblok.
+- Eerder deze sessie: vignettes ook uitgesloten bij Handel (PR #84).
+
 ## 2026-12-28 — Handel: rekjes van spelers (sessie 2, deel 32)
 
 - Silvana (met screenshot van een andere app): "Kunnen wij ook een 'trading' app maken? Je kan alles (behalve kleding
