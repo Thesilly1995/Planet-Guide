@@ -15,3 +15,7 @@ export function storeUrl(): string | null {
   if (Platform.OS === 'ios' && IOS_APP_STORE_ID) return `https://apps.apple.com/app/id${IOS_APP_STORE_ID}`;
   return null;
 }
+
+/** Store-links voor de webversie: daar kan geen Premium, dus we sturen bezoekers naar de app. */
+export const ANDROID_STORE_URL = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`;
+export const IOS_STORE_URL: string | null = IOS_APP_STORE_ID ? `https://apps.apple.com/app/id${IOS_APP_STORE_ID}` : null;

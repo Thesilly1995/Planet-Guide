@@ -26,6 +26,7 @@ alleen voor de items (vissen, insecten, enz.).
    (openbaar). Vraag haar het in te vullen in de SQL Editor.
 3b. **Greenmarket**: `supabase/market.sql` uitvoeren (stap 5c, ná feedback.sql).
 3c. **Handel**: `supabase/trading.sql` uitvoeren (stap 5d, ná feedback.sql).
+3d. **Webversie (Vercel)**: project aanmaken op vercel.com met de GitHub-repo; in Supabase → Authentication → URL Configuration het Vercel-adres toevoegen (voor Cloud Save-inloggen op web).
 4. URL + anon key in `src/constants/supabase.ts` (stap 6), testen, daarna `eas update`/`eas build`.
 5. ~~Lokale expo-updates-wijzigingen in `main`~~ — gedaan 2026-12-14 (deel 24).
 
@@ -60,6 +61,19 @@ NIEUW: QB6TGE3Q4R4V (einddatum: 2026-12-31)
 NIEUW: PEPXMAS1225 (einddatum: 2026-12-31)
 RESULT: CHANGED
 ```
+
+## 2026-12-29 — Webversie via Vercel (sessie 2, deel 34)
+
+- Silvana: "is het mogelijk een vercel webversie te maken van de app? Alleen premium is daar dan niet mogelijk,
+  dan worden gebruikers die via de webversie komen, doorgestuurd naar de app ios/android."
+- Kan: `vercel.json` bestond al (build `npx expo export -p web`, output `dist`). Op web: geen advertenties
+  (AdMob bestaat niet op web), geen aankopen (`purchases.web.ts`), meldingen werken niet.
+- Premium-scherm op web toont nu uitleg + knop "Download voor Android" (Play Store) en "Download voor iPhone"
+  zodra `IOS_APP_STORE_ID` in `src/constants/store.ts` is ingevuld (tot dan "App Store: binnenkort"). 6 talen.
+- Let op: op web kan de app NIET zien of iemand Premium heeft (RevenueCat werkt niet op web); premium-functies
+  blijven daar dus op slot, ook voor betalende gebruikers. Kan later via RevenueCat Web/Cloud Save-koppeling.
+- Silvana moet zelf het Vercel-project aanmaken (vercel.com → Add New Project → GitHub-repo Planet-Guide →
+  Deploy); daarna rolt elke merge naar `main` vanzelf uit. Toegevoegd aan 📌 Onthouden voor later.
 
 ## 2026-12-29 — Commando's in kopieervorm (sessie 2, deel 33)
 

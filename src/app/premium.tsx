@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { Card } from '@/components/card';
 import { ScreenHeader } from '@/components/screen-header';
 import { type ThemeColors, useColors } from '@/constants/colors';
 import { getPremiumPackagePrices, isPurchasesConfigured, type PremiumPackagePrices, type PremiumPlan } from '@/constants/purchases';
+import { ANDROID_STORE_URL, IOS_STORE_URL } from '@/constants/store';
 import { useLanguage } from '@/hooks/use-language';
 import { usePremium } from '@/hooks/use-premium';
 
@@ -47,6 +48,21 @@ export default function PremiumScreen() {
         {premium ? (
           <Card>
             <Text style={styles.active}>{t.premium.active}</Text>
+          </Card>
+        ) : Platform.OS === 'web' ? (
+          // Webversie (Vercel): geen aankopen mogelijk, dus doorsturen naar de app (besluit 2026-12-29).
+          <Card>
+            <Text style={styles.webText}>{t.premium.webGetApp}</Text>
+            {IOS_STORE_URL ? (
+              <Pressable onPress={() => Linking.openURL(IOS_STORE_URL!)} style={styles.storeButton} accessibilityRole="link">
+                <Text style={styles.storeText}>{` ${t.premium.webIos}`}</Text>
+              </Pressable>
+            ) : (
+              <Text style={styles.muted}>{t.premium.webIosSoon}</Text>
+            )}
+            <Pressable onPress={() => Linking.openURL(ANDROID_STORE_URL)} style={styles.storeButton} accessibilityRole="link">
+              <Text style={styles.storeText}>{`▶ ${t.premium.webAndroid}`}</Text>
+            </Pressable>
           </Card>
         ) : !isPurchasesConfigured ? (
           <Text style={styles.muted}>{t.premium.notAvailable}</Text>
@@ -116,6 +132,9 @@ function makeStyles(c: ThemeColors) {
     error: { color: c.danger, textAlign: 'center' },
     restore: { alignSelf: 'center', padding: 8 },
     restoreText: { color: c.accentDark, fontWeight: '700' },
+    webText: { fontSize: 15, color: c.ink, lineHeight: 22 },
+    storeButton: { backgroundColor: c.ink, borderRadius: 14, paddingVertical: 13, alignItems: 'center', marginTop: 10 },
+    storeText: { color: c.bg, fontSize: 16, fontWeight: '700' },
     devRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 16 },
   });
 }
